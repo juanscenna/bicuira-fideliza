@@ -112,7 +112,7 @@ Ordem recomendada: site, placa, depois a mensagem para os clientes.
 
 1. Adicione o case em `src/content/projects.ts` (uma entrada nova com `service` e imagens). Ele aparece na página do serviço e ganha página própria pelo `GenericProject`.
 2. Fotos: use as reais do estabelecimento em `public/images/projects/`. Se não houver captura real, deixe `src: ''` (aparece "Captura em breve"). Não use imagem ilustrativa como captura.
-3. Textos com fidelidade: nome correto, só links reais, nada de número, resultado ou depoimento que não existe. Fideliza é sempre "Produto em desenvolvimento".
+3. Textos com fidelidade: nome correto, só links reais, nada de número, resultado ou depoimento que não existe. Sem selo "Produto em desenvolvimento" (ver `CLAUDE.md`); telas que ainda não existem aparecem só como ilustração.
 4. Rode `npm run build` (precisa passar) e publique.
 
 ### 6b. Placa 10x15 cm com QR (repositório `bicuira-fideliza`, pasta `docs/arte/fonte/`)

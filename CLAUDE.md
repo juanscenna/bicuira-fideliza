@@ -7,4 +7,5 @@ Regras fixas:
 - Não invente valores, endereços, contatos nem resultados. Campo sem resposta fica "a definir".
 - O endereço (slug) não muda depois de impresso: confirme antes.
 - Valores comerciais fora do padrão do piloto precisam de confirmação do Juan.
-- Fideliza é "Produto em desenvolvimento" em qualquer texto público.
+- O Fideliza é vendido como produto pronto (decisão do Juan, nov/2026): não usar mais o selo "Produto em desenvolvimento" nos materiais comerciais. Continua proibido inventar resultados, números, depoimentos ou clientes, e telas que ainda não existem só aparecem como "ilustração".
+- Modelos de fidelidade: selos, pontos e cashback, um modelo por estabelecimento.

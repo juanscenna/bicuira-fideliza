@@ -85,6 +85,20 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
 .conta .destaque .peq:first-child{color:var(--restinga)}
 .conta .destaque .gr{font-size:44pt}
 .conta .op{font-family:'Baloo 2';font-weight:800;font-size:var(--t-xl);color:var(--lima)}
+/* três modelos e cartões ilustrados (pontos e cashback) */
+.mini{height:22mm;display:flex;flex-direction:column;justify-content:center;gap:2mm}
+.barra{height:3mm;border-radius:99px;background:rgba(37,67,61,.15);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--restinga);border-radius:99px}
+.ilu{background:var(--areia);color:var(--carvao);padding:5mm 4.5mm;display:grid;gap:3mm}
+.ilu .topo{display:flex;align-items:center;gap:2mm;padding-bottom:3mm;border-bottom:1px solid rgba(37,67,61,.15)}
+.ilu .topo img{width:6mm}
+.ilu .linha{display:flex;justify-content:space-between;align-items:center;gap:2mm;font-size:var(--t-xs);padding:1.6mm 0;border-bottom:1px solid rgba(37,67,61,.1)}
+.ilu .linha:last-child{border-bottom:none}
+.ilu .linha.off{opacity:.55}
+.ilu .ok{font-size:var(--t-xs);font-weight:700;color:var(--restinga);background:var(--lima);border-radius:99px;padding:.5mm 2mm;white-space:nowrap}
+.escada{display:flex;align-items:flex-end;gap:3.5mm}
+.degrau{flex:1;border-radius:3mm 3mm 0 0;padding:3.5mm;display:flex;flex-direction:column;justify-content:flex-end;gap:.8mm;background:rgba(242,235,221,.08);border:1.5px solid rgba(242,235,221,.25);border-bottom:none}
+@media print{html{background:none}body{padding:0}.p{zoom:1!important;margin:0}.p+.p{margin-top:0}}
 /* case: identidade da Pousada Sonhos do Rosa (src/temas/sonhos-do-rosa/estilo.ts) */
 @font-face{font-family:Rosa;src:url(fontes/montserrat-900.woff) format("woff");font-weight:900}
 .sr{--fundo:#FDFAF4;--areia-sr:#F3EAD9;--borda:#E4DDCF;--texto:#2F2115;--suave:#756657;--sol-sr:#E46A00;--mar:#065DA0;--grad:linear-gradient(135deg,#EF8600,#DF5200);
@@ -176,6 +190,41 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
   <div class="rod"><img src="img/simbolo.png" alt=""><span class="n"></span></div>
 </section>
 
+<!-- TRÊS MODELOS -->
+<section class="p">
+  <div class="cab"><p class="eti">Três modelos</p><h2>Você escolhe <span class="sol">como premiar.</span></h2></div>
+  <div class="corpo">
+    <div class="g3">
+      <div class="card">
+        <div class="mini"><div id="mini-selos" style="display:grid;grid-template-columns:repeat(5,7mm);gap:2mm"></div></div>
+        <h3>Selos</h3>
+        <p class="peq">A cada visita, um selo. Completou o cartão, ganha o prêmio.</p>
+        <span class="chip claro" style="align-self:flex-start">Ex.: 10 visitas = 1 prato</span>
+        <p class="peq" style="margin-top:auto;padding-top:2mm;border-top:1px solid rgba(37,67,61,.12)">Bom para quem vem sempre: almoço, café, açaí.</p>
+      </div>
+      <div class="card">
+        <div class="mini"><p class="d" style="font-size:var(--t-xl);color:var(--restinga)">342 <span style="font:600 var(--t-xs) Sora">pontos</span></p><div class="barra"><i style="width:68%"></i></div></div>
+        <h3>Pontos</h3>
+        <p class="peq">Cada real gasto vira ponto. O cliente troca por prêmios de vários tamanhos.</p>
+        <span class="chip claro" style="align-self:flex-start">Ex.: R$ 1 = 1 ponto</span>
+        <p class="peq" style="margin-top:auto;padding-top:2mm;border-top:1px solid rgba(37,67,61,.12)">Bom para conta que varia e cardápio com vários prêmios.</p>
+      </div>
+      <div class="card">
+        <div class="mini"><p class="d" style="font-size:var(--t-xl);color:var(--restinga)">R$ 4,00</p><p class="peq">de crédito para a próxima visita</p></div>
+        <h3>Cashback</h3>
+        <p class="peq">Parte da conta volta como crédito para usar na próxima visita.</p>
+        <span class="chip claro" style="align-self:flex-start">Ex.: 5% de volta, vale 60 dias</span>
+        <p class="peq" style="margin-top:auto;padding-top:2mm;border-top:1px solid rgba(37,67,61,.12)">Bom para quem quer simples: voltou, ganhou desconto.</p>
+      </div>
+    </div>
+    <div style="margin-top:7mm;background:var(--restinga);color:var(--areia);border-radius:var(--r);padding:5mm 8mm;display:flex;align-items:center;gap:5mm;justify-content:center">
+      <span class="ic sm" style="background:var(--lima);color:var(--restinga)"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <p><b class="lima">Um modelo por estabelecimento.</b> Você escolhe o que combina com a sua casa; a regra, os prêmios e os valores são seus.</p>
+    </div>
+  </div>
+  <div class="rod"><img src="img/simbolo.png" alt=""><span class="peq" style="font-weight:400">Exemplos ilustrativos: valores, prêmios e prazos são definidos por você.</span><span class="n"></span></div>
+</section>
+
 <!-- PARA O CLIENTE -->
 <section class="p escuro">
   <div class="cab"><p class="eti">Para o cliente</p><h2>Simples do <span class="lima">outro lado do balcão.</span></h2></div>
@@ -184,7 +233,7 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
       <ul class="lista">
         <li><span class="ic sm"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><p>Sem aplicativo: abre no navegador</p></li>
         <li><span class="ic sm"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><p>Cadastro só com nome e celular</p></li>
-        <li><span class="ic sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><p>Vê os selos e quanto falta para o prêmio</p></li>
+        <li><span class="ic sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><p>Vê o saldo e quanto falta para o prêmio</p></li>
         <li><span class="ic sm"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><p>Recebe avisos com o nome e a logo da casa</p></li>
         <li><span class="ic sm"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><p>Guarda no Google e no Apple Wallet<sup>*</sup></p></li>
         <li><p class="peq" style="opacity:.7">* Após a liberação do Google e da Apple para o estabelecimento.</p></li>
@@ -200,7 +249,7 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
 
 <!-- PERSONALIZAÇÃO: SELOS -->
 <section class="p">
-  <div class="cab"><p class="eti">Personalização · selos</p><h2>O selo tem <span class="sol">a cara da sua casa.</span></h2></div>
+  <div class="cab"><p class="eti">Modelo · selos</p><h2>O selo tem <span class="sol">a cara da sua casa.</span></h2></div>
   <div class="corpo">
     <div class="g2" style="grid-template-columns:1.15fr 1fr;gap:14mm">
       <div>
@@ -224,6 +273,76 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
     </div>
   </div>
   <div class="rod"><img src="img/simbolo.png" alt=""><span class="peq" style="font-weight:400">Meta de selos e recompensa definidas por você.</span><span class="n"></span></div>
+</section>
+
+<!-- MODELO: PONTOS -->
+<section class="p escuro">
+  <div class="cab"><p class="eti">Modelo · pontos</p><h2>Cada real vira ponto. <span class="lima">O cliente escolhe o prêmio.</span></h2></div>
+  <div class="corpo">
+    <div style="display:grid;grid-template-columns:56mm 1fr;gap:16mm;align-items:center">
+      <div>
+        <div class="tel" style="border-color:#111"><div class="ilu">
+          <div class="topo"><img src="img/simbolo.png" alt=""><p class="peq" style="font-weight:700;color:var(--restinga)">Sua casa</p></div>
+          <div><p class="peq" style="font-weight:700;letter-spacing:.12em;color:var(--restinga)">SEU SALDO</p><p class="d" style="font-size:var(--t-xl);color:var(--restinga);margin-top:1mm">342 <span style="font:600 var(--t-xs) Sora">pontos</span></p></div>
+          <div class="barra"><i style="width:68%"></i></div>
+          <p class="peq">Faltam <b>158</b> para a <b>porção</b></p>
+          <div>
+            <div class="linha"><span>Refri</span><span class="ok">100 ✓</span></div>
+            <div class="linha"><span>Sobremesa</span><span class="ok">250 ✓</span></div>
+            <div class="linha off"><span>Porção</span><span>500</span></div>
+            <div class="linha off"><span>Prato</span><span>1000</span></div>
+          </div>
+        </div></div>
+        <p class="leg">Ilustração do cartão de pontos</p>
+      </div>
+      <div style="display:grid;gap:8mm">
+        <div class="escada" id="escada"></div>
+        <ul class="lista" style="gap:3.5mm">
+          <li><span class="ic sm"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><p class="peq" style="font-size:10.5pt">Trocou um prêmio? <b>O resto do saldo continua</b>, o cartão não zera.</p></li>
+          <li><span class="ic sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><p class="peq" style="font-size:10.5pt">O cartão mostra <b>quanto falta para o próximo prêmio</b>.</p></li>
+          <li><span class="ic sm"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><p class="peq" style="font-size:10.5pt">Você define <b>quanto vale cada ponto</b>, o gasto mínimo e os prêmios.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="rod"><img src="img/simbolo-areia.png" alt=""><span class="peq" style="font-weight:400;opacity:.75">Exemplo ilustrativo: valor do ponto, prêmios e pontos de cada prêmio são definidos por você.</span><span class="n"></span></div>
+</section>
+
+<!-- MODELO: CASHBACK -->
+<section class="p">
+  <div class="cab"><p class="eti">Modelo · cashback</p><h2>Parte da conta <span class="sol">volta para o cliente.</span></h2></div>
+  <div class="corpo">
+    <div style="display:grid;grid-template-columns:1fr 56mm;gap:16mm;align-items:center">
+      <div>
+        <div class="conta" style="justify-content:flex-start;color:var(--areia)">
+          <div class="bl"><p class="peq">CONTA</p><p class="d gr">R$ 80</p><p class="peq">na visita</p></div>
+          <p class="op" style="color:var(--restinga)">×</p>
+          <div class="bl"><p class="peq">CASHBACK</p><p class="d gr">5%</p><p class="peq">de volta</p></div>
+          <p class="op" style="color:var(--restinga)">=</p>
+          <div class="bl destaque"><p class="peq">CRÉDITO</p><p class="d gr">R$ 4</p><p class="peq">para a próxima</p></div>
+        </div>
+        <div class="g3" style="margin-top:10mm;gap:5mm">
+          <div class="card" style="padding:5mm;gap:2mm"><h3>Usa na próxima visita</h3><p class="peq">O crédito vira desconto na conta seguinte.</p></div>
+          <div class="card" style="padding:5mm;gap:2mm"><h3>Tem validade</h3><p class="peq">Ex.: 60 dias. O prazo dá um motivo para voltar&nbsp;logo.</p></div>
+          <div class="card" style="padding:5mm;gap:2mm"><h3>Do seu jeito</h3><p class="peq">Você define o percentual, a validade e o gasto&nbsp;mínimo.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="tel"><div class="ilu">
+          <div class="topo"><img src="img/simbolo.png" alt=""><p class="peq" style="font-weight:700;color:var(--restinga)">Sua casa</p></div>
+          <div><p class="peq" style="font-weight:700;letter-spacing:.12em;color:var(--restinga)">SEU CRÉDITO</p><p class="d" style="font-size:var(--t-xl);color:var(--restinga);margin-top:1mm">R$ 12,50</p></div>
+          <p class="peq">Use até <b>60 dias</b> depois de cada visita</p>
+          <div>
+            <div class="linha"><span>Visita de R$ 120</span><b>+ R$ 6,00</b></div>
+            <div class="linha"><span>Visita de R$ 50</span><b>+ R$ 2,50</b></div>
+            <div class="linha"><span>Visita de R$ 80</span><b>+ R$ 4,00</b></div>
+          </div>
+        </div></div>
+        <p class="leg">Ilustração do cartão de cashback</p>
+      </div>
+    </div>
+  </div>
+  <div class="rod"><img src="img/simbolo.png" alt=""><span class="peq" style="font-weight:400">Exemplo ilustrativo: percentual, validade e gasto mínimo são definidos por você.</span><span class="n"></span></div>
 </section>
 
 <!-- PERSONALIZAÇÃO: MORADOR × TURISTA -->
@@ -317,9 +436,9 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
       <div><div class="pc"><img src="img/sonhos/painel-registrar.webp" alt="Painel do dono"></div><p class="leg">Painel da Sonhos do Rosa: 1 selo por estadia</p></div>
       <ul class="lista">
         <li><span class="ic sm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><div><h3>Busca por código ou QR</h3><p class="peq">Digita o código ou escaneia com a câmera.</p></div></li>
-        <li><span class="ic sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Visita e valor</h3><p class="peq">O selo entra sozinho quando bate a regra.</p></div></li>
+        <li><span class="ic sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Visita e valor</h3><p class="peq">Selo, pontos ou cashback entram sozinhos pela regra.</p></div></li>
         <li><span class="ic sm"><svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span><div><h3>Corrige e remove</h3><p class="peq">Errou? Ajusta ou retira, com histórico.</p></div></li>
-        <li><span class="ic sm"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><h3>Entrega a recompensa</h3><p class="peq">Um toque e o cartão recomeça.</p></div></li>
+        <li><span class="ic sm"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><h3>Entrega a recompensa</h3><p class="peq">Um toque e o cartão se atualiza.</p></div></li>
       </ul>
     </div>
   </div>
@@ -387,7 +506,7 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
       <div style="display:grid;gap:5mm">
         <div class="g3" style="gap:5mm">
           <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><h3 style="min-height:2.3em">Site do cartão</h3><p class="peq">Página de cadastro e cartão com a identidade, as cores e as fotos da sua casa.</p></div>
-          <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h.01M11 15h2"/></svg></span><h3 style="min-height:2.3em">Cartão próprio</h3><p class="peq">Selo desenhado para a casa, meta e recompensa do seu&nbsp;jeito.</p></div>
+          <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h.01M11 15h2"/></svg></span><h3 style="min-height:2.3em">Cartão próprio</h3><p class="peq">Selos, pontos ou cashback, com a regra e os prêmios do seu&nbsp;jeito.</p></div>
           <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><h3 style="min-height:2.3em">Google e Apple Wallet</h3><p class="peq">O cliente salva o cartão na carteira do celular, Android ou iPhone<sup>*</sup>.</p></div>
         </div>
         <div style="display:flex;align-items:center;gap:6mm;background:#fff;border-radius:var(--r);padding:5mm 7mm">
@@ -402,7 +521,7 @@ sup{font-size:1em;vertical-align:.25em;line-height:0}
       <div style="background:var(--restinga);color:var(--areia);border-radius:var(--r);padding:7mm;display:flex;flex-direction:column;gap:4mm">
         <span class="chip" style="background:var(--lima);color:var(--restinga);align-self:flex-start">SÓ PARA O PILOTO</span>
         <div><p class="peq lima" style="font-weight:700;letter-spacing:.12em">IMPLANTAÇÃO</p><p class="d" style="font-size:var(--t-xl);margin-top:1.5mm">R$ 299,90</p><p class="peq" style="opacity:.8">pagamento único</p></div>
-        <div style="border-top:1px solid rgba(242,235,221,.18);padding-top:4mm"><p class="peq lima" style="font-weight:700;letter-spacing:.12em">MENSALIDADE</p><p class="d" style="font-size:var(--t-xl);margin-top:1.5mm">R$ 39,90<span style="font:600 var(--t-xs) Sora">/mês</span></p><p class="peq" style="opacity:.8">+ R$ 1 por selo dado</p></div>
+        <div style="border-top:1px solid rgba(242,235,221,.18);padding-top:4mm"><p class="peq lima" style="font-weight:700;letter-spacing:.12em">MENSALIDADE</p><p class="d" style="font-size:var(--t-xl);margin-top:1.5mm">R$ 39,90<span style="font:600 var(--t-xs) Sora">/mês</span></p><p class="peq" style="opacity:.8">+ R$ 1 por selo dado</p><p class="peq" style="opacity:.8;margin-top:1mm">Pontos ou cashback: valor por visita de retorno combinado na conversa.</p></div>
         <div style="border-top:1px solid rgba(242,235,221,.18);padding-top:4mm;margin-top:auto"><p class="peq" style="font-size:10pt"><b class="lima">No máximo 3 meses.</b> Depois, você entra no plano que melhor se encaixar com as necessidades da sua casa.</p></div>
       </div>
     </div>
@@ -472,8 +591,8 @@ document.getElementById('como').innerHTML = [
   ['Escaneia o QR','Na mesa, no balcão ou na recepção.','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>'],
   ['Cadastro rápido','Só nome e celular, em uns 30 segundos.','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'],
   ['Cartão no celular','Abre no navegador, sem baixar nada.','<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'],
-  ['Selo a cada visita','Mostra o código, a equipe registra.','<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'],
-  ['Recompensa','Completou, ganha o prêmio que você definiu.','<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'],
+  ['Ganha a cada visita','Selo, pontos ou cashback: a equipe registra.','<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'],
+  ['Recompensa','Troca pelo prêmio que você definiu.','<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'],
 ].map(([t,d,ic],i,a) => { const ult = i === a.length - 1; return `<div><span class="ic" style="margin:0 auto;${ult?'background:var(--sol);color:var(--areia)':''}"><svg viewBox="0 0 24 24">${ic}</svg></span><p class="peq" style="font-weight:700;margin-top:4mm;color:var(--restinga);letter-spacing:.08em">PASSO ${i+1}</p><h3 style="margin:1.5mm 0">${t}</h3><p class="peq">${d}</p></div>`; }).join('');
 
 const bolas = (n, f, cor) => Array.from({length:n}, (_,k) => `<i class="${k<f?'f':''}" style="${k<f?`background:${cor}`:''}"></i>`).join('');
@@ -490,12 +609,16 @@ document.getElementById('negocios').innerHTML = [
   <h3>${r}</h3><p class="peq">${d}</p></div>`).join('');
 
 document.getElementById('passos').innerHTML = [
-  ['Conversa','Meta de selos, recompensa, gasto mínimo e planos.','<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'],
+  ['Conversa','Modelo, regra, prêmios, gasto mínimo e planos.','<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'],
   ['Identidade','Página, cartão e selo com a cara da sua casa.','<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2v-1a2 2 0 0 1 2-2h2a4 4 0 0 0 4-4 10 10 0 0 0-10-11Z"/>'],
   ['Painel','Acesso do dono e da equipe configurado.','<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>'],
   ['Treino e QR','Equipe treinada e material impresso.','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1"/>'],
   ['Lançamento','Primeiros cartões e acompanhamento de perto.','<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>'],
 ].map(([t,d,ic],i) => `<div><span class="ic" style="margin:0 auto"><svg viewBox="0 0 24 24">${ic}</svg></span><p class="peq" style="font-weight:700;margin-top:4mm;color:var(--restinga);letter-spacing:.08em">PASSO ${i+1}</p><h3 style="margin:1.5mm 0">${t}</h3><p class="peq">${d}</p></div>`).join('');
+
+document.getElementById('mini-selos').innerHTML = Array.from({length:10},(_,k)=>`<span style="width:7mm;height:7mm;border-radius:50%;${k<7?'background:var(--lima)':'border:1.5px dashed var(--oceano)'}"></span>`).join('');
+
+document.getElementById('escada').innerHTML = [[100,'Refri',30],[250,'Sobremesa',38],[500,'Porção',46],[1000,'Prato',54]].map(([n,t,h],i,a) => { const top = i === a.length - 1; return `<div class="degrau" style="height:${h}mm;${top?'background:var(--lima);color:var(--restinga);border-color:var(--lima)':''}"><p class="d" style="font-size:var(--t-l);${top?'':'color:var(--lima)'}">${n}</p><p class="peq">pontos</p><h3 style="${top?'color:var(--restinga)':''}">${t}</h3></div>`; }).join('');
 
 // numeração automática no rodapé
 document.querySelectorAll('section.p').forEach((s, i) => { const n = s.querySelector('.rod .n'); if (n) n.textContent = String(i + 1).padStart(2, '0'); });
