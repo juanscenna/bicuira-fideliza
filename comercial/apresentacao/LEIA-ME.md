@@ -17,3 +17,8 @@
 ## Regerar depois de editar
 - Versão de tela: `node gerar-tela.mjs`
 - PDF: abrir `apresentacao-tela.html` no Chrome → Imprimir → Salvar como PDF (sem margens, com gráficos de fundo). O tamanho da página já vem do arquivo (320 × 200 mm).
+
+## Versão para cafés e padarias
+- Fonte: `apresentacao-cafe.html` (cópia adaptada da `apresentacao-tela.html`) · PDF: `Bicuira-Fideliza-Cafes-e-Padarias.pdf`.
+- Exemplos de café, padaria e confeitaria são ilustrativos. O case real continua sendo a Pousada Sonhos do Rosa (não há café cliente ainda).
+- Regerar o PDF: abrir o HTML no Chrome → Imprimir → Salvar como PDF (sem margens, com gráficos de fundo).
