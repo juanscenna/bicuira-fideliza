@@ -9,3 +9,6 @@ Regras fixas:
 - Valores comerciais fora do padrão do piloto precisam de confirmação do Juan.
 - O Fideliza é vendido como produto pronto (decisão do Juan, nov/2026): não usar mais o selo "Produto em desenvolvimento" nos materiais comerciais. Continua proibido inventar resultados, números, depoimentos ou clientes, e telas que ainda não existem só aparecem como "ilustração".
 - Modelos de fidelidade: selos, pontos e cashback, um modelo por estabelecimento.
+
+## Pontos, cashback e venda
+Antes de mexer em pontos, cashback, cobrança, apresentações ou vídeo, leia `docs/PONTOS-E-CASHBACK.md`: tem tudo o que já foi decidido e o que falta (pontos e cashback ainda não estão construídos).

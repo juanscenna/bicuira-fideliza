@@ -1,0 +1,64 @@
+# Pontos, cashback e venda: decisões e próximos passos
+
+Resumo das conversas de nov–dez/2026 entre o Juan e o assistente. **Nada de pontos ou cashback está construído ainda**: o sistema hoje só tem selos. Este documento guarda o que foi decidido para continuar de onde parou.
+
+## 1. De onde veio
+Um cliente (restaurante) pediu **pontos em vez de cartão de selos**: R$ 1 = 1 ponto e troca por prêmios em vários níveis (ex.: 100 refri, 200 sobremesa, 1000 um prato). Prêmios e valores ficam **100% a critério do estabelecimento**. Ele gostou da ideia e está fazendo as contas; a meta é fechar **antes do verão**.
+
+## 2. Os três modelos
+| | Selos (pronto) | Pontos (a construir) | Cashback (a construir) |
+|---|---|---|---|
+| Conta | visitas | reais gastos | reais gastos |
+| Prêmio | um só, ao completar | escada de prêmios, o cliente escolhe | crédito em R$ na próxima visita |
+| Depois do resgate | cartão recomeça | **desconta e o resto do saldo continua** | crédito usado sai do saldo |
+| Bom para | quem vem sempre (café, almoço) | conta que varia, cardápio com vários prêmios | quem quer simples; encomendas |
+
+- **Um modelo por estabelecimento** (decisão do Juan). Combinação aceitável no futuro: um modelo para morador e outro para turista (os dois planos já existem).
+- **Nunca os três juntos para o mesmo cliente**: pontos + cashback + selo premiam a mesma conta várias vezes (~13% da conta somando tudo). Regra: cada visita gera uma coisa só.
+
+## 3. Pontos — como funciona
+- Configurável por estabelecimento: **pontos por real** (centavos arredondados para baixo), **gasto mínimo**, **lista de prêmios** (nome, custo em pontos, ativo), validade dos pontos (opcional).
+- **Escada de prêmios**: cada degrau vale mais que o anterior, e o prêmio grande precisa compensar a espera. Conta para mostrar ao dono: `retorno = custo do prêmio ÷ pontos`. Alvo saudável: **~3% a 5%** em todos os degraus.
+- **Cartão**: saldo grande, barra até o **próximo prêmio ainda não alcançado** ("Faltam 158 para…"), lista de prêmios com os já liberados destacados. Animação uma vez só, desligada com reduzir movimento.
+- **Wallet**: Google tem dois campos de saldo nativos; a faixa de selos (imagem gerada) vira a barra de progresso. Apple: saldo na frente, prêmios no verso.
+- **Caixa**: digita o valor → "✓ Gera 42 pontos". Resgate mostra só os prêmios que o saldo cobre. +/− manual com motivo e "Desfazer".
+- **Proteção**: confirmação acima de um valor alto (um zero a mais, R$ 420 em vez de R$ 42, sai caro).
+- **A decidir**: validade dos pontos (sugestão: vencem após 12 meses sem visita, com aviso "seus pontos vencem em 30 dias"); o que acontece ao remover uma visita cujos pontos já foram trocados (sugestão: saldo nunca negativo, registra no histórico).
+- **Técnico**: construir o saldo e o histórico **genéricos** (selos, pontos ou R$), só inserção como `eventos_carimbo`, para cashback entrar depois sem refazer.
+
+## 4. Cashback — exemplo usado
+- **5% da conta vira crédito, válido por 60 dias**, usado como desconto na próxima visita (o Juan achou 5% talvez alto; é exemplo, cada casa define).
+- Ainda a decidir: limite de uso (ex.: crédito paga até 50% da conta), gasto mínimo para gerar/usar, se acumula com outras promoções.
+- Ideia: cashback curto funciona bem para turista (volta na mesma temporada).
+
+## 5. Cobrança (proposta do Juan)
+- **Implantação R$ 299,90** (ajuda a pagar o Apple Developer; Apple Wallet passa a ser **incluído**).
+- **Mensalidade R$ 39,90**.
+- **Selos**: + R$ 1 por selo dado (já funciona e é contado no sistema).
+- **Pontos e cashback**: **2% sobre o gasto das visitas de retorno**, sem teto, com o discurso de "crescer junto". A primeira visita (cadastro) não conta. **Não aparece nas apresentações**: o Juan negocia na conversa.
+- Riscos conversados: 2% soa como taxa sobre faturamento e pode levar o dono a não registrar visitas (com pontos, o próprio cliente cobra o registro, o que reduz o risco). Alternativas se o cliente hesitar: teto mensal, ou valor fixo por visita pontuada (R$ 0,30–0,50).
+- **Café/padaria**: R$ 1 por selo pesa muito em conta pequena (cafezinho de R$ 8 = 12%). Pensar em valor menor por selo ou gasto mínimo para o selo. Decisão do Juan, ainda em aberto.
+
+## 6. Apresentações (prontas)
+Em `comercial/apresentacao/` (ver o `LEIA-ME.md` de lá):
+- **Geral**: `apresentacao-tela.html` → `Bicuira-Fideliza-Apresentacao.pdf` (21 slides, três modelos nos slides 6 a 10).
+- **Cafés e padarias**: `apresentacao-cafe.html` → `Bicuira-Fideliza-Cafes-e-Padarias.pdf`.
+- Sem selo "Produto em desenvolvimento" (decisão do Juan). Cartões de pontos/cashback/café são **ilustração**, marcados como tal; o único case real é a **Pousada Sonhos do Rosa**.
+- Pendências: confirmar se o Google Wallet já foi liberado (hoje há nota "após a aprovação do Google e da Apple"); confirmar a frase "Estamos buscando … para fechar este piloto".
+- O Juan vai apagar as apresentações do site (`site-bicuira`); a página `/fideliza` do site ainda mostra "em desenvolvimento".
+
+## 7. Vídeo (ideia, não gravado)
+**Até 40 s, vertical, com legenda**, tom de anúncio para dono de estabelecimento:
+
+| Tempo | Tela | Fala |
+|---|---|---|
+| 0–5 s | Você / logo | "Dono de restaurante, bar ou pousada: agora a Bicuíra tem o cartão de pontos." |
+| 5–15 s | Cartão, pontos subindo 0 → 87 | "Cada real que o cliente gasta vira ponto. Gastou R$ 87? Ganhou 87 pontos, direto no celular, sem aplicativo." |
+| 15–27 s | Barra andando, prêmios liberando | "E ele escolhe o prêmio: com 100 pontos, um refri; com 1000, um prato. Ele sempre está perto de ganhar alguma coisa, e por isso volta." |
+| 27–35 s | Logos de casas no cartão | "Com a cara da tua casa, e tu decide os prêmios e quanto vale cada ponto." |
+| 35–40 s | Logo + WhatsApp | "Bicuíra Fideliza: chama no WhatsApp e eu te mostro como fica no teu." |
+
+Versão para o cliente que pediu: abrir com "Fala, [nome]! Olha como ficou o cartão de pontos do [restaurante]" e o cartão com a logo e os prêmios dele; depois mandar **áudio com a proposta** e a "lição de casa": lista de prêmios e pontos, valor do ponto, gasto mínimo, regra morador/turista, logo e fotos. Não prometer resultado; usar clientes fictícios.
+
+## 8. Próximo passo
+**Construir o modelo de pontos no sistema** (modelo de dados genérico, cartão web, Wallet, painel: registrar valor, resgatar prêmio, configurar prêmios no admin). Isso libera os prints reais e a gravação do vídeo. Prazo vendido ao cliente: **10 dias úteis** após a aprovação.
