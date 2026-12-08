@@ -8,21 +8,24 @@ import { formatarReais } from "@/lib/dominio/dinheiro";
 export default async function AdminInicio() {
   await exigirSuperAdmin();
   const supabase = await supabaseServidor();
-  const { data: estabelecimentos } = await supabase
+  const { data: estabelecimentos, error: erroLista } = await supabase
     .from("estabelecimentos")
-    .select("id, nome, slug, ativo, clientes(count)")
+    .select("id, nome, slug, ativo")
     .order("nome");
+  if (erroLista) console.error("[admin] lista de estabelecimentos:", erroLista.message);
   // resumo de cada um (desde o início): visitas e gasto registrado
   const resumos = new Map(
     await Promise.all(
       (estabelecimentos ?? []).map(async (e) => {
-        const [{ data }, { data: selos }] = await Promise.all([
+        const [{ data }, { data: selos }, { count: totalClientes }] = await Promise.all([
           supabase.rpc("metricas", { p_desde: null, p_plano: null, p_estab: e.id }),
           supabase.rpc("selos_por_mes", { p_estab: e.id, p_meses: 2 }),
+          // contagem separada (o "clientes(count)" embutido não combina com a leitura por coluna)
+          supabase.from("clientes").select("id", { count: "exact", head: true }).eq("estabelecimento_id", e.id),
         ]);
         const m = data as { total_visitas: number; gasto_total_centavos: number } | null;
         const [mesAtual, mesPassado] = (selos ?? []) as { selos: number }[];
-        return [e.id, m ? { ...m, selosMes: mesAtual?.selos ?? 0, selosMesPassado: mesPassado?.selos ?? 0 } : null] as const;
+        return [e.id, { ...(m ?? {}), totalClientes: totalClientes ?? 0, selosMes: mesAtual?.selos ?? 0, selosMesPassado: mesPassado?.selos ?? 0 }] as const;
       }),
     ),
   );
@@ -37,7 +40,7 @@ export default async function AdminInicio() {
       </div>
       <ul className="flex flex-col gap-3">
         {(estabelecimentos ?? []).map((e) => {
-          const total = (e.clientes as unknown as { count: number }[])[0]?.count ?? 0;
+          const total = resumos.get(e.id)?.totalClientes ?? 0;
           return (
             <li key={e.id}>
               <Link
