@@ -198,3 +198,31 @@ describe("cobrança: gasto em visitas de retorno", () => {
     expect(r.rows[0]).toEqual({ visitas: 2, g: 10000 });
   });
 });
+
+describe("cobrança: consumo no cartão", () => {
+  it("soma todas as visitas do mês, a primeira também, sem as removidas", async () => {
+    await visita(5000);
+    await visita(8000);
+    await visita(2000);
+    await comoSistema(db);
+    await db.query("update visitas set desfeita_em = now() where id = (select id from visitas where cliente_id = $1 and valor_centavos = 2000)", [cliente]);
+    await comoUsuario(db, DONO);
+    const r = await db.query("select visitas, gasto_centavos::int g from consumo_por_mes(null, 1)");
+    expect(r.rows[0]).toEqual({ visitas: 2, g: 13000 });
+  });
+
+  it("o dono não lê o consumo de outro estabelecimento", async () => {
+    await visita(5000);
+    await comoUsuario(db, DONO_SELOS);
+    const r = await db.query("select gasto_centavos::int g from consumo_por_mes($1, 1)", [ESTAB]);
+    expect(r.rows[0]).toEqual({ g: 0 });
+  });
+
+  it("o percentual vem 1,5 e só o super admin muda", async () => {
+    await comoUsuario(db, DONO);
+    const r = await db.query("select percentual_consumo::text p from estabelecimentos where id = $1", [ESTAB]);
+    expect(r.rows[0]).toEqual({ p: "1.50" });
+    const u = await db.query("update estabelecimentos set percentual_consumo = 0 where id = $1", [ESTAB]);
+    expect(u.rowCount).toBe(0);
+  });
+});

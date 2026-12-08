@@ -11,7 +11,7 @@ import { classesBotao } from "@/components/ui/Botao";
 import { qrSvg } from "@/lib/qr";
 import { SITE_URL } from "@/lib/env";
 import { supabaseServidor } from "@/lib/supabase/servidor";
-import { RetornoDados, SelosDados, type RetornoMes, type SelosMes } from "@/components/painel/SelosDados";
+import { ConsumoDados, SelosDados, type ConsumoMes, type SelosMes } from "@/components/painel/SelosDados";
 
 export default async function EditarEstabelecimento({ params, searchParams }: PageProps<"/admin/[id]">) {
   await exigirSuperAdmin();
@@ -21,11 +21,11 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
   if (!estab) notFound();
 
   const supabase = await supabaseServidor();
-  const [donos, qrPagina, selos, retorno] = await Promise.all([
+  const [donos, qrPagina, selos, consumo] = await Promise.all([
     donosDoEstabelecimento(id),
     qrSvg(`${SITE_URL}/${estab.slug}`),
     supabase.rpc("selos_por_mes", { p_estab: id, p_meses: 12 }),
-    supabase.rpc("retorno_por_mes", { p_estab: id, p_meses: 12 }),
+    supabase.rpc("consumo_por_mes", { p_estab: id, p_meses: 12 }),
   ]);
   const inicial = { ...estab, id: undefined, logo_path: undefined };
   const urlPublica = `${SITE_URL}/${estab.slug}`;
@@ -59,9 +59,10 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
       </div>
 
       {estab.modelo === "pontos" ? (
-        <RetornoDados
-          meses={(retorno.data ?? []) as RetornoMes[]}
-          explicacao="Para a cobrança de pontos (percentual sobre o gasto de retorno): soma das visitas que não são a primeira do cliente, sem as removidas. Cliente apagado sai da conta."
+        <ConsumoDados
+          meses={(consumo.data ?? []) as ConsumoMes[]}
+          percentual={estab.percentual_consumo}
+          explicacao="Base da cobrança de pontos: soma de todas as visitas registradas no mês (a primeira do cliente também), sem as removidas. O dono vê este mesmo bloco em Métricas. Cliente apagado sai da conta."
         />
       ) : (
         <SelosDados

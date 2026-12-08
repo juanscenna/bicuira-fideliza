@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatarReais, lerReais } from "@/lib/dominio/dinheiro";
+import { formatarPercentual, formatarReais, lerPercentual, lerReais, percentualDe } from "@/lib/dominio/dinheiro";
 
 describe("dinheiro", () => {
   it.each([
@@ -21,5 +21,22 @@ describe("dinheiro", () => {
 
   it("formata em reais", () => {
     expect(formatarReais(1500).replace(/\s/g, " ")).toBe("R$ 15,00");
+  });
+});
+
+describe("percentual sobre o consumo", () => {
+  it("calcula 1,5% em centavos, arredondando", () => {
+    expect(percentualDe(1842000, 1.5)).toBe(27630);
+    expect(percentualDe(4290, 1.5)).toBe(64); // 64,35 centavos
+    expect(percentualDe(0, 1.5)).toBe(0);
+    expect(percentualDe(10000, 2)).toBe(200);
+  });
+  it("formata e lê o percentual", () => {
+    expect(formatarPercentual(1.5)).toBe("1,5%");
+    expect(formatarPercentual(2)).toBe("2%");
+    expect(lerPercentual("1,5")).toBe(1.5);
+    expect(lerPercentual("1.5%")).toBe(1.5);
+    expect(lerPercentual("abc")).toBeNull();
+    expect(lerPercentual("150")).toBeNull();
   });
 });

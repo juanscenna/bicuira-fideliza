@@ -147,3 +147,4 @@ Decisões que não estavam no documento original (`prompt-bicuira-fideliza.md`).
 56. **Ajuste manual de pontos exige motivo.** Ajuste e troca de prêmio podem ser desfeitos em 10 minutos; a visita pode ser removida a qualquer momento (o "Desfazer" depois de registrar é a remoção).
 57. **Confirmação de valor alto** no caixa a partir de um valor configurável (padrão R$ 300).
 58. **Pontos não vencem** por enquanto (validade a decidir).
+59. **Cobrança de pontos: percentual sobre o consumo do mês** (todas as visitas registradas, sem as removidas), padrão 1,5%, configurável por estabelecimento. O dono vê em Métricas o consumo em destaque e o valor do percentual em letra pequena.

@@ -9,7 +9,7 @@ import { registrarAuditoria } from "@/lib/auditoria";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { apagarClientePorId } from "@/lib/lgpd";
 import { supabaseServidor } from "@/lib/supabase/servidor";
-import { lerReais } from "@/lib/dominio/dinheiro";
+import { lerPercentual, lerReais } from "@/lib/dominio/dinheiro";
 import type { TipoNegocio } from "@/lib/dominio/negocio";
 import { validarEstabelecimento, type DadosEstabelecimento, type ErrosForm, type Modelo, type PremioForm } from "@/lib/dominio/estabelecimento";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
@@ -52,6 +52,7 @@ function lerFormulario(form: FormData): DadosEstabelecimento {
     modelo,
     pontos_por_real: modelo === "pontos" ? inteiro(form, "pontos_por_real") : 1,
     valor_alerta_centavos: modelo === "pontos" ? (lerReais(texto(form, "valor_alerta")) ?? NaN) : 30000,
+    percentual_consumo: modelo === "pontos" ? (lerPercentual(texto(form, "percentual_consumo")) ?? NaN) : 1.5,
     premios: modelo === "pontos" ? lerPremios(form) : [],
     // pousada: 1 selo por estadia, sem gasto mínimo
     gasto_minimo_centavos: texto(form, "tipo_negocio") === "pousada" ? 0 : (lerReais(texto(form, "gasto_minimo")) ?? NaN),

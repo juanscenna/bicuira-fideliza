@@ -4,6 +4,7 @@ import { startTransition, useActionState, useState, type ReactNode } from "react
 import { AlertTriangle, CheckCircle2, Plus, Trash2 } from "lucide-react";
 import { Botao } from "@/components/ui/Botao";
 import { Campo } from "@/components/ui/Campo";
+import { formatarPercentual } from "@/lib/dominio/dinheiro";
 import { gerarSlug, MODELOS, type DadosEstabelecimento, type Modelo, type PremioForm } from "@/lib/dominio/estabelecimento";
 import { PADRAO_POR_NEGOCIO, selaPorEstadia, TIPOS_NEGOCIO, type TipoNegocio } from "@/lib/dominio/negocio";
 import type { EstadoForm } from "@/app/admin/acoes";
@@ -152,6 +153,15 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
                   defaultValue={centavosParaTexto(inicial.valor_alerta_centavos)}
                   ajuda="Evita um zero a mais (R$ 420 em vez de R$ 42)."
                   erro={erros.valor_alerta}
+                />
+                <Campo
+                  id="percentual_consumo"
+                  name="percentual_consumo"
+                  rotulo="Percentual da Bicuíra sobre o consumo (%)"
+                  inputMode="decimal"
+                  defaultValue={formatarPercentual(inicial.percentual_consumo).replace("%", "")}
+                  ajuda="Ex.: 1,5. O dono vê o consumo do mês e este percentual em Métricas."
+                  erro={erros.percentual_consumo}
                 />
               </div>
               <EditorPremios premios={premios} onChange={setPremios} erro={erros.premios} />

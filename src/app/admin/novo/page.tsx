@@ -25,6 +25,7 @@ export default async function NovoEstabelecimento() {
           modelo: "selos",
           pontos_por_real: 1,
           valor_alerta_centavos: 30000,
+          percentual_consumo: 1.5,
           premios: [],
           ...PADRAO_POR_NEGOCIO.restaurante,
           max_personalizadas_semana: 2,

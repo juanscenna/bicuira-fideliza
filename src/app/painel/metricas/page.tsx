@@ -5,7 +5,7 @@ import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
 import { diasAtras } from "@/lib/dominio/datas";
-import { SelosDados, type SelosMes } from "@/components/painel/SelosDados";
+import { ConsumoDados, SelosDados, type ConsumoMes, type SelosMes } from "@/components/painel/SelosDados";
 
 type M = {
   clientes_cadastrados: number;
@@ -38,8 +38,11 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
   const supabase = await supabaseServidor();
   let consultaSelos = supabase.from("selos_dados").select("delta").eq("estabelecimento_id", estabelecimento.id);
   if (desde) consultaSelos = consultaSelos.gte("criado_em", desde);
-  const [planosAtivos, selos, selosPeriodo, ...resultados] = await Promise.all([
+  const pontos = estabelecimento.modelo === "pontos";
+  const [planosAtivos, consumo, config, selos, selosPeriodo, ...resultados] = await Promise.all([
     supabase.from("planos").select("tipo").eq("ativo", true),
+    pontos ? supabase.rpc("consumo_por_mes", { p_estab: estabelecimento.id, p_meses: 6 }) : null,
+    pontos ? supabase.from("estabelecimentos").select("percentual_consumo").eq("id", estabelecimento.id).maybeSingle() : null,
     supabase.rpc("selos_por_mes", { p_estab: estabelecimento.id, p_meses: 6 }),
     consultaSelos,
     ...([null, "morador", "turista"] as const).map((plano) =>
@@ -90,7 +93,13 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-4xl text-restinga">Métricas</h1>
 
-      {estabelecimento.modelo === "pontos" ? null : (
+      {pontos ? (
+        <ConsumoDados
+          meses={(consumo?.data ?? []) as ConsumoMes[]}
+          percentual={Number(config?.data?.percentual_consumo ?? 1.5)}
+          explicacao={t("Soma dos valores registrados nas visitas dos clientes do cartão no mês, sem as removidas.")}
+        />
+      ) : (
         <SelosDados
           meses={(selos.data ?? []) as SelosMes[]}
           explicacao={t("Selos ganhos pelos clientes no mês (visitas e +1 manual), já descontados os desfeitos e removidos. Base da cobrança mensal.")}

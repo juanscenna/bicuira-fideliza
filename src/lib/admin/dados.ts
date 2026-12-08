@@ -32,6 +32,7 @@ export async function carregarEstabelecimento(id: string): Promise<Estabelecimen
     modelo: e.modelo,
     pontos_por_real: e.pontos_por_real,
     valor_alerta_centavos: e.valor_alerta_centavos,
+    percentual_consumo: Number(e.percentual_consumo ?? 1.5),
     premios: ((e.premios ?? []) as { id: string; nome: string; pontos: number; ativo: boolean }[]).sort((a, b) => a.pontos - b.pontos),
     logo_path: e.logo_path,
     gasto_minimo_centavos: e.gasto_minimo_centavos,

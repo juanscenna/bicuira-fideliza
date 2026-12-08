@@ -35,7 +35,7 @@ Um cliente (restaurante) pediu **pontos em vez de cartão de selos**: R$ 1 = 1 p
 - **Implantação R$ 299,90** (ajuda a pagar o Apple Developer; Apple Wallet passa a ser **incluído**).
 - **Mensalidade R$ 39,90**.
 - **Selos**: + R$ 1 por selo dado (já funciona e é contado no sistema).
-- **Pontos e cashback**: **2% sobre o gasto das visitas de retorno**, sem teto, com o discurso de "crescer junto". A primeira visita (cadastro) não conta. **Não aparece nas apresentações**: o Juan negocia na conversa.
+- **Pontos e cashback**: percentual sobre o **consumo registrado no cartão no mês** (todas as visitas, a primeira também), sem teto, com o discurso de "crescer junto". **Atualização dez/2026:** o Juan fechou **1,5%** (antes a proposta era 2% só sobre as visitas de retorno). O percentual é por estabelecimento (campo no admin, padrão 1,5%). **Não aparece nas apresentações**: o Juan negocia na conversa.
 - Riscos conversados: 2% soa como taxa sobre faturamento e pode levar o dono a não registrar visitas (com pontos, o próprio cliente cobra o registro, o que reduz o risco). Alternativas se o cliente hesitar: teto mensal, ou valor fixo por visita pontuada (R$ 0,30–0,50).
 - **Café/padaria**: R$ 1 por selo pesa muito em conta pequena (cafezinho de R$ 8 = 12%). Pensar em valor menor por selo ou gasto mínimo para o selo. Decisão do Juan, ainda em aberto.
 
@@ -71,6 +71,6 @@ Versão para o cliente que pediu: abrir com "Fala, [nome]! Olha como ficou o car
 - **Wallet**: Apple: saldo no topo (avisa "Seus pontos: %@"), próximo prêmio na frente, escada no verso. Google: saldo nativo (`loyaltyPoints`), imagem de destaque com a barra (`/api/wallet/pontos/<slug>/<saldo>.png`) e prêmios nos detalhes.
 - **Avisos automáticos**: "prêmio disponível" quando uma visita libera um prêmio novo (uma vez até a próxima troca); "sentimos sua falta" e "recompensa esquecida" com textos de pontos. "Falta pouco" não sai no modelo de pontos.
 - **Decisões tomadas na construção** (as sugestões da seção 3): saldo **nunca negativo** — se uma visita é removida/corrigida depois que os pontos foram trocados, sai só o que resta e o histórico avisa. **Validade dos pontos: não implementada** (pontos não vencem) — falta o Juan decidir.
-- **Cobrança**: o admin de um estabelecimento de pontos mostra "Gasto em visitas de retorno" por mês (a 1ª visita do cliente não conta). O percentual não aparece em lugar nenhum.
+- **Cobrança** (atualizado em dez/2026): em **Métricas**, o dono vê o bloco "Consumo no cartão" com o total do mês em destaque e, em letra pequena, "Bicuíra Fideliza (1,5% do consumo): R$ …", além dos meses anteriores. O admin mostra o mesmo bloco. O percentual fica em "Percentual da Bicuíra sobre o consumo" no admin (`estabelecimentos.percentual_consumo`, padrão 1,5; migration `20261208001700_consumo.sql`, função `consumo_por_mes`). Visitas removidas não contam; cliente apagado sai da conta. A função `retorno_por_mes` continua no banco, mas não é mais usada na tela.
 - **Teste local**: `npm run db:resetar` cria "Pontos Teste" (`dono@pontos-teste.test` / `pontos-teste-local`) com uma escada fictícia.
 - **Ainda falta**: validade dos pontos; tela de clientes do admin (`/admin/<id>/clientes`) e CSV ainda mostram só carimbos; prints reais e o vídeo.

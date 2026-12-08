@@ -19,3 +19,21 @@ export function lerReais(texto: string): number | null {
   const valor = Math.round(Number(normalizado) * 100);
   return Number.isFinite(valor) && valor >= 0 ? valor : null;
 }
+
+/** Parte da Bicuíra sobre o consumo: 1.842.000 centavos a 1,5% → 27.630 (arredonda para o centavo mais próximo). */
+export function percentualDe(centavos: number, percentual: number) {
+  return Math.round((centavos * Math.round(percentual * 100)) / 10000);
+}
+
+/** 1.5 → "1,5%" · 2 → "2%" */
+export function formatarPercentual(percentual: number) {
+  return `${new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(percentual)}%`;
+}
+
+/** "1,5", "1.5", "2", "1,5%" → 1.5 · inválido → null */
+export function lerPercentual(texto: string): number | null {
+  const limpo = texto.replace(/[%\s]/g, "").replace(",", ".");
+  if (!/^\d{1,3}(\.\d{1,2})?$/.test(limpo)) return null;
+  const valor = Number(limpo);
+  return valor >= 0 && valor <= 100 ? valor : null;
+}

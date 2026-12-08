@@ -9,6 +9,7 @@ const base: DadosEstabelecimento = {
   modelo: "selos",
   pontos_por_real: 1,
   valor_alerta_centavos: 30000,
+  percentual_consumo: 1.5,
   premios: [],
   gasto_minimo_centavos: 1500,
   dias_inatividade: 30,

@@ -1,3 +1,5 @@
+import { formatarPercentual, formatarReais, percentualDe } from "@/lib/dominio/dinheiro";
+
 // "Selos dados" por mês: base da cobrança (valor fixo + valor por selo). Usado no painel do dono e no admin.
 // Regra do que conta: supabase/migrations/20261108001500_selos_dados.sql e docs/DECISOES.md.
 
@@ -46,44 +48,53 @@ export function SelosDados({ meses, explicacao }: { meses: SelosMes[]; explicaca
   );
 }
 
-export type RetornoMes = { mes: string; visitas: number; gasto_centavos: number | string };
+export type ConsumoMes = { mes: string; visitas: number; gasto_centavos: number | string };
 
-const reais = (c: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(c / 100);
-
-/** Pontos (e cashback): gasto nas visitas de retorno por mês — base da cobrança variável. Só no admin. */
-export function RetornoDados({ meses, explicacao }: { meses: RetornoMes[]; explicacao: string }) {
+/**
+ * Pontos (e cashback): consumo registrado no cartão por mês, em destaque, e o percentual da Bicuíra
+ * em letra pequena. Base da cobrança variável. Usado no painel do dono e no admin.
+ */
+export function ConsumoDados({ meses, percentual, explicacao }: { meses: ConsumoMes[]; percentual: number; explicacao: string }) {
   const [atual, ...anteriores] = meses;
   if (!atual) return null;
+  const rotuloPct = formatarPercentual(percentual);
+  const gasto = (m: ConsumoMes) => Number(m.gasto_centavos);
   return (
-    <section aria-labelledby="titulo-retorno" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
+    <section aria-labelledby="titulo-consumo" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
       <div className="flex flex-col gap-1">
-        <h2 id="titulo-retorno" className="font-display text-2xl text-restinga">
-          Gasto em visitas de retorno
+        <h2 id="titulo-consumo" className="font-display text-2xl text-restinga">
+          Consumo no cartão
         </h2>
         <p className="text-sm text-carvao/80">{explicacao}</p>
       </div>
       <p className="flex flex-col items-start gap-1">
-        <span className="font-display text-5xl leading-none text-carvao tabular-nums">{reais(Number(atual.gasto_centavos))}</span>
+        <span className="font-display text-5xl leading-none text-carvao tabular-nums sm:text-6xl">{formatarReais(gasto(atual))}</span>
         <span className="text-sm font-semibold text-restinga first-letter:uppercase">
           {nomeMes(atual.mes)} (até agora) · {atual.visitas} {atual.visitas === 1 ? "visita" : "visitas"}
         </span>
       </p>
+      <p className="border-t border-carvao/10 pt-3 text-sm text-carvao/80">
+        Bicuíra Fideliza ({rotuloPct} do consumo):{" "}
+        <strong className="font-semibold text-carvao tabular-nums">{formatarReais(percentualDe(gasto(atual), percentual))}</strong>
+      </p>
       {anteriores.length ? (
         <table className="w-full text-left">
-          <caption className="sr-only">Gasto em visitas de retorno nos meses anteriores</caption>
+          <caption className="sr-only">Consumo no cartão nos meses anteriores</caption>
           <thead>
             <tr className="border-b border-carvao/10 text-sm text-carvao/80">
               <th scope="col" className="py-2 font-semibold">Mês</th>
-              <th scope="col" className="py-2 text-right font-semibold">Visitas</th>
-              <th scope="col" className="py-2 text-right font-semibold">Gasto</th>
+              <th scope="col" className="py-2 pl-3 text-right font-semibold">Consumo</th>
+              <th scope="col" className="py-2 pl-3 text-right font-semibold">{rotuloPct}</th>
             </tr>
           </thead>
           <tbody>
             {anteriores.map((m) => (
               <tr key={m.mes} className="border-b border-carvao/5 last:border-0">
                 <th scope="row" className="py-2 font-normal first-letter:uppercase">{nomeMes(m.mes)}</th>
-                <td className="py-2 text-right tabular-nums">{m.visitas}</td>
-                <td className="py-2 text-right font-semibold tabular-nums">{reais(Number(m.gasto_centavos))}</td>
+                <td className="py-2 pl-3 text-right font-semibold whitespace-nowrap tabular-nums">{formatarReais(gasto(m))}</td>
+                <td className="py-2 pl-3 text-right text-sm whitespace-nowrap text-carvao/80 tabular-nums">
+                  {formatarReais(percentualDe(gasto(m), percentual))}
+                </td>
               </tr>
             ))}
           </tbody>

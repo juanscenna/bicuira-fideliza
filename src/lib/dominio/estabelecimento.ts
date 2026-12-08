@@ -48,6 +48,8 @@ export type DadosEstabelecimento = {
   pontos_por_real: number;
   /** pontos: o caixa confirma valores a partir deste (um zero a mais sai caro) */
   valor_alerta_centavos: number;
+  /** pontos: percentual da Bicuíra sobre o consumo registrado no mês (1.5 = 1,5%) */
+  percentual_consumo: number;
   premios: PremioForm[];
   gasto_minimo_centavos: number;
   /** null = sem limite (o cliente nunca vira inativo) */
@@ -87,6 +89,8 @@ export function validarEstabelecimento(d: DadosEstabelecimento): ErrosForm {
       erros.pontos_por_real = "Entre 1 e 100 pontos por real.";
     if (!Number.isInteger(d.valor_alerta_centavos) || d.valor_alerta_centavos < 0)
       erros.valor_alerta = "Informe um valor em reais, como 300,00.";
+    if (!Number.isFinite(d.percentual_consumo) || d.percentual_consumo < 0 || d.percentual_consumo > 100)
+      erros.percentual_consumo = "Informe o percentual, como 1,5.";
     const erroPremios = validarPremios(d.premios);
     if (erroPremios) erros.premios = erroPremios;
   }
