@@ -190,6 +190,10 @@ describe("cobrança: gasto em visitas de retorno", () => {
     await visita(5000);
     await visita(8000);
     await visita(2000);
+    // no teste as três visitas têm o mesmo horário (mesma transação): a de R$ 50 vira a primeira
+    await comoSistema(db);
+    await db.query("update visitas set criado_em = now() - interval '1 minute' where cliente_id = $1 and valor_centavos = 5000", [cliente]);
+    await comoUsuario(db, DONO);
     const r = await db.query("select visitas, gasto_centavos::int g from retorno_por_mes(null, 1)");
     expect(r.rows[0]).toEqual({ visitas: 2, g: 10000 });
   });
