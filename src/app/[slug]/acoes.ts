@@ -17,6 +17,7 @@ export type EstadoCadastro = {
 
 // Muita gente usa o Wi-Fi do restaurante (mesmo IP): limite generoso, só para barrar robôs.
 const LIMITE_POR_IP = 30;
+const LIMITE_POR_TELEFONE = 10;
 const JANELA_SEGUNDOS = 10 * 60;
 
 export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: FormData): Promise<EstadoCadastro> {
@@ -42,7 +43,13 @@ export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: F
     p_maximo: LIMITE_POR_IP,
     p_janela_segundos: JANELA_SEGUNDOS,
   });
-  if (permitido === false) return { mensagem: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
+  if (permitido !== true) return { mensagem: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
+  const { data: permitidoTel } = await admin.rpc("consumir_limite", {
+    p_chave: `cadastro-tel:${slug}:${telefone}`,
+    p_maximo: LIMITE_POR_TELEFONE,
+    p_janela_segundos: JANELA_SEGUNDOS,
+  });
+  if (permitidoTel !== true) return { mensagem: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
 
   const { data, error } = await admin.rpc("cadastrar_cliente", {
     p_slug: slug,
@@ -100,7 +107,13 @@ export async function abrirCartao(slug: string, _anterior: EstadoAbrir, form: Fo
     p_maximo: LIMITE_POR_IP,
     p_janela_segundos: JANELA_SEGUNDOS,
   });
-  if (permitido === false) return { erro: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
+  if (permitido !== true) return { erro: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
+  const { data: permitidoTel } = await admin.rpc("consumir_limite", {
+    p_chave: `abrir-tel:${slug}:${telefone}`,
+    p_maximo: LIMITE_POR_TELEFONE,
+    p_janela_segundos: JANELA_SEGUNDOS,
+  });
+  if (permitidoTel !== true) return { erro: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
 
   const { data: estab } = await admin.from("estabelecimentos").select("id").eq("slug", slug).eq("ativo", true).maybeSingle();
   if (!estab) return { erro: "Estabelecimento não encontrado." };

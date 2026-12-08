@@ -16,6 +16,13 @@ export async function processarCampanha(campanhaId: string): Promise<Resumo | nu
     .maybeSingle();
   if (!c) return null;
 
+  // desativado depois de agendar: cancela em vez de enviar
+  const { data: estab } = await admin.from("estabelecimentos").select("ativo").eq("id", c.estabelecimento_id).maybeSingle();
+  if (!estab?.ativo) {
+    await admin.from("campanhas").update({ status: "cancelada" }).eq("id", c.id);
+    return null;
+  }
+
   const ids = await resolverPublico(c.estabelecimento_id, c.publico as Publico);
   const resumo = await enviarMensagens({
     estabelecimentoId: c.estabelecimento_id,

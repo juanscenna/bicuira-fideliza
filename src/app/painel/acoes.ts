@@ -8,7 +8,7 @@ import { supabaseServidor } from "@/lib/supabase/servidor";
 import { lerReais } from "@/lib/dominio/dinheiro";
 import { aposMudanca, type EstadoOperacao } from "@/lib/painel/apos-mudanca";
 
-export type Resultado = { ok: true; estado: Omit<EstadoOperacao, "token"> } | { ok: false; erro: string };
+export type Resultado = { ok: true; estado: EstadoOperacao } | { ok: false; erro: string };
 
 const MENSAGENS: Record<string, string> = {
   limite: "",
@@ -42,9 +42,7 @@ async function operar(funcao: string, args: Record<string, unknown>, revalidar: 
   const estado = data as EstadoOperacao;
   await aposMudanca(estabelecimento.id, estado);
   for (const caminho of ["/painel", `/painel/clientes/${estado.cliente_id}`, ...revalidar]) revalidatePath(caminho);
-  const semToken: Partial<EstadoOperacao> = { ...estado };
-  delete semToken.token; // o token do cartão não vai para a tela do painel
-  return { ok: true, estado: semToken as Omit<EstadoOperacao, "token"> };
+  return { ok: true, estado };
 }
 
 export async function registrarVisita(clienteId: string, valorTexto: string, descricao: string): Promise<Resultado> {

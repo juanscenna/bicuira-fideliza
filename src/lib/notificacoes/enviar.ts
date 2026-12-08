@@ -35,7 +35,13 @@ export async function enviarMensagens(p: Pedido): Promise<Resumo> {
   const resumo: Resumo = { enviados: 0, pulados: 0, motivosPulo: {} };
   if (p.clienteIds.length === 0) return resumo;
 
-  const { data: estab } = await admin.from("estabelecimentos").select("max_personalizadas_semana, nome, slug").eq("id", p.estabelecimentoId).single();
+  const { data: estab } = await admin.from("estabelecimentos").select("max_personalizadas_semana, nome, slug, ativo").eq("id", p.estabelecimentoId).single();
+  // estabelecimento desativado (ou inexistente) não envia nada: campanhas, automáticas, tudo
+  if (!estab?.ativo) {
+    resumo.pulados = p.clienteIds.length;
+    resumo.motivosPulo.inativo = p.clienteIds.length;
+    return resumo;
+  }
   const maxSemana = estab?.max_personalizadas_semana ?? 2;
 
   const historico = await carregarHistorico(p.clienteIds);
