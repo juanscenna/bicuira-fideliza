@@ -31,12 +31,12 @@ export async function dadosDoCliente(clienteId: string) {
   const [{ data: c }, { data: visitas }, { data: consentimentos }, { data: push }] = await Promise.all([
     admin
       .from("clientes")
-      .select("nome, telefone, codigo, plano_tipo, carimbos_atuais, criado_em, ultima_visita_em, novidades_aceitas_em")
+      .select("nome, telefone, codigo, plano_tipo, carimbos_atuais, saldo, criado_em, ultima_visita_em, novidades_aceitas_em")
       .eq("id", clienteId)
       .single(),
     admin
       .from("visitas")
-      .select("criado_em, valor_centavos, descricao, gerou_carimbo, desfeita_em")
+      .select("criado_em, valor_centavos, descricao, gerou_carimbo, pontos, desfeita_em")
       .eq("cliente_id", clienteId)
       .order("criado_em"),
     admin.from("consentimentos").select("versao_texto, aceito_em, novidades").eq("cliente_id", clienteId).order("aceito_em"),
@@ -52,12 +52,13 @@ export async function dadosDoCliente(clienteId: string) {
       criado_em: c.criado_em,
       ultima_visita_em: c.ultima_visita_em,
     },
-    cartao: { carimbos_atuais: c.carimbos_atuais },
+    cartao: { carimbos_atuais: c.carimbos_atuais, pontos: c.saldo },
     visitas: (visitas ?? []).map((v) => ({
       data: v.criado_em,
       valor_reais: (v.valor_centavos / 100).toFixed(2),
       descricao: v.descricao,
       gerou_carimbo: v.gerou_carimbo,
+      pontos: v.pontos,
       desfeita: Boolean(v.desfeita_em),
     })),
     consentimentos: (consentimentos ?? []).map((s) => ({

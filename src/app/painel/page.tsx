@@ -12,12 +12,15 @@ export default async function PainelInicio() {
   const t = (texto: string) => traduzir(texto, termosDo(estabelecimento));
   const supabase = await supabaseServidor();
   const hoje = inicioDoDia();
+  const pontos = estabelecimento.modelo === "pontos";
 
   // O RLS limita tudo ao estabelecimento do login.
   const [visitas, carimbos, resgates, novos, disponiveis] = await Promise.all([
     supabase.from("visitas").select("valor_centavos").gte("criado_em", hoje).is("desfeita_em", null),
-    supabase.from("eventos_carimbo").select("delta").gte("criado_em", hoje).in("tipo", ["visita", "manual_mais", "manual_menos", "desfazer", "ajuste_edicao"]),
-    supabase.from("eventos_carimbo").select("id", { count: "exact", head: true }).gte("criado_em", hoje).eq("tipo", "resgate"),
+    pontos
+      ? supabase.from("eventos_saldo").select("delta").gte("criado_em", hoje).in("tipo", ["visita", "manual", "ajuste_edicao"])
+      : supabase.from("eventos_carimbo").select("delta").gte("criado_em", hoje).in("tipo", ["visita", "manual_mais", "manual_menos", "desfazer", "ajuste_edicao"]),
+    supabase.from(pontos ? "eventos_saldo" : "eventos_carimbo").select("id", { count: "exact", head: true }).gte("criado_em", hoje).eq("tipo", "resgate"),
     supabase.from("clientes").select("id", { count: "exact", head: true }).gte("criado_em", hoje),
     supabase.from("clientes_resumo").select("id", { count: "exact", head: true }).eq("recompensa_disponivel", true),
   ]);
@@ -41,11 +44,11 @@ export default async function PainelInicio() {
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Numero rotulo={t("Visitas")} valor={String(totalVisitas)} />
           <Numero rotulo="Gasto registrado" valor={formatarReais(gasto)} />
-          <Numero rotulo="Carimbos dados" valor={String(Math.max(carimbosHoje, 0))} />
+          <Numero rotulo={pontos ? "Pontos dados" : "Carimbos dados"} valor={Math.max(carimbosHoje, 0).toLocaleString("pt-BR")} />
           <Numero rotulo="Novos clientes" valor={String(novos.count ?? 0)} />
         </dl>
         <p className="text-sm text-carvao/80">
-          Recompensas resgatadas hoje: <strong>{resgates.count ?? 0}</strong>
+          {pontos ? "Prêmios trocados hoje:" : "Recompensas resgatadas hoje:"} <strong>{resgates.count ?? 0}</strong>
         </p>
         {comRecompensa > 0 ? (
           <Link
@@ -53,7 +56,9 @@ export default async function PainelInicio() {
             className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-restinga bg-white px-4 font-semibold text-restinga"
           >
             <Gift aria-hidden className="size-6 shrink-0" />
-            {comRecompensa === 1 ? "1 cliente com recompensa disponível" : `${comRecompensa} clientes com recompensa disponível`}
+            {pontos
+              ? comRecompensa === 1 ? "1 cliente com pontos para trocar" : `${comRecompensa} clientes com pontos para trocar`
+              : comRecompensa === 1 ? "1 cliente com recompensa disponível" : `${comRecompensa} clientes com recompensa disponível`}
           </Link>
         ) : null}
       </section>

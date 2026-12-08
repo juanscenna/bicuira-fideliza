@@ -27,6 +27,10 @@ const dados: DadosPass = {
   recompensa: "1 prato",
   gastoMinimoCentavos: 1500,
   porEstadia: false,
+  modelo: "selos",
+  saldo: 0,
+  pontosPorReal: 1,
+  premios: [],
   serial: "abc123",
   appleAuthToken: "t".repeat(48),
   googleObjectId: null,
@@ -123,6 +127,48 @@ describe("Google Wallet", () => {
     expect(regras).toMatch(/hospedagem/);
     expect(regras).toMatch(/recepção/);
     expect(regras).not.toMatch(/caixa|balcão|visita/);
+  });
+});
+
+describe("Wallet no modelo de pontos", () => {
+  const pontos: DadosPass = {
+    ...dados,
+    modelo: "pontos",
+    saldo: 142,
+    pontosPorReal: 1,
+    premios: [
+      { id: "a", nome: "Refri", pontos: 100 },
+      { id: "b", nome: "Sobremesa", pontos: 200 },
+      { id: "c", nome: "Prato", pontos: 1000 },
+    ],
+  };
+
+  it("Apple: saldo na frente (avisa quando muda) e prêmios no verso", async () => {
+    const { montarPassJson } = await import("@/lib/wallet/apple");
+    const p = montarPassJson(pontos, { passTypeId: "pass.br.com.bicuira.fideliza", teamId: "ABCDE12345" });
+    expect(p.storeCard.headerFields[0]).toMatchObject({ key: "pontos", label: "PONTOS", value: "142", changeMessage: "Seus pontos: %@" });
+    expect(p.storeCard.primaryFields[0].value).toBe("Faltam 58 para Sobremesa");
+    const verso = Object.fromEntries(p.storeCard.backFields.map((f) => [f.key, f.value]));
+    expect(verso.premios).toBe("100 pontos: Refri\n200 pontos: Sobremesa\n1.000 pontos: Prato");
+    expect(verso.regras).toMatch(/R\$ 1 gasto vale 1 ponto/);
+    expect(verso.regras).not.toMatch(/selo/);
+  });
+
+  it("Google: saldo nativo, barra de pontos como imagem e prêmios nos detalhes", async () => {
+    const { montarObjeto } = await import("@/lib/wallet/google");
+    const o = montarObjeto(pontos, "1") as ReturnType<typeof montarObjeto> & { loyaltyPoints: { label: string; balance: { int?: number } } };
+    expect(o.loyaltyPoints).toEqual({ label: "Pontos", balance: { int: 142 } });
+    expect(o.heroImage.sourceUri.uri).toMatch(/\/api\/wallet\/pontos\/restaurante-teste\/142\.png\?v=/);
+    const modulos = Object.fromEntries(o.textModulesData.map((t) => [t.id, t.body]));
+    expect(modulos.recompensa).toBe("Faltam 58 para Sobremesa");
+    expect(modulos.premios).toMatch(/Refri/);
+  });
+
+  it("a imagem muda quando a escada de prêmios muda", async () => {
+    const { montarObjeto } = await import("@/lib/wallet/google");
+    const a = montarObjeto(pontos, "1").heroImage.sourceUri.uri;
+    const b = montarObjeto({ ...pontos, premios: [{ id: "a", nome: "Refri", pontos: 150 }] }, "1").heroImage.sourceUri.uri;
+    expect(a).not.toBe(b);
   });
 });
 

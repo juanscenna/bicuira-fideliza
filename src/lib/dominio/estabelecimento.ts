@@ -29,12 +29,26 @@ export const corValida = (cor: string) => /^#[0-9A-Fa-f]{6}$/.test(cor);
 
 export type PlanoForm = { ativo: boolean; carimbos_meta: number; recompensa_texto: string };
 
+/** Modelo de fidelidade: um por estabelecimento (cashback entra depois). */
+export type Modelo = "selos" | "pontos";
+export const MODELOS: Record<Modelo, string> = { selos: "Selos", pontos: "Pontos" };
+export const ehModelo = (v: unknown): v is Modelo => v === "selos" || v === "pontos";
+
+/** Degrau da escada de prêmios (modelo pontos). Sem id = prêmio novo. */
+export type PremioForm = { id?: string; nome: string; pontos: number; ativo: boolean };
+
 import { ehTipoNegocio, type TipoNegocio } from "./negocio";
 
 export type DadosEstabelecimento = {
   nome: string;
   slug: string;
   tipo_negocio: TipoNegocio;
+  modelo: Modelo;
+  /** pontos: quantos pontos cada R$ 1 vale */
+  pontos_por_real: number;
+  /** pontos: o caixa confirma valores a partir deste (um zero a mais sai caro) */
+  valor_alerta_centavos: number;
+  premios: PremioForm[];
   gasto_minimo_centavos: number;
   /** null = sem limite (o cliente nunca vira inativo) */
   dias_inatividade: number | null;
@@ -67,6 +81,15 @@ export function validarEstabelecimento(d: DadosEstabelecimento): ErrosForm {
   const contato = d.contato_privacidade?.trim() ?? "";
   if (contato.length < 5 || contato.length > 120)
     erros.contato_privacidade = "Informe o e-mail ou telefone para pedidos sobre dados pessoais (aparece na política de privacidade).";
+  if (!ehModelo(d.modelo)) erros.modelo = "Escolha selos ou pontos.";
+  if (d.modelo === "pontos") {
+    if (!Number.isInteger(d.pontos_por_real) || d.pontos_por_real < 1 || d.pontos_por_real > 100)
+      erros.pontos_por_real = "Entre 1 e 100 pontos por real.";
+    if (!Number.isInteger(d.valor_alerta_centavos) || d.valor_alerta_centavos < 0)
+      erros.valor_alerta = "Informe um valor em reais, como 300,00.";
+    const erroPremios = validarPremios(d.premios);
+    if (erroPremios) erros.premios = erroPremios;
+  }
   if (!d.morador.ativo && !d.turista.ativo) erros.planos = "Deixe pelo menos um plano ativo.";
   for (const tipo of ["morador", "turista"] as const) {
     const p = d[tipo];
@@ -76,4 +99,16 @@ export function validarEstabelecimento(d: DadosEstabelecimento): ErrosForm {
     if (t.length < 2 || t.length > 60) erros[`${tipo}_recompensa`] = "Descreva a recompensa (2 a 60 caracteres).";
   }
   return erros;
+}
+
+/** Escada de prêmios: pelo menos um ativo, nomes de 2 a 60 caracteres, custo de 1 a 1.000.000 pontos. */
+export function validarPremios(premios: PremioForm[]): string | null {
+  if (premios.length > 30) return "No máximo 30 prêmios.";
+  for (const p of premios) {
+    const nome = p.nome.trim();
+    if (nome.length < 2 || nome.length > 60) return "Cada prêmio precisa de um nome (2 a 60 caracteres).";
+    if (!Number.isInteger(p.pontos) || p.pontos < 1 || p.pontos > 1_000_000) return `“${nome}”: custo entre 1 e 1.000.000 pontos.`;
+  }
+  if (!premios.some((p) => p.ativo)) return "Cadastre pelo menos um prêmio ativo.";
+  return null;
 }

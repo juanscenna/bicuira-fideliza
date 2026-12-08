@@ -6,6 +6,11 @@ import { automaticasDaOperacao } from "@/lib/notificacoes/automaticas";
 
 export type EstadoOperacao = {
   cliente_id: string;
+  /** só nas operações de pontos */
+  modelo?: "pontos";
+  saldo?: number;
+  pontos?: number;
+  proximo?: { nome: string; pontos: number; faltam: number } | null;
   nome: string;
   carimbos: number;
   meta: number;
@@ -19,7 +24,7 @@ export type EstadoOperacao = {
   motivo?: "abaixo_minimo" | "cartao_cheio" | null;
   completou?: boolean;
   falta_um?: boolean;
-  aviso?: "resgate_posterior" | "cartao_cheio" | null;
+  aviso?: "resgate_posterior" | "cartao_cheio" | "pontos_usados" | null;
   delta?: number;
   recompensa_entregue?: string;
 };

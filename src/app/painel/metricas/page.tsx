@@ -90,10 +90,12 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-4xl text-restinga">Métricas</h1>
 
-      <SelosDados
-        meses={(selos.data ?? []) as SelosMes[]}
-        explicacao={t("Selos ganhos pelos clientes no mês (visitas e +1 manual), já descontados os desfeitos e removidos. Base da cobrança mensal.")}
-      />
+      {estabelecimento.modelo === "pontos" ? null : (
+        <SelosDados
+          meses={(selos.data ?? []) as SelosMes[]}
+          explicacao={t("Selos ganhos pelos clientes no mês (visitas e +1 manual), já descontados os desfeitos e removidos. Base da cobrança mensal.")}
+        />
+      )}
 
       <div className="flex flex-col gap-3">
         <Segmentado rotulo="Período" itens={PERIODOS} atual={periodo} href={(k) => link({ periodo: k })} />

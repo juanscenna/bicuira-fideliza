@@ -19,7 +19,21 @@ export function PaginaCartaoRosaNorte({ estab, primeiroNome, status, wallet, car
     "--estab-texto-secundaria": "#FFFFFF",
   } as CSSProperties;
 
-  const passos = [
+  const passos = regras.pontos
+    ? [
+        { Icone: QrCode, t: "Mostre o código", d: <>Seu código <strong className="text-[#F2B315]">{regras.codigo}</strong> no caixa a cada visita.</> },
+        {
+          Icone: Stamp,
+          t: "Ganhe pontos",
+          d: <>Cada R$ 1 vale {regras.pontos.porReal === 1 ? "1 ponto" : `${regras.pontos.porReal} pontos`}.</>,
+        },
+        {
+          Icone: Gift,
+          t: "Escolha o prêmio",
+          d: <>O valor do prêmio sai do saldo e o resto continua no cartão.</>,
+        },
+      ]
+    : [
     { Icone: QrCode, t: "Mostre no caixa", d: <>Seu código <strong className="text-[#F2B315]">{regras.codigo}</strong> a cada visita.</> },
     { Icone: Stamp, t: "Ganhe um selo", d: <>Visitas a partir de {regras.gastoMinimo} valem 1 selo.</> },
     {
@@ -56,7 +70,7 @@ export function PaginaCartaoRosaNorte({ estab, primeiroNome, status, wallet, car
           <h1 className="min-w-0 text-[1.75rem] leading-[0.95] font-black uppercase break-words">
             Olá, <span className="text-[#E8115A]">{primeiroNome}</span>!
             <br />
-            <span className="text-xl">Seus selos estão aqui.</span>
+            <span className="text-xl">{regras.pontos ? "Seus pontos estão aqui." : "Seus selos estão aqui."}</span>
           </h1>
         </div>
       </section>
@@ -101,7 +115,7 @@ export function PaginaCartaoRosaNorte({ estab, primeiroNome, status, wallet, car
               </li>
             ))}
           </ol>
-          <p className="text-sm text-[#F3EEE5]/70">A recompensa é entregue no balcão e o cartão começa de novo.</p>
+          <p className="text-sm text-[#F3EEE5]/70">{regras.pontos ? "Os prêmios são entregues no balcão." : "A recompensa é entregue no balcão e o cartão começa de novo."}</p>
         </section>
 
         {/* ---------- Guardar no celular ---------- */}

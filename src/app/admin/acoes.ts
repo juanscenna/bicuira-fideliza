@@ -11,7 +11,7 @@ import { apagarClientePorId } from "@/lib/lgpd";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { lerReais } from "@/lib/dominio/dinheiro";
 import type { TipoNegocio } from "@/lib/dominio/negocio";
-import { validarEstabelecimento, type DadosEstabelecimento, type ErrosForm } from "@/lib/dominio/estabelecimento";
+import { validarEstabelecimento, type DadosEstabelecimento, type ErrosForm, type Modelo, type PremioForm } from "@/lib/dominio/estabelecimento";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
 
 export type EstadoForm = { erros?: ErrosForm; mensagem?: string; ok?: boolean };
@@ -27,11 +27,32 @@ function opcional(form: FormData, campo: string) {
   return texto(form, campo) || null;
 }
 
+/** Prêmios vêm do editor como JSON num campo escondido. */
+function lerPremios(form: FormData): PremioForm[] {
+  try {
+    const lista = JSON.parse(texto(form, "premios") || "[]");
+    if (!Array.isArray(lista)) return [];
+    return lista.slice(0, 50).map((p) => ({
+      id: typeof p?.id === "string" && /^[0-9a-f-]{36}$/.test(p.id) ? p.id : undefined,
+      nome: String(p?.nome ?? "").trim(),
+      pontos: Number(p?.pontos),
+      ativo: p?.ativo !== false,
+    }));
+  } catch {
+    return [];
+  }
+}
+
 function lerFormulario(form: FormData): DadosEstabelecimento {
+  const modelo = (texto(form, "modelo") || "selos") as Modelo;
   return {
     nome: texto(form, "nome"),
     slug: texto(form, "slug").toLowerCase(),
     tipo_negocio: texto(form, "tipo_negocio") as TipoNegocio,
+    modelo,
+    pontos_por_real: modelo === "pontos" ? inteiro(form, "pontos_por_real") : 1,
+    valor_alerta_centavos: modelo === "pontos" ? (lerReais(texto(form, "valor_alerta")) ?? NaN) : 30000,
+    premios: modelo === "pontos" ? lerPremios(form) : [],
     // pousada: 1 selo por estadia, sem gasto mínimo
     gasto_minimo_centavos: texto(form, "tipo_negocio") === "pousada" ? 0 : (lerReais(texto(form, "gasto_minimo")) ?? NaN),
     dias_inatividade: form.get("inatividade_sem_limite") === "on" ? null : inteiro(form, "dias_inatividade"),
@@ -67,7 +88,7 @@ export async function salvarEstabelecimento(
   if (Object.keys(erros).length > 0) return { erros, mensagem: "Confira os campos destacados." };
 
   const supabase = await supabaseServidor();
-  const { morador, turista, ...estab } = dados;
+  const { morador, turista, premios, ...estab } = dados;
   const antes = id ? await carregarEstabelecimento(id) : null;
 
   let estabelecimentoId = id;
@@ -85,6 +106,12 @@ export async function salvarEstabelecimento(
       .from("planos")
       .upsert({ estabelecimento_id: estabelecimentoId, tipo, ...plano }, { onConflict: "estabelecimento_id,tipo" });
     if (error) return erroBanco(error);
+  }
+
+  // prêmios (só no modelo pontos; trocar para selos mantém os prêmios guardados)
+  if (dados.modelo === "pontos") {
+    const erro = await salvarPremios(supabase, estabelecimentoId!, premios);
+    if (erro) return { mensagem: `Não foi possível salvar os prêmios: ${erro}` };
   }
 
   await registrarAuditoria({
@@ -111,6 +138,27 @@ export async function salvarEstabelecimento(
   if (!id) redirect(`/admin/${estabelecimentoId}?criado=1`);
   revalidatePath(`/admin/${id}`);
   return { ok: true, mensagem: "Alterações salvas." };
+}
+
+/** Atualiza a escada de prêmios: altera os existentes, cria os novos e apaga os que saíram da lista. */
+async function salvarPremios(supabase: Awaited<ReturnType<typeof supabaseServidor>>, estabelecimentoId: string, premios: PremioForm[]) {
+  const { data: atuais, error } = await supabase.from("premios").select("id").eq("estabelecimento_id", estabelecimentoId);
+  if (error) return error.message;
+  const manter = new Set(premios.map((p) => p.id).filter(Boolean));
+  const sair = (atuais ?? []).map((p) => p.id as string).filter((id) => !manter.has(id));
+  if (sair.length) {
+    // o histórico guarda o nome do prêmio trocado: apagar não perde o registro
+    const r = await supabase.from("premios").delete().in("id", sair);
+    if (r.error) return r.error.message;
+  }
+  for (const p of premios) {
+    const linha = { estabelecimento_id: estabelecimentoId, nome: p.nome.trim(), pontos: p.pontos, ativo: p.ativo };
+    const r = p.id && (atuais ?? []).some((a) => a.id === p.id)
+      ? await supabase.from("premios").update(linha).eq("id", p.id).eq("estabelecimento_id", estabelecimentoId)
+      : await supabase.from("premios").insert(linha);
+    if (r.error) return r.error.message;
+  }
+  return null;
 }
 
 function erroBanco(error: { code?: string; message: string }): EstadoForm {

@@ -19,7 +19,21 @@ export function PaginaCartaoSonhosDoRosa({ estab, primeiroNome, status, wallet, 
     "--estab-texto-secundaria": "#FFFFFF",
   } as CSSProperties;
 
-  const passos = [
+  const passos = regras.pontos
+    ? [
+        { Icone: QrCode, t: "Mostre o código", d: <>Seu código <strong className="text-[#065DA0]">{regras.codigo}</strong> na recepção a cada visita.</> },
+        {
+          Icone: Stamp,
+          t: "Ganhe pontos",
+          d: <>Cada R$ 1 vale {regras.pontos.porReal === 1 ? "1 ponto" : `${regras.pontos.porReal} pontos`}.</>,
+        },
+        {
+          Icone: Gift,
+          t: "Escolha o prêmio",
+          d: <>O valor do prêmio sai do saldo e o resto continua no cartão.</>,
+        },
+      ]
+    : [
     { Icone: QrCode, t: "Mostre na recepção", d: <>Seu código <strong className="text-[#065DA0]">{regras.codigo}</strong> a cada hospedagem.</> },
     { Icone: Stamp, t: "Ganhe um selo", d: <>Cada hospedagem vale 1 selo.</> },
     {
@@ -56,7 +70,7 @@ export function PaginaCartaoSonhosDoRosa({ estab, primeiroNome, status, wallet, 
           <h1 className="min-w-0 text-[2rem] leading-tight font-semibold tracking-tight break-words text-[#FDFAF4]">
             Olá, {primeiroNome}!
             <br />
-            <span className="text-xl font-medium text-[#FDFAF4]/90">Seus selos estão aqui.</span>
+            <span className="text-xl font-medium text-[#FDFAF4]/90">{regras.pontos ? "Seus pontos estão aqui." : "Seus selos estão aqui."}</span>
           </h1>
         </div>
       </section>
@@ -98,7 +112,7 @@ export function PaginaCartaoSonhosDoRosa({ estab, primeiroNome, status, wallet, 
               </li>
             ))}
           </ol>
-          <p className="text-sm text-[#756657]">A recompensa é entregue na recepção e o cartão começa de novo.</p>
+          <p className="text-sm text-[#756657]">{regras.pontos ? "Os prêmios são entregues na recepção." : "A recompensa é entregue na recepção e o cartão começa de novo."}</p>
         </section>
 
         {/* ---------- Guardar no celular ---------- */}

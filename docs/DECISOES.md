@@ -137,3 +137,13 @@ Decisões que não estavam no documento original (`prompt-bicuira-fideliza.md`).
 
 88. **"Selos dados" por mês, no painel do dono (Métricas) e no admin (lista e página do estabelecimento):** base da cobrança mensal (valor fixo + valor por selo). Conta +1 por selo ganho (visita com selo, +1 manual, edição que passou a dar selo) e −1 por correção (desfazer/remover visita, −1 manual, edição que tirou o selo). Resgate e troca de plano não mudam a conta. Mês do calendário de Brasília; a correção conta no mês em que foi feita; o mês nunca fica negativo.
 89. **Registro próprio (`selos_dados`), sem ligação com o cliente:** apagar um cliente não muda selos já dados. Os clientes apagados antes desta mudança não entram (não estão mais no banco). O dono só lê o próprio estabelecimento; ninguém grava pelo painel (só o gatilho do banco).
+
+## Pontos (dez/2026)
+
+52. **Um modelo por estabelecimento** (`estabelecimentos.modelo`: selos ou pontos), escolhido no admin. Trocar o modelo não apaga nada: os selos (ou pontos) ficam guardados, só deixam de aparecer.
+53. **Pontos = R$ inteiros × pontos por real**, a partir do gasto mínimo (centavos para baixo: R$ 42,90 = 42 pontos).
+54. **Saldo e histórico genéricos** (`clientes.saldo` + `eventos_saldo`, só inserção) para o cashback entrar depois sem refazer.
+55. **Saldo nunca negativo.** Remover/corrigir uma visita cujos pontos já foram trocados tira só o que resta e registra o aviso no histórico.
+56. **Ajuste manual de pontos exige motivo.** Ajuste e troca de prêmio podem ser desfeitos em 10 minutos; a visita pode ser removida a qualquer momento (o "Desfazer" depois de registrar é a remoção).
+57. **Confirmação de valor alto** no caixa a partir de um valor configurável (padrão R$ 300).
+58. **Pontos não vencem** por enquanto (validade a decidir).

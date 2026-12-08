@@ -12,6 +12,7 @@ export type Resultado = { ok: true; estado: Omit<EstadoOperacao, "token"> } | { 
 
 const MENSAGENS: Record<string, string> = {
   limite: "",
+  // pontos: as mensagens vêm do banco ("O cliente não tem pontos suficientes" etc.)
   incompleto: "A recompensa só pode ser resgatada com o cartão completo.",
   nao_encontrado: "Não encontrado. Atualize a página.",
   inativo: "Estabelecimento desativado. Fale com a Bicuíra.",
@@ -19,6 +20,11 @@ const MENSAGENS: Record<string, string> = {
   plano_invalido: "Esse plano não está disponível.",
   mesmo_plano: "O cliente já está nesse plano.",
   valor_invalido: "Valor inválido.",
+  modelo: "Este estabelecimento não usa pontos. Atualize a página.",
+  premio_invalido: "Esse prêmio não está disponível. Atualize a página.",
+  saldo_insuficiente: "Pontos insuficientes para esse prêmio.",
+  sem_motivo: "Escreva o motivo do ajuste.",
+  delta_invalido: "Informe quantos pontos (até 100.000).",
 };
 
 /** Chama uma função do banco com o login do dono e traduz o resultado para a tela. */
@@ -121,4 +127,38 @@ export async function apagarCliente(clienteId: string, confirmacao: string): Pro
   });
   for (const caminho of ["/painel", "/painel/clientes", "/painel/metricas"]) revalidatePath(caminho);
   return { ok: true };
+}
+
+/* ------------------------------------------------------------------------- */
+/* Pontos                                                                     */
+/* ------------------------------------------------------------------------- */
+
+export async function registrarVisitaPontos(clienteId: string, valorTexto: string, descricao: string): Promise<Resultado> {
+  const centavos = lerReais(valorTexto);
+  if (centavos === null) return { ok: false, erro: "Digite o valor gasto. Ex.: 42,50" };
+  return operar("registrar_visita_pontos", { p_cliente: clienteId, p_valor_centavos: centavos, p_descricao: descricao.slice(0, 200) });
+}
+
+export async function ajustarPontos(clienteId: string, delta: number, motivo: string): Promise<Resultado> {
+  if (!Number.isInteger(delta) || delta === 0) return { ok: false, erro: "Informe quantos pontos." };
+  return operar("ajustar_pontos", { p_cliente: clienteId, p_delta: delta, p_motivo: motivo.slice(0, 200) });
+}
+
+export async function resgatarPremio(clienteId: string, premioId: string): Promise<Resultado> {
+  return operar("resgatar_premio", { p_cliente: clienteId, p_premio: premioId });
+}
+
+export async function desfazerEventoPontos(eventoId: string): Promise<Resultado> {
+  return operar("desfazer_evento_pontos", { p_evento: eventoId });
+}
+
+/** Remove uma visita (também é o "Desfazer" logo depois de registrar); os pontos dela saem do saldo. */
+export async function removerVisitaPontos(visitaId: string): Promise<Resultado> {
+  return operar("remover_visita_pontos", { p_visita: visitaId }, ["/painel/metricas"]);
+}
+
+export async function editarVisitaPontos(visitaId: string, valorTexto: string, descricao: string): Promise<Resultado> {
+  const centavos = lerReais(valorTexto);
+  if (centavos === null) return { ok: false, erro: "Digite o valor gasto. Ex.: 42,50" };
+  return operar("editar_visita_pontos", { p_visita: visitaId, p_valor_centavos: centavos, p_descricao: descricao.slice(0, 200) });
 }

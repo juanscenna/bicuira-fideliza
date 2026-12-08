@@ -13,6 +13,11 @@ export type EstadoCartao = {
   mensagem: string | null;
   mensagemEm: string | null;
   versao: number;
+  /** modelo de fidelidade do estabelecimento */
+  modelo: "selos" | "pontos";
+  /** pontos: saldo atual e escada de prêmios ativos (do mais barato ao mais caro) */
+  saldo: number;
+  premios: { id: string; nome: string; pontos: number }[];
 };
 
 const TOKEN_VALIDO = /^[0-9a-f]{48}$/;
@@ -23,18 +28,19 @@ export async function carregarCartao(estabelecimentoId: string, token: string): 
   const admin = supabaseAdmin();
   const { data: c } = await admin
     .from("clientes")
-    .select("id, nome, codigo, plano_tipo, carimbos_atuais, recompensa_desde, anonimizado_em, passes (versao, mensagem_atual, mensagem_em)")
+    .select("id, nome, codigo, plano_tipo, carimbos_atuais, saldo, recompensa_desde, anonimizado_em, passes (versao, mensagem_atual, mensagem_em), estabelecimentos (modelo)")
     .eq("token_cartao", token)
     .eq("estabelecimento_id", estabelecimentoId)
     .maybeSingle();
   if (!c || c.anonimizado_em) return null;
 
-  const { data: plano } = await admin
-    .from("planos")
-    .select("carimbos_meta, recompensa_texto")
-    .eq("estabelecimento_id", estabelecimentoId)
-    .eq("tipo", c.plano_tipo)
-    .single();
+  const modelo = ((c.estabelecimentos as unknown as { modelo: string } | null)?.modelo === "pontos" ? "pontos" : "selos") as EstadoCartao["modelo"];
+  const [{ data: plano }, { data: premios }] = await Promise.all([
+    admin.from("planos").select("carimbos_meta, recompensa_texto").eq("estabelecimento_id", estabelecimentoId).eq("tipo", c.plano_tipo).single(),
+    modelo === "pontos"
+      ? admin.from("premios").select("id, nome, pontos").eq("estabelecimento_id", estabelecimentoId).eq("ativo", true).order("pontos")
+      : Promise.resolve({ data: [] as { id: string; nome: string; pontos: number }[] }),
+  ]);
   const pass = (Array.isArray(c.passes) ? c.passes[0] : c.passes) as
     | { versao: number; mensagem_atual: string | null; mensagem_em: string | null }
     | null;
@@ -51,6 +57,9 @@ export async function carregarCartao(estabelecimentoId: string, token: string): 
     mensagem: pass?.mensagem_atual ?? null,
     mensagemEm: pass?.mensagem_em ?? null,
     versao: pass?.versao ?? 1,
+    modelo,
+    saldo: c.saldo ?? 0,
+    premios: premios ?? [],
   };
 }
 

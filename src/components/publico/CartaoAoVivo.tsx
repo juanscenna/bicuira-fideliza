@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Bell, PartyPopper, X } from "lucide-react";
 import { CARTOES } from "@/temas/cartoes";
+import { CartaoPontos, type VisualPontos } from "@/temas/CartaoPontos";
 import { supabaseNavegador } from "@/lib/supabase/navegador";
 import { canalDoCartao, EVENTO_ATUALIZOU } from "@/lib/tempo-real";
 import type { EstadoCartao } from "@/lib/cartao";
@@ -16,12 +17,14 @@ type Props = {
   qrSvg: string;
   /** visual da mensagem e do aviso flutuante (cada tema pode trocar) */
   classes?: { mensagem?: string; aviso?: string };
+  /** cores do cartão de pontos (vêm do tema, no servidor) */
+  visualPontos: VisualPontos;
 };
 
 const CONSULTA_DE_SEGURANCA_MS = 30_000; // caso o tempo real caia
 
 /** Cartão web que se atualiza sozinho quando o dono registra algo no painel. */
-export function CartaoAoVivo({ token, slug, estab, inicial, qrSvg, classes }: Props) {
+export function CartaoAoVivo({ token, slug, estab, inicial, qrSvg, classes, visualPontos }: Props) {
   const [cartao, setCartao] = useState(inicial);
   const [carimboNovo, setCarimboNovo] = useState<number | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -43,7 +46,11 @@ export function CartaoAoVivo({ token, slug, estab, inicial, qrSvg, classes }: Pr
         if (!r.ok || !ativo) return;
         const novo: EstadoCartao = await r.json();
         const antes = atual.current;
-        if (novo.carimbos > antes.carimbos) {
+        if (novo.modelo === "pontos") {
+          const ganhou = novo.saldo - antes.saldo;
+          if (ganhou > 0) setAviso(`+${ganhou.toLocaleString("pt-BR")} ${ganhou === 1 ? "ponto" : "pontos"}!`);
+          else if (ganhou < 0) setAviso("Pontos trocados. Bom proveito!");
+        } else if (novo.carimbos > antes.carimbos) {
           setCarimboNovo(novo.carimbos - 1);
           setAviso(novo.recompensaDisponivel ? "Cartão completo! Recompensa disponível." : "+1 carimbo!");
         } else if (antes.recompensaDisponivel && novo.carimbos === 0) {
@@ -107,15 +114,26 @@ export function CartaoAoVivo({ token, slug, estab, inicial, qrSvg, classes }: Pr
         </div>
       ) : null}
 
-      <Cartao
-        estab={{ nome: estab.nome, logoUrl: estab.logoUrl, porEstadia: estab.porEstadia }}
-        cliente={{ nome: cartao.nome, codigo: cartao.codigo }}
-        carimbos={cartao.carimbos}
-        meta={cartao.meta}
-        recompensa={cartao.recompensa}
-        qrSvg={qrSvg}
-        carimboNovo={carimboNovo}
-      />
+      {cartao.modelo === "pontos" ? (
+        <CartaoPontos
+          estab={{ nome: estab.nome, logoUrl: estab.logoUrl, porEstadia: estab.porEstadia }}
+          cliente={{ nome: cartao.nome, codigo: cartao.codigo }}
+          saldo={cartao.saldo}
+          premios={cartao.premios}
+          qrSvg={qrSvg}
+          visual={visualPontos}
+        />
+      ) : (
+        <Cartao
+          estab={{ nome: estab.nome, logoUrl: estab.logoUrl, porEstadia: estab.porEstadia }}
+          cliente={{ nome: cartao.nome, codigo: cartao.codigo }}
+          carimbos={cartao.carimbos}
+          meta={cartao.meta}
+          recompensa={cartao.recompensa}
+          qrSvg={qrSvg}
+          carimboNovo={carimboNovo}
+        />
+      )}
 
       <p aria-live="polite" className="sr-only">
         {aviso ?? ""}

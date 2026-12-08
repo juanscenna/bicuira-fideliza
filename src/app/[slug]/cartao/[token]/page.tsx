@@ -10,7 +10,8 @@ import { MolduraPublica } from "@/components/publico/MolduraPublica";
 import { CartaoAoVivo } from "@/components/publico/CartaoAoVivo";
 import { BotoesWallet, SalvarNaTelaInicial } from "@/components/publico/BotoesWallet";
 import { PAGINAS_CARTAO } from "@/temas/paginas-cartao";
-import { iconesDo } from "@/temas/config";
+import { iconesDo, TEMAS } from "@/temas/config";
+import { textoSobre } from "@/lib/tema";
 import { AtivarAvisos } from "@/components/publico/AtivarAvisos";
 import { GuardarCartaoNoAparelho } from "@/components/publico/CartaoNoAparelho";
 import { pushConfigurado } from "@/lib/push";
@@ -59,6 +60,9 @@ export default async function PaginaCartao({ params, searchParams }: P) {
   // botões do Wallet perto do cartão (acima logo depois de criar/recuperar; abaixo nas outras visitas)
   const wallet = walletVisivel() ? <BotoesWallet token={token} slug={slug} apple={appleConfigurado()} google={googleConfigurado()} /> : null;
   const walletAcima = Boolean(novo || recuperado);
+  const pontos = cartao.modelo === "pontos";
+  const visualPontos = { faixa: TEMAS[estab.tema].faixa, texto: textoSobre(TEMAS[estab.tema].cor_primaria) };
+  const porReal = pontos ? await pontosPorReal(estab.id) : 1;
 
   // Tema com página do cartão própria (ex.: Rosa Norte)
   const PaginaDoTema = PAGINAS_CARTAO[estab.tema];
@@ -79,6 +83,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
             estab={{ nome: estab.nome, logoUrl: estab.logoUrl, tema: estab.tema, porEstadia: estab.porEstadia }}
             inicial={cartao}
             qrSvg={svg}
+            visualPontos={visualPontos}
             classes={{
               mensagem: "border-2 border-[#E8115A] bg-[#151515] text-[#F3EEE5]",
               aviso: "border-4 border-[#0A0A0A] bg-[#F2B315] uppercase text-[#0A0A0A] shadow-[0_8px_0_#E8115A]",
@@ -120,6 +125,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           gastoMinimo: formatarReais(estab.gasto_minimo_centavos),
           meta: plano?.carimbos_meta ?? null,
           recompensa: plano?.recompensa_texto ?? null,
+          pontos: pontos ? { porReal, premios: cartao.premios } : null,
         }}
         privacidadeHref={`/${slug}/privacidade`}
       />
@@ -137,7 +143,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           </p>
         ) : recuperado ? (
           <p role="status" className="rounded-2xl border-2 border-neutral-900 bg-white p-4 text-lg font-semibold">
-            Este telefone já tinha um cartão: aqui está ele, com seus carimbos.
+            Este telefone já tinha um cartão: aqui está ele, com seus {pontos ? "pontos" : "carimbos"}.
           </p>
         ) : null}
 
@@ -152,6 +158,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           estab={{ nome: estab.nome, logoUrl: estab.logoUrl, tema: estab.tema, porEstadia: estab.porEstadia }}
           inicial={cartao}
           qrSvg={svg}
+          visualPontos={visualPontos}
         />
 
         {walletAcima ? null : wallet}
@@ -170,24 +177,37 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           <h2 id="titulo-regras" className="text-xl font-bold">
             Como funciona
           </h2>
-          <ul className="list-disc pl-6 text-base leading-relaxed">
-            <li>
-              Mostre o código <strong className="font-mono">{cartao.codigo}</strong> {estab.porEstadia ? "na recepção a cada hospedagem" : "no caixa a cada visita"}.
-            </li>
-            <li>
-              {estab.porEstadia
-                ? "Cada hospedagem ganha 1 carimbo."
-                : estab.gasto_minimo_centavos > 0
-                  ? `Visitas a partir de ${formatarReais(estab.gasto_minimo_centavos)} ganham 1 carimbo.`
-                  : "Cada visita ganha 1 carimbo."}
-            </li>
-            {plano ? (
+          {pontos ? (
+            <ul className="list-disc pl-6 text-base leading-relaxed">
               <li>
-                Com {plano.carimbos_meta} carimbos você ganha: <strong>{plano.recompensa_texto}</strong>.
+                Mostre o código <strong className="font-mono">{cartao.codigo}</strong> {estab.porEstadia ? "na recepção" : "no caixa"} a cada visita.
               </li>
-            ) : null}
-            <li>A recompensa é entregue {estab.porEstadia ? "na recepção" : "no balcão"} e o cartão começa de novo.</li>
-          </ul>
+              <li>
+                Cada R$ 1 gasto vale {porReal === 1 ? "1 ponto" : `${porReal} pontos`}
+                {estab.gasto_minimo_centavos > 0 ? `, em visitas a partir de ${formatarReais(estab.gasto_minimo_centavos)}` : ""}.
+              </li>
+              <li>Troque seus pontos pelo prêmio que quiser. O valor do prêmio sai do saldo e o resto continua no cartão.</li>
+            </ul>
+          ) : (
+          <ul className="list-disc pl-6 text-base leading-relaxed">
+              <li>
+                Mostre o código <strong className="font-mono">{cartao.codigo}</strong> {estab.porEstadia ? "na recepção a cada hospedagem" : "no caixa a cada visita"}.
+              </li>
+              <li>
+                {estab.porEstadia
+                  ? "Cada hospedagem ganha 1 carimbo."
+                  : estab.gasto_minimo_centavos > 0
+                    ? `Visitas a partir de ${formatarReais(estab.gasto_minimo_centavos)} ganham 1 carimbo.`
+                    : "Cada visita ganha 1 carimbo."}
+              </li>
+              {plano ? (
+                <li>
+                  Com {plano.carimbos_meta} carimbos você ganha: <strong>{plano.recompensa_texto}</strong>.
+                </li>
+              ) : null}
+              <li>A recompensa é entregue {estab.porEstadia ? "na recepção" : "no balcão"} e o cartão começa de novo.</li>
+            </ul>
+          )}
           <p className="mt-2 text-sm text-neutral-600">
             Guarde este link: é o seu cartão. Trocou de celular? Cadastre de novo com o mesmo telefone.
           </p>
@@ -203,4 +223,11 @@ export default async function PaginaCartao({ params, searchParams }: P) {
       </div>
     </MolduraPublica>
   );
+}
+
+/** Pontos por R$ 1 do estabelecimento (regra mostrada no "Como funciona"). */
+async function pontosPorReal(estabelecimentoId: string) {
+  const { supabaseAdmin } = await import("@/lib/supabase/admin");
+  const { data } = await supabaseAdmin().from("estabelecimentos").select("pontos_por_real").eq("id", estabelecimentoId).single();
+  return data?.pontos_por_real ?? 1;
 }

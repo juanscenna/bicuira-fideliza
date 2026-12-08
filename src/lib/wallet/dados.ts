@@ -21,6 +21,11 @@ export type DadosPass = {
   gastoMinimoCentavos: number;
   /** pousada: 1 selo por estadia (sem gasto mínimo) */
   porEstadia: boolean;
+  /** modelo de fidelidade; no de pontos: saldo, pontos por R$ 1 e escada de prêmios ativos */
+  modelo: "selos" | "pontos";
+  saldo: number;
+  pontosPorReal: number;
+  premios: { id: string; nome: string; pontos: number }[];
   serial: string;
   appleAuthToken: string;
   googleObjectId: string | null;
@@ -32,8 +37,8 @@ export type DadosPass = {
 };
 
 const CAMPOS =
-  "id, nome, codigo, plano_tipo, carimbos_atuais, token_cartao, anonimizado_em, estabelecimento_id, " +
-  "estabelecimentos (slug, nome, logo_path, cor_primaria, cor_secundaria, gasto_minimo_centavos, tipo_negocio, ativo), " +
+  "id, nome, codigo, plano_tipo, carimbos_atuais, saldo, token_cartao, anonimizado_em, estabelecimento_id, " +
+  "estabelecimentos (slug, nome, logo_path, cor_primaria, cor_secundaria, gasto_minimo_centavos, tipo_negocio, ativo, modelo, pontos_por_real), " +
   "passes (serial, apple_auth_token, google_object_id, versao, atualizado_em, mensagem_atual)";
 
 type Linha = {
@@ -42,10 +47,11 @@ type Linha = {
   codigo: string;
   plano_tipo: "morador" | "turista";
   carimbos_atuais: number;
+  saldo: number;
   token_cartao: string;
   anonimizado_em: string | null;
   estabelecimento_id: string;
-  estabelecimentos: { slug: string; nome: string; logo_path: string | null; cor_primaria: string; cor_secundaria: string; gasto_minimo_centavos: number; tipo_negocio: string; ativo: boolean };
+  estabelecimentos: { slug: string; nome: string; logo_path: string | null; cor_primaria: string; cor_secundaria: string; gasto_minimo_centavos: number; tipo_negocio: string; ativo: boolean; modelo: string; pontos_por_real: number };
   passes: PassLinha | PassLinha[] | null;
 };
 type PassLinha = { serial: string; apple_auth_token: string; google_object_id: string | null; versao: number; atualizado_em: string; mensagem_atual: string | null };
@@ -54,13 +60,14 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
   // a relação 1–1 pode vir como objeto ou como lista, conforme a versão do PostgREST
   const p = Array.isArray(linha?.passes) ? linha.passes[0] : linha?.passes;
   if (!linha || linha.anonimizado_em || !p) return null;
-  const { data: plano } = await supabaseAdmin()
-    .from("planos")
-    .select("carimbos_meta, recompensa_texto")
-    .eq("estabelecimento_id", linha.estabelecimento_id)
-    .eq("tipo", linha.plano_tipo)
-    .single();
   const e = linha.estabelecimentos;
+  const pontos = e.modelo === "pontos";
+  const [{ data: plano }, { data: premios }] = await Promise.all([
+    supabaseAdmin().from("planos").select("carimbos_meta, recompensa_texto").eq("estabelecimento_id", linha.estabelecimento_id).eq("tipo", linha.plano_tipo).single(),
+    pontos
+      ? supabaseAdmin().from("premios").select("id, nome, pontos").eq("estabelecimento_id", linha.estabelecimento_id).eq("ativo", true).order("pontos")
+      : Promise.resolve({ data: [] as { id: string; nome: string; pontos: number }[] }),
+  ]);
   const meta = plano?.carimbos_meta ?? 10;
   return {
     clienteId: linha.id,
@@ -78,6 +85,10 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
     recompensa: plano?.recompensa_texto ?? "",
     gastoMinimoCentavos: e.gasto_minimo_centavos,
     porEstadia: e.tipo_negocio === "pousada",
+    modelo: pontos ? "pontos" : "selos",
+    saldo: linha.saldo ?? 0,
+    pontosPorReal: e.pontos_por_real ?? 1,
+    premios: premios ?? [],
     serial: p.serial,
     appleAuthToken: p.apple_auth_token,
     googleObjectId: p.google_object_id,

@@ -40,7 +40,7 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
   const supabase = await supabaseServidor();
   let consulta = supabase
     .from("clientes_resumo")
-    .select("id, nome, telefone, codigo, plano_tipo, carimbos_atuais, meta, recompensa_disponivel, ultima_visita_em, inativo, total_visitas, total_gasto_centavos", { count: "exact" });
+    .select("id, nome, telefone, codigo, plano_tipo, carimbos_atuais, meta, saldo, modelo, recompensa_disponivel, ultima_visita_em, inativo, total_visitas, total_gasto_centavos", { count: "exact" });
 
   if (q) {
     const digitos = q.replace(/\D/g, "");
@@ -150,7 +150,7 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
                     <span className="truncate">{c.nome}</span>
                     {c.recompensa_disponivel ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-lima px-2 py-0.5 text-sm">
-                        <Gift aria-hidden className="size-4" /> Recompensa
+                        <Gift aria-hidden className="size-4" /> {c.modelo === "pontos" ? "Prêmio" : "Recompensa"}
                       </span>
                     ) : null}
                   </p>
@@ -165,7 +165,14 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
                   </p>
                 </div>
                 <p className="shrink-0 text-right font-display text-2xl text-restinga tabular-nums">
-                  {Math.min(c.carimbos_atuais, c.meta)}/{c.meta}
+                  {c.modelo === "pontos" ? (
+                    <>
+                      {c.saldo.toLocaleString("pt-BR")}
+                      <span className="block font-sans text-xs text-carvao/80">pontos</span>
+                    </>
+                  ) : (
+                    `${Math.min(c.carimbos_atuais, c.meta)}/${c.meta}`
+                  )}
                 </p>
                 <ChevronRight aria-hidden className="size-5 shrink-0 text-restinga" />
               </Link>

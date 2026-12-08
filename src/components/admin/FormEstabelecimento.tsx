@@ -1,10 +1,10 @@
 "use client";
 
 import { startTransition, useActionState, useState, type ReactNode } from "react";
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Plus, Trash2 } from "lucide-react";
 import { Botao } from "@/components/ui/Botao";
 import { Campo } from "@/components/ui/Campo";
-import { gerarSlug, type DadosEstabelecimento } from "@/lib/dominio/estabelecimento";
+import { gerarSlug, MODELOS, type DadosEstabelecimento, type Modelo, type PremioForm } from "@/lib/dominio/estabelecimento";
 import { PADRAO_POR_NEGOCIO, selaPorEstadia, TIPOS_NEGOCIO, type TipoNegocio } from "@/lib/dominio/negocio";
 import type { EstadoForm } from "@/app/admin/acoes";
 
@@ -33,6 +33,11 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
   // ao criar, cada tipo já vem com uma configuração básica (dá para ajustar tudo)
   const [padrao, setPadrao] = useState({ gasto: inicial.gasto_minimo_centavos, dias: inicial.dias_inatividade });
   const porEstadia = selaPorEstadia(tipo);
+  const [modelo, setModelo] = useState<Modelo>(inicial.modelo);
+  const [premios, setPremios] = useState<PremioForm[]>(
+    inicial.premios.length ? inicial.premios : [{ nome: "", pontos: 100, ativo: true }],
+  );
+  const pontos = modelo === "pontos";
 
   function escolherTipo(novoTipo: TipoNegocio) {
     setTipo(novoTipo);
@@ -106,11 +111,59 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
           </div>
         </Secao>
 
+        <Secao
+          titulo="Modelo de fidelidade"
+          descricao="Um modelo por estabelecimento. Selos: cartão com N carimbos e uma recompensa. Pontos: cada real vira ponto e o cliente troca por prêmios de uma escada."
+        >
+          {erros.modelo ? <Aviso>{erros.modelo}</Aviso> : null}
+          <div role="radiogroup" aria-label="Modelo de fidelidade" className="grid gap-3 sm:grid-cols-2">
+            {(Object.keys(MODELOS) as Modelo[]).map((m) => (
+              <label
+                key={m}
+                className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 bg-white px-4 py-2 text-lg font-semibold ${modelo === m ? "border-restinga" : "border-restinga/20"}`}
+              >
+                <input type="radio" name="modelo" value={m} checked={modelo === m} onChange={() => setModelo(m)} className="size-5 accent-restinga" />
+                {MODELOS[m]}
+              </label>
+            ))}
+          </div>
+          {!novo && modelo !== inicial.modelo ? (
+            <Aviso>
+              Trocar o modelo com clientes cadastrados: o cartão de todos passa a mostrar o novo modelo. {modelo === "pontos" ? "Os selos atuais ficam guardados, mas param de aparecer; os pontos começam do zero." : "Os pontos ficam guardados, mas param de aparecer."}
+            </Aviso>
+          ) : null}
+          {pontos ? (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Campo
+                  id="pontos_por_real"
+                  name="pontos_por_real"
+                  rotulo="Pontos por R$ 1"
+                  inputMode="numeric"
+                  defaultValue={inicial.pontos_por_real}
+                  ajuda="Centavos são arredondados para baixo: R$ 42,90 = 42 pontos (com 1 por real)."
+                  erro={erros.pontos_por_real}
+                />
+                <Campo
+                  id="valor_alerta"
+                  name="valor_alerta"
+                  rotulo="Confirmar no caixa a partir de (R$)"
+                  inputMode="decimal"
+                  defaultValue={centavosParaTexto(inicial.valor_alerta_centavos)}
+                  ajuda="Evita um zero a mais (R$ 420 em vez de R$ 42)."
+                  erro={erros.valor_alerta}
+                />
+              </div>
+              <EditorPremios premios={premios} onChange={setPremios} erro={erros.premios} />
+            </>
+          ) : null}
+        </Secao>
+
         <Secao titulo="Planos e regras" descricao="O dono vê estas regras, mas não pode mudá-las.">
           {erros.planos ? <Aviso>{erros.planos}</Aviso> : null}
           <div className="grid gap-4 sm:grid-cols-2">
-            <EditorPlano tipo="morador" titulo="Moradores" plano={morador} onChange={setMorador} erros={erros} />
-            <EditorPlano tipo="turista" titulo={porEstadia ? "Hóspedes" : "Turistas"} plano={turista} onChange={setTurista} erros={erros} />
+            <EditorPlano tipo="morador" titulo="Moradores" plano={morador} onChange={setMorador} erros={erros} soAtivo={pontos} />
+            <EditorPlano tipo="turista" titulo={porEstadia ? "Hóspedes" : "Turistas"} plano={turista} onChange={setTurista} erros={erros} soAtivo={pontos} />
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             {porEstadia ? (
@@ -122,7 +175,7 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
                 key={`gasto-${padrao.gasto}`}
                 id="gasto_minimo"
                 name="gasto_minimo"
-                rotulo="Gasto mínimo por visita (R$)"
+                rotulo={pontos ? "Gasto mínimo para ganhar pontos (R$)" : "Gasto mínimo por visita (R$)"}
                 inputMode="decimal"
                 defaultValue={centavosParaTexto(padrao.gasto)}
                 erro={erros.gasto_minimo}
@@ -137,7 +190,7 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
                 key={`dias-${padrao.dias}`}
                 defaultValue={padrao.dias ?? ""}
                 disabled={semLimite}
-                ajuda={semLimite ? "Ninguém vira inativo e o aviso “Sentimos sua falta” não sai." : "Os selos nunca vencem; isto só marca o cliente como inativo."}
+                ajuda={semLimite ? "Ninguém vira inativo e o aviso “Sentimos sua falta” não sai." : `Os ${pontos ? "pontos" : "selos"} nunca vencem; isto só marca o cliente como inativo.`}
                 erro={erros.dias_inatividade}
               />
               <label className="flex min-h-11 items-center gap-2 font-semibold">
@@ -227,13 +280,34 @@ function EditorPlano({
   plano,
   onChange,
   erros,
+  soAtivo = false,
 }: {
   tipo: "morador" | "turista";
   titulo: string;
   plano: DadosEstabelecimento["morador"];
   onChange: (p: DadosEstabelecimento["morador"]) => void;
   erros: Partial<Record<string, string>>;
+  /** modelo pontos: só liga/desliga o plano (carimbos e recompensa ficam guardados para o modelo selos) */
+  soAtivo?: boolean;
 }) {
+  if (soAtivo)
+    return (
+      <div className={`flex flex-col gap-1 rounded-2xl bg-white p-4 ${plano.ativo ? "" : "opacity-70"}`}>
+        <label className="flex min-h-11 items-center gap-3 text-lg font-semibold">
+          <input
+            type="checkbox"
+            name={`${tipo}_ativo`}
+            checked={plano.ativo}
+            onChange={(e) => onChange({ ...plano, ativo: e.target.checked })}
+            className="size-5 accent-restinga"
+          />
+          {titulo}
+        </label>
+        <p className="text-sm text-carvao/80">Mesma escada de prêmios para todos.</p>
+        <input type="hidden" name={`${tipo}_meta`} value={Number.isNaN(plano.carimbos_meta) ? "" : String(plano.carimbos_meta)} />
+        <input type="hidden" name={`${tipo}_recompensa`} value={plano.recompensa_texto} />
+      </div>
+    );
   return (
     <div className={`flex flex-col gap-3 rounded-2xl bg-white p-4 ${plano.ativo ? "" : "opacity-70"}`}>
       <label className="flex min-h-11 items-center gap-3 text-lg font-semibold">
@@ -264,6 +338,67 @@ function EditorPlano({
         onChange={(e) => onChange({ ...plano, recompensa_texto: e.target.value })}
         erro={erros[`${tipo}_recompensa`]}
       />
+    </div>
+  );
+}
+
+/** Escada de prêmios: nome + custo em pontos. Vai para o servidor como JSON. */
+function EditorPremios({ premios, onChange, erro }: { premios: PremioForm[]; onChange: (p: PremioForm[]) => void; erro?: string }) {
+  const mudar = (i: number, p: Partial<PremioForm>) => onChange(premios.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl bg-white p-4">
+      <input type="hidden" name="premios" value={JSON.stringify(premios)} />
+      <p className="text-lg font-semibold">Escada de prêmios</p>
+      <p className="-mt-2 text-sm text-carvao/80">
+        Cada degrau vale mais que o anterior e o prêmio grande precisa compensar a espera. Conta para o dono: custo do prêmio ÷ pontos
+        (alvo de 3% a 5%).
+      </p>
+      {erro ? <Aviso>{erro}</Aviso> : null}
+      <ol className="flex flex-col gap-3">
+        {premios.map((p, i) => (
+          <li key={p.id ?? `novo-${i}`} className={`grid gap-2 sm:grid-cols-[1fr_9rem_auto_auto] sm:items-end ${p.ativo ? "" : "opacity-70"}`}>
+            <label className="flex flex-col gap-1">
+              <span className="text-sm font-semibold">Prêmio</span>
+              <input
+                value={p.nome}
+                maxLength={60}
+                placeholder="Ex.: 1 refrigerante"
+                onChange={(e) => mudar(i, { nome: e.target.value })}
+                className="min-h-12 rounded-xl border-2 border-restinga/30 px-3"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-sm font-semibold">Pontos</span>
+              <input
+                value={Number.isNaN(p.pontos) ? "" : String(p.pontos)}
+                inputMode="numeric"
+                onChange={(e) => mudar(i, { pontos: e.target.value === "" ? NaN : Number(e.target.value.replace(/\D/g, "")) })}
+                className="min-h-12 rounded-xl border-2 border-restinga/30 px-3 tabular-nums"
+              />
+            </label>
+            <label className="flex min-h-12 items-center gap-2 font-semibold">
+              <input type="checkbox" checked={p.ativo} onChange={(e) => mudar(i, { ativo: e.target.checked })} className="size-5 accent-restinga" />
+              Ativo
+            </label>
+            <button
+              type="button"
+              onClick={() => onChange(premios.filter((_, j) => j !== i))}
+              aria-label={`Remover ${p.nome || "prêmio"}`}
+              className="flex size-12 items-center justify-center rounded-xl text-restinga hover:bg-restinga/10"
+            >
+              <Trash2 aria-hidden className="size-5" />
+            </button>
+          </li>
+        ))}
+      </ol>
+      <Botao
+        type="button"
+        variante="secundario"
+        className="self-start"
+        onClick={() => onChange([...premios, { nome: "", pontos: (premios.at(-1)?.pontos || 0) + 100, ativo: true }])}
+      >
+        <Plus aria-hidden className="size-5" /> Adicionar prêmio
+      </Botao>
     </div>
   );
 }

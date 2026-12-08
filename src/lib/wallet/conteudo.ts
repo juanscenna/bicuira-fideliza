@@ -1,16 +1,34 @@
 // Textos do cartão, iguais no Apple Wallet, no Google Wallet e no cartão web.
 import { formatarReais } from "@/lib/dominio/dinheiro";
+import { statusPontos } from "@/lib/dominio/pontos";
 import type { DadosPass } from "./dados";
 
-export function progresso(d: Pick<DadosPass, "carimbos" | "meta">) {
+type ComModelo = Partial<Pick<DadosPass, "modelo" | "saldo" | "premios" | "pontosPorReal">>;
+
+export function progresso(d: Pick<DadosPass, "carimbos" | "meta"> & ComModelo) {
+  if (d.modelo === "pontos") return (d.saldo ?? 0).toLocaleString("pt-BR");
   return `${d.carimbos}/${d.meta}`;
 }
 
-export function statusRecompensa(d: Pick<DadosPass, "carimbos" | "meta" | "recompensa">) {
+export function statusRecompensa(d: Pick<DadosPass, "carimbos" | "meta" | "recompensa"> & ComModelo) {
+  if (d.modelo === "pontos") return statusPontos(d.saldo ?? 0, d.premios ?? []);
   return d.carimbos >= d.meta ? `Disponível: ${d.recompensa}` : `${d.meta - d.carimbos === 1 ? "Falta" : "Faltam"} ${d.meta - d.carimbos} para ${d.recompensa}`;
 }
 
-export function regras(d: Pick<DadosPass, "meta" | "recompensa" | "gastoMinimoCentavos"> & { porEstadia?: boolean }) {
+/** Escada de prêmios por extenso (verso do cartão): "100 pontos: Refri" por linha. */
+export function listaPremios(d: Pick<DadosPass, "premios">) {
+  return d.premios.length ? d.premios.map((p) => `${p.pontos.toLocaleString("pt-BR")} pontos: ${p.nome}`).join("\n") : "Prêmios em breve.";
+}
+
+export function regras(d: Pick<DadosPass, "meta" | "recompensa" | "gastoMinimoCentavos"> & { porEstadia?: boolean } & ComModelo) {
+  if (d.modelo === "pontos") {
+    const n = d.pontosPorReal ?? 1;
+    return [
+      `Cada R$ 1 gasto vale ${n === 1 ? "1 ponto" : `${n} pontos`}${d.gastoMinimoCentavos > 0 ? `, em visitas a partir de ${formatarReais(d.gastoMinimoCentavos)}` : ""}.`,
+      "Troque seus pontos pelo prêmio que quiser: o valor do prêmio sai do saldo e o resto continua no cartão.",
+      `Mostre o QR Code ou o código ${d.porEstadia ? "na recepção" : "no caixa"}.`,
+    ].join(" ");
+  }
   // pousada: 1 selo por estadia, entregue na recepção
   if (d.porEstadia)
     return [

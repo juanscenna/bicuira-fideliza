@@ -1,12 +1,12 @@
 # Pontos, cashback e venda: decisões e próximos passos
 
-Resumo das conversas de nov–dez/2026 entre o Juan e o assistente. **Nada de pontos ou cashback está construído ainda**: o sistema hoje só tem selos. Este documento guarda o que foi decidido para continuar de onde parou.
+Resumo das conversas de nov–dez/2026 entre o Juan e o assistente. **Pontos está construído (dez/2026, ver seção 9); cashback ainda não.** Este documento guarda o que foi decidido para continuar de onde parou.
 
 ## 1. De onde veio
 Um cliente (restaurante) pediu **pontos em vez de cartão de selos**: R$ 1 = 1 ponto e troca por prêmios em vários níveis (ex.: 100 refri, 200 sobremesa, 1000 um prato). Prêmios e valores ficam **100% a critério do estabelecimento**. Ele gostou da ideia e está fazendo as contas; a meta é fechar **antes do verão**.
 
 ## 2. Os três modelos
-| | Selos (pronto) | Pontos (a construir) | Cashback (a construir) |
+| | Selos (pronto) | Pontos (pronto) | Cashback (a construir) |
 |---|---|---|---|
 | Conta | visitas | reais gastos | reais gastos |
 | Prêmio | um só, ao completar | escada de prêmios, o cliente escolhe | crédito em R$ na próxima visita |
@@ -60,5 +60,17 @@ Em `comercial/apresentacao/` (ver o `LEIA-ME.md` de lá):
 
 Versão para o cliente que pediu: abrir com "Fala, [nome]! Olha como ficou o cartão de pontos do [restaurante]" e o cartão com a logo e os prêmios dele; depois mandar **áudio com a proposta** e a "lição de casa": lista de prêmios e pontos, valor do ponto, gasto mínimo, regra morador/turista, logo e fotos. Não prometer resultado; usar clientes fictícios.
 
-## 8. Próximo passo
-**Construir o modelo de pontos no sistema** (modelo de dados genérico, cartão web, Wallet, painel: registrar valor, resgatar prêmio, configurar prêmios no admin). Isso libera os prints reais e a gravação do vídeo. Prazo vendido ao cliente: **10 dias úteis** após a aprovação.
+## 8. Próximo passo (feito em dez/2026 — ver seção 9)
+~~**Construir o modelo de pontos no sistema** (modelo de dados genérico, cartão web, Wallet, painel: registrar valor, resgatar prêmio, configurar prêmios no admin). Isso libera os prints reais e a gravação do vídeo. Prazo vendido ao cliente: **10 dias úteis** após a aprovação.~~
+
+## 9. Pontos: o que foi construído (dez/2026)
+- **Admin** (`/admin/<id>`): "Modelo de fidelidade" (selos ou pontos), pontos por R$ 1, valor a partir do qual o caixa confirma (padrão R$ 300) e a **escada de prêmios** (nome, pontos, ativo). O gasto mínimo do estabelecimento vale também para pontos. Morador/turista continuam existindo, com a mesma escada.
+- **Banco** (`supabase/migrations/20261208001600_pontos.sql`): `estabelecimentos.modelo`, `premios`, saldo genérico `clientes.saldo` e histórico imutável `eventos_saldo` (unidade `pontos`; o cashback usa a mesma tabela com `centavos`). Funções: `registrar_visita_pontos`, `ajustar_pontos`, `resgatar_premio`, `desfazer_evento_pontos`, `remover_visita_pontos`, `editar_visita_pontos` e `retorno_por_mes` (base da cobrança de 2%). As funções de selos não mudaram.
+- **Caixa** (ficha do cliente): digita o valor → "✓ Gera 42 pontos"; valor alto pede confirmação; "Trocar pontos por prêmio" mostra só o que o saldo cobre; ajuste +/− com **motivo obrigatório**; "Desfazer" (10 min) para ajuste e troca; remover/corrigir visita a qualquer momento.
+- **Cartão web**: saldo grande, barra até o próximo prêmio ainda não alcançado, escada com os liberados destacados (cores do tema; animação uma vez, desligada com reduzir movimento). Atualiza ao vivo.
+- **Wallet**: Apple: saldo no topo (avisa "Seus pontos: %@"), próximo prêmio na frente, escada no verso. Google: saldo nativo (`loyaltyPoints`), imagem de destaque com a barra (`/api/wallet/pontos/<slug>/<saldo>.png`) e prêmios nos detalhes.
+- **Avisos automáticos**: "prêmio disponível" quando uma visita libera um prêmio novo (uma vez até a próxima troca); "sentimos sua falta" e "recompensa esquecida" com textos de pontos. "Falta pouco" não sai no modelo de pontos.
+- **Decisões tomadas na construção** (as sugestões da seção 3): saldo **nunca negativo** — se uma visita é removida/corrigida depois que os pontos foram trocados, sai só o que resta e o histórico avisa. **Validade dos pontos: não implementada** (pontos não vencem) — falta o Juan decidir.
+- **Cobrança**: o admin de um estabelecimento de pontos mostra "Gasto em visitas de retorno" por mês (a 1ª visita do cliente não conta). O percentual não aparece em lugar nenhum.
+- **Teste local**: `npm run db:resetar` cria "Pontos Teste" (`dono@pontos-teste.test` / `pontos-teste-local`) com uma escada fictícia.
+- **Ainda falta**: validade dos pontos; tela de clientes do admin (`/admin/<id>/clientes`) e CSV ainda mostram só carimbos; prints reais e o vídeo.

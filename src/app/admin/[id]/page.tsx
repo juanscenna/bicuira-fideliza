@@ -11,7 +11,7 @@ import { classesBotao } from "@/components/ui/Botao";
 import { qrSvg } from "@/lib/qr";
 import { SITE_URL } from "@/lib/env";
 import { supabaseServidor } from "@/lib/supabase/servidor";
-import { SelosDados, type SelosMes } from "@/components/painel/SelosDados";
+import { RetornoDados, SelosDados, type RetornoMes, type SelosMes } from "@/components/painel/SelosDados";
 
 export default async function EditarEstabelecimento({ params, searchParams }: PageProps<"/admin/[id]">) {
   await exigirSuperAdmin();
@@ -21,10 +21,11 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
   if (!estab) notFound();
 
   const supabase = await supabaseServidor();
-  const [donos, qrPagina, selos] = await Promise.all([
+  const [donos, qrPagina, selos, retorno] = await Promise.all([
     donosDoEstabelecimento(id),
     qrSvg(`${SITE_URL}/${estab.slug}`),
     supabase.rpc("selos_por_mes", { p_estab: id, p_meses: 12 }),
+    supabase.rpc("retorno_por_mes", { p_estab: id, p_meses: 12 }),
   ]);
   const inicial = { ...estab, id: undefined, logo_path: undefined };
   const urlPublica = `${SITE_URL}/${estab.slug}`;
@@ -48,7 +49,7 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
           <BarChart3 aria-hidden className="size-5" /> Clientes e métricas
         </Link>
         <p className="text-sm text-carvao/80">
-          Design da página e do cartão: <strong>{temaDo(estab.slug) === "basico" ? "básico (preto e branco)" : temaDo(estab.slug)}</strong>
+          Modelo: <strong>{estab.modelo === "pontos" ? "pontos" : "selos"}</strong> · Design da página e do cartão: <strong>{temaDo(estab.slug) === "basico" ? "básico (preto e branco)" : temaDo(estab.slug)}</strong>
         </p>
         {criado ? (
           <p role="status" className="rounded-xl bg-lima px-4 py-3 font-medium">
@@ -57,10 +58,17 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
         ) : null}
       </div>
 
-      <SelosDados
-        meses={(selos.data ?? []) as SelosMes[]}
-        explicacao="Para a cobrança mensal (fixo + valor por selo): selos ganhos no mês, já descontados os desfeitos e removidos. Resgates não descontam; cliente apagado não muda o que já foi dado."
-      />
+      {estab.modelo === "pontos" ? (
+        <RetornoDados
+          meses={(retorno.data ?? []) as RetornoMes[]}
+          explicacao="Para a cobrança de pontos (percentual sobre o gasto de retorno): soma das visitas que não são a primeira do cliente, sem as removidas. Cliente apagado sai da conta."
+        />
+      ) : (
+        <SelosDados
+          meses={(selos.data ?? []) as SelosMes[]}
+          explicacao="Para a cobrança mensal (fixo + valor por selo): selos ganhos no mês, já descontados os desfeitos e removidos. Resgates não descontam; cliente apagado não muda o que já foi dado."
+        />
+      )}
 
       <div className="grid gap-6 md:grid-cols-2">
         <section aria-labelledby="titulo-qr" className="flex flex-col gap-4 rounded-2xl bg-white p-5">

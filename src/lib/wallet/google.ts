@@ -4,7 +4,7 @@ import { GoogleAuth } from "google-auth-library";
 import { SITE_URL } from "@/lib/env";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { googleConfigurado } from "./config";
-import { progresso, regras, statusRecompensa } from "./conteudo";
+import { listaPremios, progresso, regras, statusRecompensa } from "./conteudo";
 import type { DadosPass } from "./dados";
 import { TEMAS, temaDo } from "@/temas/config";
 
@@ -37,6 +37,13 @@ async function chamar<T>(metodo: "GET" | "POST" | "PATCH" | "PUT", caminho: stri
   return c.request<T>({ url: `${API}${caminho}`, method: metodo, data: corpo, validateStatus: () => true });
 }
 
+/** Muda quando a escada de prêmios muda (a imagem da barra fica em cache por 1 ano). */
+function assinaturaPremios(d: Pick<DadosPass, "premios">) {
+  let h = 0;
+  for (const c of d.premios.map((p) => `${p.nome}:${p.pontos}`).join("|")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h.toString(36);
+}
+
 /** Loyalty Class: uma por estabelecimento (nome, logo e cor). */
 export function montarClasse(d: DadosPass, issuer = emissor()) {
   // logo quadrada, centralizada para o recorte em círculo do Google (sem logo: ícone gerado com a inicial)
@@ -65,19 +72,31 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
     accountId: d.codigo,
     accountName: d.nome,
     // na frente só valores curtos (o Google corta textos longos); quanto falta e a recompensa vão na faixa de selos
-    loyaltyPoints: { label: "Selos", balance: { string: progresso(d) } },
-    // faixa com os selos (visual do cartão web, `faixa` do tema), gerada em /api/wallet/selos; a URL muda a cada selo
-    heroImage: {
-      sourceUri: { uri: `${SITE_URL}/api/wallet/selos/${d.slug}/${d.carimbos}-${d.meta}-${d.plano}.png?v=${VERSAO_FAIXA}` },
-      contentDescription: { defaultValue: { language: "pt-BR", value: `${d.carimbos} de ${d.meta} selos. ${statusRecompensa(d)}` } },
-    },
+    ...(d.modelo === "pontos"
+      ? {
+          loyaltyPoints: { label: "Pontos", balance: { int: d.saldo } },
+          // faixa vira a barra até o próximo prêmio (/api/wallet/pontos); a URL muda a cada saldo e a cada mudança na escada
+          heroImage: {
+            sourceUri: { uri: `${SITE_URL}/api/wallet/pontos/${d.slug}/${d.saldo}.png?v=${VERSAO_FAIXA}-${assinaturaPremios(d)}` },
+            contentDescription: { defaultValue: { language: "pt-BR", value: `${d.saldo} pontos. ${statusRecompensa(d)}` } },
+          },
+        }
+      : {
+          loyaltyPoints: { label: "Selos", balance: { string: progresso(d) } },
+          // faixa com os selos (visual do cartão web, `faixa` do tema), gerada em /api/wallet/selos; a URL muda a cada selo
+          heroImage: {
+            sourceUri: { uri: `${SITE_URL}/api/wallet/selos/${d.slug}/${d.carimbos}-${d.meta}-${d.plano}.png?v=${VERSAO_FAIXA}` },
+            contentDescription: { defaultValue: { language: "pt-BR", value: `${d.carimbos} de ${d.meta} selos. ${statusRecompensa(d)}` } },
+          },
+        }),
     hexBackgroundColor: d.corPrimaria,
     barcode: { type: "QR_CODE", value: d.codigo, alternateText: d.codigo },
     textModulesData: [
       // o último recado do restaurante fica no topo dos detalhes (sem precisar abrir a aba de mensagens)
       ...(d.mensagem ? [{ id: "recado", header: `Recado · ${d.estabelecimento}`, body: d.mensagem }] : []),
       // texto completo, sem cortes, nos detalhes
-      { id: "recompensa", header: "Sua recompensa", body: statusRecompensa(d) },
+      { id: "recompensa", header: d.modelo === "pontos" ? "Próximo prêmio" : "Sua recompensa", body: statusRecompensa(d) },
+      ...(d.modelo === "pontos" ? [{ id: "premios", header: "Prêmios", body: listaPremios(d) }] : []),
       { id: "regras", header: "Como funciona", body: regras(d) },
       { id: "bicuira", header: "Tecnologia", body: "por Bicuíra Digital" },
     ],

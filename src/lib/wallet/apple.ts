@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { SITE_URL } from "@/lib/env";
 import { textoSobre } from "@/lib/tema";
 import { appleConfigurado } from "./config";
-import { progresso, regras, rgb, statusRecompensa } from "./conteudo";
+import { listaPremios, progresso, regras, rgb, statusRecompensa } from "./conteudo";
 import type { DadosPass } from "./dados";
 import { imagensDoPass } from "./imagens";
 
@@ -44,16 +44,26 @@ export function montarPassJson(d: DadosPass, ids: { passTypeId: string; teamId: 
     sharingProhibited: true,
     barcodes: [{ format: "PKBarcodeFormatQR", message: d.codigo, messageEncoding: "iso-8859-1", altText: d.codigo }],
     storeCard: {
-      headerFields: [{ key: "carimbos", label: "SELOS", value: progresso(d), changeMessage: "Seus selos: %@" }],
-      primaryFields: [{ key: "recompensa_status", label: d.nome, value: statusRecompensa(d), changeMessage: "%@" }],
-      secondaryFields: [
-        { key: "cliente", label: d.porEstadia ? "HÓSPEDE" : "CLIENTE", value: d.nome },
-        { key: "recompensa", label: "RECOMPENSA", value: d.recompensa },
-      ],
+      ...(d.modelo === "pontos"
+        ? {
+            // pontos: saldo na frente, escada de prêmios no verso
+            headerFields: [{ key: "pontos", label: "PONTOS", value: progresso(d), changeMessage: "Seus pontos: %@" }],
+            primaryFields: [{ key: "recompensa_status", label: d.nome, value: statusRecompensa(d), changeMessage: "%@" }],
+            secondaryFields: [{ key: "cliente", label: d.porEstadia ? "HÓSPEDE" : "CLIENTE", value: d.nome }],
+          }
+        : {
+            headerFields: [{ key: "carimbos", label: "SELOS", value: progresso(d), changeMessage: "Seus selos: %@" }],
+            primaryFields: [{ key: "recompensa_status", label: d.nome, value: statusRecompensa(d), changeMessage: "%@" }],
+            secondaryFields: [
+              { key: "cliente", label: d.porEstadia ? "HÓSPEDE" : "CLIENTE", value: d.nome },
+              { key: "recompensa", label: "RECOMPENSA", value: d.recompensa },
+            ],
+          }),
       auxiliaryFields: [{ key: "codigo", label: "CÓDIGO", value: d.codigo }],
       backFields: [
         // Campo de mensagem: ao mudar, o iPhone mostra o texto na tela de bloqueio (se o cliente permitir)
         { key: "mensagem", label: "Última mensagem", value: d.mensagem ?? "Nenhuma mensagem ainda.", changeMessage: "%@" },
+        ...(d.modelo === "pontos" ? [{ key: "premios", label: "Prêmios", value: listaPremios(d) }] : []),
         { key: "regras", label: "Como funciona", value: regras(d) },
         { key: "cartao_web", label: "Cartão no navegador", value: d.urlCartao, dataDetectorTypes: ["PKDataDetectorTypeLink"] },
         { key: "privacidade", label: "Política de privacidade", value: d.urlPrivacidade, dataDetectorTypes: ["PKDataDetectorTypeLink"] },

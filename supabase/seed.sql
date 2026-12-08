@@ -116,3 +116,19 @@ begin
     where id = v_cliente;
   end loop;
 end $$;
+
+-- Estabelecimento de teste no modelo de PONTOS ----------------------------------
+select pg_temp.criar_login('a0000000-0000-4000-8000-000000000003', 'dono@pontos-teste.test', 'pontos-teste-local');
+
+insert into public.estabelecimentos (id, slug, nome, contato_privacidade, modelo, pontos_por_real, gasto_minimo_centavos)
+values ('e0000000-0000-4000-8000-000000000002', 'pontos-teste', 'Pontos Teste',
+        'privacidade@pontos-teste.test', 'pontos', 1, 1000);
+
+insert into public.perfis (user_id, papel, estabelecimento_id) values
+  ('a0000000-0000-4000-8000-000000000003', 'dono', 'e0000000-0000-4000-8000-000000000002');
+
+-- escada fictícia (cada casa define a sua)
+insert into public.premios (estabelecimento_id, nome, pontos) values
+  ('e0000000-0000-4000-8000-000000000002', '1 refrigerante', 100),
+  ('e0000000-0000-4000-8000-000000000002', '1 sobremesa', 200),
+  ('e0000000-0000-4000-8000-000000000002', '1 prato do dia', 1000);

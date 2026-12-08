@@ -3,7 +3,9 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { EstadoOperacao } from "@/lib/painel/apos-mudanca";
 import { enviarMensagens } from "./enviar";
 import type { TipoAutomatica } from "./regras";
-import { termosDo, textoAutomaticoDo } from "@/temas/vocabulario";
+import { termosDo, textoAutomaticoDo, traduzir } from "@/temas/vocabulario";
+import { textoAutomaticoPontos } from "./regras";
+import { situacaoPontos } from "@/lib/dominio/pontos";
 import { ehTipoNegocio } from "@/lib/dominio/negocio";
 
 async function ativa(estabelecimentoId: string, tipo: TipoAutomatica, plano: "morador" | "turista") {
@@ -18,9 +20,11 @@ async function ativa(estabelecimentoId: string, tipo: TipoAutomatica, plano: "mo
 
 /** Texto da automática no vocabulário do estabelecimento (ex.: pousada: "na recepção"). */
 async function textoNoVocabulario(estabelecimentoId: string) {
-  const { data } = await supabaseAdmin().from("estabelecimentos").select("slug, tipo_negocio").eq("id", estabelecimentoId).single();
+  const { data } = await supabaseAdmin().from("estabelecimentos").select("slug, tipo_negocio, modelo").eq("id", estabelecimentoId).single();
   const termos = termosDo({ slug: data?.slug ?? "", tipo_negocio: ehTipoNegocio(data?.tipo_negocio) ? data.tipo_negocio : "restaurante" });
-  return (tipo: TipoAutomatica, c: { recompensa: string; carimbos: number; meta: number }) => textoAutomaticoDo(tipo, c, termos);
+  const pontos = data?.modelo === "pontos";
+  return (tipo: TipoAutomatica, c: { recompensa: string; carimbos: number; meta: number; saldo?: number }) =>
+    pontos ? traduzir(textoAutomaticoPontos(tipo, { recompensa: c.recompensa, saldo: c.saldo ?? 0 }), termos) : textoAutomaticoDo(tipo, c, termos);
 }
 
 /** Já saiu esta automática para o cliente neste ciclo do cartão? (evita repetir após −1/+1) */
@@ -63,9 +67,11 @@ export async function processarAutomaticasDiarias() {
     const porEstab = new Map<string, string[]>();
     for (const c of lista.filter((x) => x.tipo === tipo)) porEstab.set(c.estabelecimento_id, [...(porEstab.get(c.estabelecimento_id) ?? []), c.cliente_id]);
     for (const [estab, ids] of porEstab) {
-      const { data: clientes } = await admin.from("clientes_resumo").select("id, carimbos_atuais, meta, recompensa").in("id", ids);
+      const { data: clientes } = await admin.from("clientes_resumo").select("id, carimbos_atuais, meta, recompensa, saldo, modelo").in("id", ids);
       const info = new Map((clientes ?? []).map((c) => [c.id, c]));
       const texto = await textoNoVocabulario(estab);
+      // pontos: "recompensa" = o prêmio mais caro que o saldo já cobre
+      const { data: premios } = await admin.from("premios").select("id, nome, pontos").eq("estabelecimento_id", estab).eq("ativo", true);
       const r = await enviarMensagens({
         estabelecimentoId: estab,
         clienteIds: ids,
@@ -73,7 +79,8 @@ export async function processarAutomaticasDiarias() {
         automacaoTipo: tipo,
         texto: (id) => {
           const c = info.get(id);
-          return texto(tipo, { recompensa: c?.recompensa ?? "", carimbos: c?.carimbos_atuais ?? 0, meta: c?.meta ?? 0 });
+          const recompensa = c?.modelo === "pontos" ? (situacaoPontos(c.saldo, premios ?? []).liberados.at(-1)?.nome ?? "um prêmio") : (c?.recompensa ?? "");
+          return texto(tipo, { recompensa, carimbos: c?.carimbos_atuais ?? 0, meta: c?.meta ?? 0, saldo: c?.saldo ?? 0 });
         },
       });
       enviados += r.enviados;

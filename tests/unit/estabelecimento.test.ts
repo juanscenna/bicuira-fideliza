@@ -6,6 +6,10 @@ const base: DadosEstabelecimento = {
   nome: "Restaurante Teste",
   slug: "restaurante-teste",
   tipo_negocio: "restaurante",
+  modelo: "selos",
+  pontos_por_real: 1,
+  valor_alerta_centavos: 30000,
+  premios: [],
   gasto_minimo_centavos: 1500,
   dias_inatividade: 30,
   max_personalizadas_semana: 2,
@@ -56,6 +60,20 @@ describe("estabelecimento", () => {
   it("limita carimbos por plano entre 1 e 30", () => {
     expect(validarEstabelecimento({ ...base, turista: { ...base.turista, carimbos_meta: 0 } }).turista_meta).toBeDefined();
     expect(validarEstabelecimento({ ...base, morador: { ...base.morador, carimbos_meta: 31 } }).morador_meta).toBeDefined();
+  });
+
+  it("pontos: exige escada com prêmio ativo e pontos por real entre 1 e 100", () => {
+    const pontos = { ...base, modelo: "pontos" as const, premios: [{ nome: "Refri", pontos: 100, ativo: true }] };
+    expect(validarEstabelecimento(pontos)).toEqual({});
+    expect(validarEstabelecimento({ ...pontos, premios: [] }).premios).toMatch(/prêmio ativo/);
+    expect(validarEstabelecimento({ ...pontos, premios: [{ nome: "Refri", pontos: 100, ativo: false }] }).premios).toBeDefined();
+    expect(validarEstabelecimento({ ...pontos, premios: [{ nome: "R", pontos: 100, ativo: true }] }).premios).toMatch(/nome/);
+    expect(validarEstabelecimento({ ...pontos, premios: [{ nome: "Refri", pontos: 0, ativo: true }] }).premios).toMatch(/custo/);
+    expect(validarEstabelecimento({ ...pontos, pontos_por_real: 0 }).pontos_por_real).toBeDefined();
+  });
+
+  it("selos não exige prêmios", () => {
+    expect(validarEstabelecimento({ ...base, premios: [] })).toEqual({});
   });
 });
 

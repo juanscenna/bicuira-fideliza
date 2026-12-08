@@ -49,6 +49,21 @@ export function textoAutomatico(tipo: TipoAutomatica, c: { recompensa: string; c
   }
 }
 
+/** Textos dos avisos automáticos no modelo de pontos ("falta pouco" não existe: a escada sempre tem um próximo degrau). */
+export function textoAutomaticoPontos(tipo: TipoAutomatica, c: { recompensa: string; saldo: number }) {
+  const saldo = `${c.saldo.toLocaleString("pt-BR")} ${c.saldo === 1 ? "ponto" : "pontos"}`;
+  switch (tipo) {
+    case "recompensa_disponivel":
+      return `Você já pode trocar seus pontos por ${c.recompensa}! É só mostrar o cartão no caixa.`;
+    case "sentimos_falta":
+      return `Sentimos sua falta! Seus ${saldo} continuam no cartão.`;
+    case "recompensa_esquecida":
+      return `Você tem ${saldo}: já dá para trocar por ${c.recompensa}. É só mostrar o cartão no caixa.`;
+    case "falta_pouco":
+      return `Faltam poucos pontos para ${c.recompensa}!`;
+  }
+}
+
 export type TipoPublico = "todos" | "moradores" | "turistas" | "inativos" | "perto" | "recompensa" | "selecao";
 
 export const PUBLICOS: Record<TipoPublico, string> = {

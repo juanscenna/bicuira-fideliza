@@ -42,7 +42,14 @@ export type PropsPaginaCartao = {
   wallet: React.ReactNode;
   /** avisos, novidades, "salvar na tela inicial" e "seus dados" */
   guardar: React.ReactNode;
-  regras: { codigo: string; gastoMinimo: string; meta: number | null; recompensa: string | null };
+  /** `pontos`: o estabelecimento usa pontos (a página mostra as regras de pontos no lugar das de selos) */
+  regras: {
+    codigo: string;
+    gastoMinimo: string;
+    meta: number | null;
+    recompensa: string | null;
+    pontos?: { porReal: number; premios: { nome: string; pontos: number }[] } | null;
+  };
   privacidadeHref: string;
   /** "Não é o seu cartão? Criar outro" */
   outroCartaoHref: string;
