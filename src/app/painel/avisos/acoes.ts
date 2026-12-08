@@ -29,6 +29,7 @@ export type ResultadoCampanha = { ok: true; agendada: boolean; resumo?: Resumo; 
 /** Cria a mensagem personalizada: envia agora ou agenda (horário de Garopaba/SP). */
 export async function criarCampanha(texto: string, publico: Publico, agendarPara: string | null): Promise<ResultadoCampanha> {
   const sessao = await exigirDono();
+  if (!sessao.estabelecimento.ativo) return { ok: false, erro: "Estabelecimento desativado. Fale com a Bicuíra." };
   const limpo = texto.replace(/\s+/g, " ").trim();
   if (limpo.length < 3) return { ok: false, erro: "Escreva a mensagem." };
   if (limpo.length > LIMITE_MENSAGEM) return { ok: false, erro: `A mensagem pode ter até ${LIMITE_MENSAGEM} caracteres.` };

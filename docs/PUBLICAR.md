@@ -65,7 +65,7 @@ Ainda na tela de importação, abra **Environment Variables** e cadastre:
 | `NEXT_PUBLIC_SUPABASE_URL` | do passo 1.4 |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | do passo 1.4 |
 | `SUPABASE_SECRET_KEY` | do passo 1.4 |
-| `SEGREDO_HASH` | um texto aleatório longo (ex.: gere uma senha de 40 caracteres no seu gerenciador de senhas) |
+| `SEGREDO_HASH` | um texto aleatório longo (ex.: gere uma senha de 40 caracteres no seu gerenciador de senhas). Obrigatório em produção: sem ele o IP não é registrado |
 | `CRON_SECRET` | outro texto aleatório longo, diferente do anterior |
 | `WALLET_ATIVO` | `false` |
 | `NEXT_PUBLIC_SITE_URL` | deixe para o passo 2.3 |

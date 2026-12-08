@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
+import { ipDaRequisicao } from "@/lib/dominio/ip";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 type Registro = {
@@ -16,15 +17,22 @@ type Registro = {
 /** IP com hash: dá para comparar acessos sem guardar o endereço. */
 export function hashIp(ip: string | null) {
   if (!ip) return null;
-  const sal = process.env.SEGREDO_HASH ?? "desenvolvimento-local";
+  const sal = process.env.SEGREDO_HASH;
+  // sem o segredo o hash poderia ser desfeito (o IP tem poucos valores possíveis): em produção, não grava nada
+  if (!sal) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("[auditoria] SEGREDO_HASH não definido: IP não será registrado");
+      return null;
+    }
+    return createHash("sha256").update(`desenvolvimento-local:${ip}`).digest("hex").slice(0, 32);
+  }
   return createHash("sha256").update(`${sal}:${ip}`).digest("hex").slice(0, 32);
 }
 
 /** Quem/onde: navegador e IP (com hash) da requisição atual. */
 export async function origemDaRequisicao() {
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip");
-  return { userAgent: h.get("user-agent")?.slice(0, 300) ?? null, ipHash: hashIp(ip ?? null) };
+  return { userAgent: h.get("user-agent")?.slice(0, 300) ?? null, ipHash: hashIp(ipDaRequisicao(h)) };
 }
 
 /** Grava na auditoria (só inserção). Nunca derruba a ação principal se falhar. */
