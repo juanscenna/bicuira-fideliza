@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { estabelecimentoPorSlug } from "@/lib/publico";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { enviarPush, pushConfigurado } from "@/lib/push";
+import { endpointPushValido } from "@/lib/dominio/push";
 import { SITE_URL } from "@/lib/env";
 import { iconesPushDo } from "@/temas/config";
 import { termosDo, traduzir } from "@/temas/vocabulario";
@@ -37,7 +38,7 @@ export async function POST(req: Request, { params }: RouteContext<"/api/push/[to
   const endpoint = typeof i?.endpoint === "string" ? i.endpoint : "";
   const p256dh = typeof i?.keys?.p256dh === "string" ? i.keys.p256dh : "";
   const auth = typeof i?.keys?.auth === "string" ? i.keys.auth : "";
-  if (!/^https:\/\//.test(endpoint) || endpoint.length > 1000 || !p256dh || !auth || p256dh.length > 200 || auth.length > 100) {
+  if (!endpointPushValido(endpoint) || !p256dh || !auth || p256dh.length > 200 || auth.length > 100) {
     return new Response("Inscrição inválida", { status: 400 });
   }
   const admin = supabaseAdmin();

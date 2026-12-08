@@ -1,6 +1,7 @@
 import "server-only";
 import webpush from "web-push";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { endpointPushValido } from "@/lib/dominio/push";
 
 /** Web push pronto quando as chaves VAPID estão nas variáveis de ambiente. */
 export function pushConfigurado() {
@@ -38,6 +39,11 @@ export async function enviarPush(clienteId: string, aviso: AvisoPush) {
   const { data: inscricoes } = await admin.from("push_inscricoes").select("id, endpoint, p256dh, auth").eq("cliente_id", clienteId);
   await Promise.all(
     (inscricoes ?? []).map(async (i) => {
+      // inscrição antiga com endereço fora dos serviços de push: apaga em vez de enviar
+      if (!endpointPushValido(i.endpoint)) {
+        await admin.from("push_inscricoes").delete().eq("id", i.id);
+        return;
+      }
       try {
         await webpush.sendNotification({ endpoint: i.endpoint, keys: { p256dh: i.p256dh, auth: i.auth } }, JSON.stringify(aviso), { TTL: 60 * 60 * 24 });
       } catch (e) {

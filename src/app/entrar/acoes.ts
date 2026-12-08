@@ -17,9 +17,13 @@ export async function entrar(_anterior: EstadoLogin, form: FormData): Promise<Es
   if (error || !data.user) {
     if (!error || error.code === "invalid_credentials") return { erro: "E-mail ou senha incorretos.", email };
     if (error.code === "email_not_confirmed") return { erro: "Este e-mail ainda não foi confirmado no Supabase.", email };
-    // Outros erros costumam ser de configuração (endereço ou chave do Supabase na Vercel)
+    if (error.code === "over_request_rate_limit" || error.status === 429) {
+      return { erro: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.", email };
+    }
+    // Outros erros costumam ser de configuração (endereço ou chave do Supabase na Vercel).
+    // O detalhe fica só no log da Vercel; a tela mostra apenas o código.
     console.error("[login]", error.code, error.status, error.message);
-    return { erro: `Não foi possível entrar agora (${error.code ?? error.status ?? "erro"}: ${error.message}).`, email };
+    return { erro: `Não foi possível entrar agora (código: ${error.code ?? error.status ?? "erro"}). Tente de novo ou fale com a Bicuíra.`, email };
   }
 
   const sessao = await carregarPerfil(supabase, data.user.id, email);

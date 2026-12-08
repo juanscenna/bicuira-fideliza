@@ -7,8 +7,8 @@ import { formatarDia } from "@/lib/dominio/datas";
 const celula = (v: string | number) => {
   const t = String(v);
   // evita fórmulas ao abrir no Excel/Sheets
-  const seguro = /^[=+\-@]/.test(t) ? `'${t}` : t;
-  return /[;"\n]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro;
+  const seguro = /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
+  return /[;"\r\n]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro;
 };
 const reais = (centavos: number) => (centavos / 100).toFixed(2).replace(".", ",");
 
