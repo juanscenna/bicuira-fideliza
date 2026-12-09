@@ -1,0 +1,94 @@
+{
+ "n": 20,
+ "seed": 301762,
+ "customer": {
+  "business": "Bicuíra Fideliza: cartão de fidelidade digital no celular, sem aplicativo",
+  "target": "Dono(a) ou gerente de restaurante, bar, café/padaria ou pousada em Garopaba, Praia do Rosa e Imbituba (SC), que atende moradores e turistas e decide sozinho(a) o que contratar",
+  "where": "Garopaba, Praia do Rosa e Imbituba, Santa Catarina",
+  "age": [
+   28,
+   62
+  ],
+  "segments": [
+   {
+    "name": "Restaurante ou bar",
+    "share": 0.4,
+    "income": [
+     8000,
+     25000
+    ]
+   },
+   {
+    "name": "Pousada",
+    "share": 0.3,
+    "income": [
+     8000,
+     30000
+    ]
+   },
+   {
+    "name": "Café ou padaria",
+    "share": 0.3,
+    "income": [
+     5000,
+     15000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Dono que atende no balcão",
+    "share": 0.22,
+    "how": "Conhece quase todo cliente pelo nome e faz o caixa na maior parte do dia."
+   },
+   {
+    "name": "Desconfiado de taxa",
+    "share": 0.18,
+    "how": "Já pagou mensalidade de sistema que quase não usou; olha cada cobrança variável."
+   },
+   {
+    "name": "Quem já usa cartão de papel",
+    "share": 0.15,
+    "how": "Tem cartão de carimbo impresso e acha que funciona bem o suficiente."
+   },
+   {
+    "name": "Curioso com tecnologia",
+    "share": 0.13,
+    "how": "Gosta de testar ferramenta nova se for simples."
+   },
+   {
+    "name": "Sazonal",
+    "share": 0.12,
+    "how": "Casa cheia no verão, quase vazia no inverno; pensa em caixa mês a mês."
+   },
+   {
+    "name": "Que decide com sócio ou família",
+    "share": 0.1,
+    "how": "Não fecha nada sem conversar com sócio, cônjuge ou gerente."
+   },
+   {
+    "name": "Que já tem sistema de caixa",
+    "share": 0.1,
+    "how": "Usa sistema de comanda ou maquininha com recursos de fidelidade."
+   }
+  ],
+  "objections": [
+   "Já tenho cartão de papel e funciona",
+   "R$ 299,90 mais mensalidade mais uma porcentagem do que passa no cartão: não entendo a conta",
+   "Meu funcionário não vai lembrar de registrar a visita",
+   "O turista vai embora e não volta; para que cartão?",
+   "Existe app grátis que faz isso",
+   "Não sei se o cliente vai querer se cadastrar",
+   "Quanto tempo vou perder no caixa com isso?",
+   "E se a Bicuíra sumir e eu perder os dados dos meus clientes?"
+  ],
+  "habits": [
+   "você abre a casa cedo e fecha tarde na temporada",
+   "você responde clientes e fornecedores pelo WhatsApp",
+   "você já viu o Juan, da Bicuíra, fazer o site de outra casa da região",
+   "você olha o caixa do mês na última semana",
+   "no inverno você corta horas de funcionário"
+  ]
+ },
+ "pitch": "Bicuíra Fideliza: cartão de fidelidade no celular do seu cliente, sem aplicativo, feito exclusivamente para a sua casa.\nExclusividade de nicho por escrito: na sua cidade, só uma casa do seu tipo (restaurante, bar, café ou pousada) tem esse sistema com a gente.\nGarantia por escrito: você pode exportar a lista de clientes a qualquer hora, e pode cancelar sem multa levando os seus dados.\nVocê passa a logo e as cores da casa, e a gente entrega pronto: QR Code impresso, vídeos de uso e site, com treinamento para quem trabalha no caixa. O sistema é feito para a sua casa, e você pode pedir para acrescentar ou tirar o que quiser.\nJá temos uma pousada da região usando o sistema, e você pode ver funcionando: a Pousada Sonhos do Rosa.\nO cliente escaneia o QR Code, se cadastra e recebe o cartão no celular, com a cara da sua casa. Ele recebe notificações direto no celular quando tem prêmio para resgatar. No caixa, você registra a visita em poucos segundos e pode desfazer um erro. Você vê os nomes dos clientes e exporta a lista pelo seu painel.\nVocê escolhe o modelo: selos (completou o cartão, ganha o prêmio) ou pontos (R$ 1 = 1 ponto, o cliente troca por prêmios que você define).\nPrimeiro mês grátis, para você conhecer o sistema sem compromisso.\nDepois do mês grátis: entrada de R$ 299,90, mensalidade fixa de R$ 39,90, e mais uma parte que cresce com a sua casa: R$ 1 por selo dado, ou 1,5% do consumo registrado no cartão no mês. A ideia é crescer junto com o seu estabelecimento.\nTodo mês fazemos 1 reels em conjunto com a sua casa.\nChama no WhatsApp para ver a pousada funcionando e como fica na sua casa."
+}

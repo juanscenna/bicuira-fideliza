@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "O mês grátis é bom, mas depois eu pago R$ 299,90 de entrada, mais R$ 39,90 todo mês, mais uma parte que muda conforme o movimento. Eu já paguei mensalidade de sistema que quase não usei, e com a minha renda eu não consigo bancar uma cobrança que eu não sei quanto vai ser no fim do mês.",
+  "objection": "A parte variável: R$ 1 por selo ou 1,5% do consumo no cartão. Na temporada o movimento sobe e a conta sobe junto, e eu não tenho como prever quanto vou pagar.",
+  "would_change_my_mind": "Um teto mensal fixo por escrito para a parte variável, e a entrada sem cobrança variável, para eu saber o máximo que vou pagar.",
+  "price_too_cheap": 14.9,
+  "price_cheap": 24.9,
+  "price_expensive": 49.9,
+  "price_too_expensive": 69.9
+}

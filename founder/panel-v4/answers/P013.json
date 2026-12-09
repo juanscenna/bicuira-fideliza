@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Não compro agora. Meu negócio é o contato direto no balcão e eu conheço meus clientes pelo nome; um cartão no celular e uma empresa de fora mexem com isso, e eu teria que confiar que a lista de clientes fica segura com eles.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "would_change_my_mind": "Receber por escrito uma exportação da lista de clientes que eu mesmo possa baixar toda semana, e ver a Pousada Sonhos do Rosa funcionando com o dono falando de resultado real.",
+  "price_too_cheap": 9.90,
+  "price_cheap": 19.90,
+  "price_expensive": 39.90,
+  "price_too_expensive": 69.90
+}
