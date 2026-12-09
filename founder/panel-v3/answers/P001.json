@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Eu já tenho o caixa e a maquininha que funcionam. Essa conta de R$ 299,90 de entrada, mais R$ 39,90 por mês, mais R$ 1 por selo ou 1,5% do cartão, eu não consigo entender direito quanto isso custa no fim do mês. Não compro o que não consigo calcular.",
+  "objection": "Não entendo a conta: não sei quanto vou pagar no total, e essa parte que cresce com o cartão pode virar um valor alto que eu não controlo.",
+  "would_change_my_mind": "Um exemplo com número real do meu mês: quanto eu pagaria se tivesse, por exemplo, R$ 30 mil no cartão e 2 mil selos, com a conta fechada e sem surpresa.",
+  "price_too_cheap": 80,
+  "price_cheap": 150,
+  "price_expensive": 350,
+  "price_too_expensive": 500
+}

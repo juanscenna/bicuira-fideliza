@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Não vejo a conta fechar: pago entrada, mensalidade e ainda R$ 1 por selo ou 1,5% do consumo do cartão, e não sei quanto isso volta em cliente que já vem aqui. Se eu tenho uns clientes fiéis que já voltam sem cartão, o sistema só me custa dinheiro.",
+  "objection": "Quanto tempo vou perder no caixa com isso, e se o cliente não escanear o QR Code? Não sei se a equipe vai usar, e não quero pagar por um sistema que fica parado.",
+  "would_change_my_mind": "Ver com números da minha casa, com meu sócio junto, que o custo variável cai na minha conta e que o cliente volta mais vezes de forma clara.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 50,
+  "price_too_expensive": 80
+}

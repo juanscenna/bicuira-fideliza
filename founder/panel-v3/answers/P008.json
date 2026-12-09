@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Eu conheço meus clientes pelo nome e o balcão já faz esse trabalho de graça. Não quero depender de uma empresa de fora para guardar os dados da minha pousada, e a parte que cresce com a casa é uma conta que eu ainda não entendi direito.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes? Além disso, numa pousada o hóspede volta de tempos em tempos, não toda semana, então não sei se o cartão de selos faz sentido aqui.",
+  "would_change_my_mind": "Ver por escrito que eu consigo exportar a lista completa de clientes a qualquer momento e que a parte variável tem um teto mensal fixo.",
+  "price_too_cheap": 9,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 90
+}

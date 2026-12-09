@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu já tenho cartão de carimbo de papel e ele funciona bem o suficiente. Não vejo motivo para pagar entrada de R$ 299,90 e mensalidade para resolver um problema que eu não sinto.",
+  "objection": "Não tenho certeza de que meu cliente vai baixar nada no celular e usar. E a parte que cresce com a casa é uma conta que eu não controlo direito no fim do mês.",
+  "would_change_my_mind": "Se os cartões de papel começassem a se perder ou a dar problema com os clientes, e alguém da minha idade me mostrasse, sem pressa, que o cliente usa de verdade e que sobra dinheiro no fim do mês.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 35,
+  "price_too_expensive": 45
+}
