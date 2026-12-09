@@ -50,7 +50,7 @@ export function ApagarCliente({ clienteId, nome, codigo }: { clienteId: string; 
           <strong>{nome}</strong> · cartão <strong className="font-mono">{codigo}</strong>
         </p>
         <p className="text-carvao/80">
-          {t("O cartão para de funcionar e somem os carimbos, as visitas e o histórico. Não dá para desfazer.")}
+          {t("O cartão para de funcionar e somem o saldo do cartão, as visitas e o histórico. Não dá para desfazer.")}
         </p>
         <label htmlFor="confirmar-apagar" className="font-semibold">
           Para confirmar, digite APAGAR

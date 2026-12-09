@@ -9,7 +9,7 @@ import { formatarReais } from "@/lib/dominio/dinheiro";
 import { diasAtras, formatarDia } from "@/lib/dominio/datas";
 import { formatarTelefone } from "@/lib/dominio/telefone";
 import { classesBotao } from "@/components/ui/Botao";
-import { SelosDados, type SelosMes } from "@/components/painel/SelosDados";
+import { ConsumoDados, SelosDados, type ConsumoMes, type SelosMes } from "@/components/painel/SelosDados";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 
 type M = {
@@ -58,11 +58,13 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
   // selos dados = mesma conta da cobrança (tabela selos_dados; cliente apagado não muda o que foi dado)
   let consultaSelos = supabase.from("selos_dados").select("delta").eq("estabelecimento_id", id);
   if (desde) consultaSelos = consultaSelos.gte("criado_em", desde);
-  const [{ data }, clientes, { data: eventosSelos }, { data: selosMes }] = await Promise.all([
+  const pontos = estab.modelo === "pontos";
+  const [{ data }, clientes, { data: eventosSelos }, { data: selosMes }, consumo] = await Promise.all([
     supabase.rpc("metricas", { p_desde: desde, p_plano: null, p_estab: id }),
     clientesDoEstabelecimento(id),
     consultaSelos,
     supabase.rpc("selos_por_mes", { p_estab: id, p_meses: 12 }),
+    pontos ? supabase.rpc("consumo_por_mes", { p_estab: id, p_meses: 12 }) : null,
   ]);
   const selosDados = Math.max((eventosSelos ?? []).reduce((soma, e) => soma + e.delta, 0), 0);
   const m = data as M;
@@ -77,8 +79,12 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
     { rotulo: "Ticket médio", valor: media(m.gasto_total_centavos, m.total_visitas), nota: "Gasto ÷ visitas." },
     { rotulo: "Taxa de retorno", valor: pct(m.clientes_que_retornaram, m.clientes_com_visita), nota: "Clientes com visita que já tinham vindo antes." },
     { rotulo: "Gasto em retornos", valor: formatarReais(m.gasto_retorno_centavos), nota: "Visitas que não foram a primeira do cliente." },
-    { rotulo: "Selos dados", valor: String(selosDados), nota: "Selos no período, já descontados os desfeitos e removidos (base da cobrança)." },
-    { rotulo: "Recompensas resgatadas", valor: String(m.recompensas_resgatadas), nota: "Entregues no período." },
+    ...(pontos
+      ? [{ rotulo: "Prêmios trocados", valor: String(m.recompensas_resgatadas), nota: "Trocas de pontos por prêmio no período (sem as desfeitas)." }]
+      : [
+          { rotulo: "Selos dados", valor: String(selosDados), nota: "Selos no período, já descontados os desfeitos e removidos (base da cobrança)." },
+          { rotulo: "Recompensas resgatadas", valor: String(m.recompensas_resgatadas), nota: "Entregues no período." },
+        ]),
     { rotulo: "Clientes inativos (agora)", valor: String(m.clientes_inativos), nota: "Sem visita há mais dias que o limite." },
   ].map((c) => ({ ...c, rotulo: t(c.rotulo), nota: t(c.nota) }));
 
@@ -105,10 +111,18 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
             </div>
           ))}
         </dl>
-        <SelosDados
-          meses={(selosMes ?? []) as SelosMes[]}
-          explicacao="Por mês, para a cobrança (fixo + valor por selo). Resgates não descontam; cliente apagado não muda o que já foi dado."
-        />
+        {pontos ? (
+          <ConsumoDados
+            meses={(consumo?.data ?? []) as ConsumoMes[]}
+            percentual={estab.percentual_consumo}
+            explicacao="Por mês, para a cobrança de pontos: soma das visitas registradas (a primeira também), sem as removidas. Cliente apagado sai da conta."
+          />
+        ) : (
+          <SelosDados
+            meses={(selosMes ?? []) as SelosMes[]}
+            explicacao="Por mês, para a cobrança (fixo + valor por selo). Resgates não descontam; cliente apagado não muda o que já foi dado."
+          />
+        )}
       </section>
 
       <section aria-labelledby="titulo-clientes" className="flex flex-col gap-3">
@@ -150,8 +164,8 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
                   <th scope="col" className="p-3 text-right font-semibold">{t("Visitas")}</th>
                   <th scope="col" className="p-3 text-right font-semibold">Gasto total</th>
                   <th scope="col" className="p-3 text-right font-semibold">Ticket médio</th>
-                  <th scope="col" className="p-3 text-right font-semibold">Selos</th>
-                  <th scope="col" className="p-3 text-right font-semibold">Resgates</th>
+                  <th scope="col" className="p-3 text-right font-semibold">{pontos ? "Pontos" : "Selos"}</th>
+                  <th scope="col" className="p-3 text-right font-semibold">{pontos ? "Trocas" : "Resgates"}</th>
                   <th scope="col" className="p-3 font-semibold">Cadastro</th>
                   <th scope="col" className="p-3 font-semibold">{t("Última visita")}</th>
                 </tr>
@@ -170,7 +184,7 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
                     <td className="p-3 text-right tabular-nums">{c.visitas}</td>
                     <td className="p-3 text-right font-semibold tabular-nums">{formatarReais(c.gastoCentavos)}</td>
                     <td className="p-3 text-right tabular-nums">{media(c.gastoCentavos, c.visitas)}</td>
-                    <td className="p-3 text-right tabular-nums">{c.carimbos}</td>
+                    <td className="p-3 text-right tabular-nums">{(pontos ? c.saldo : c.carimbos).toLocaleString("pt-BR")}</td>
                     <td className="p-3 text-right tabular-nums">{c.resgates}</td>
                     <td className="p-3 text-sm">{formatarDia(c.cadastroEm)}</td>
                     <td className="p-3 text-sm">{c.ultimaVisitaEm ? formatarDia(c.ultimaVisitaEm) : "—"}</td>
@@ -185,7 +199,7 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
       <p className="flex items-start gap-2 rounded-2xl border-2 border-restinga/20 bg-white/60 p-4 text-sm">
         <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-restinga" />
         <span>
-          Valores <strong>registrados no painel</strong> a cada visita (não são o faturamento do restaurante). Visitas removidas não contam. Telefones são
+          Valores <strong>registrados no painel</strong> {t("a cada visita (não são o faturamento do restaurante).")} Visitas removidas não contam. Telefones são
           dados pessoais dos clientes: use só para o programa de fidelidade (LGPD).
         </span>
       </p>

@@ -31,10 +31,17 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
   const { estabelecimento } = await exigirDono();
   const termos = termosDo(estabelecimento);
   const t = (texto: string) => traduzir(texto, termos);
+  const pontos = estabelecimento.modelo === "pontos";
+  // pontos: "perto da recompensa" é conta de selos (não se aplica) e "recompensa" vira "pontos para trocar"
+  const filtros: Partial<Record<Filtro, string>> = Object.fromEntries(
+    (Object.entries(FILTROS) as [Filtro, string][])
+      .filter(([k]) => !pontos || k !== "perto")
+      .map(([k, v]) => [k, pontos && k === "recompensa" ? "Com pontos para trocar" : v]),
+  );
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 60) : "";
   const apagado = typeof sp.apagado === "string" && /^[A-Z0-9]{1,8}$/.test(sp.apagado) ? sp.apagado : null;
-  const filtro: Filtro = typeof sp.filtro === "string" && sp.filtro in FILTROS ? (sp.filtro as Filtro) : "todos";
+  const filtro: Filtro = typeof sp.filtro === "string" && sp.filtro in filtros ? (sp.filtro as Filtro) : "todos";
   const ordem: Ordem = typeof sp.ordem === "string" && sp.ordem in ORDENS ? (sp.ordem as Ordem) : "ultima";
 
   const supabase = await supabaseServidor();
@@ -102,7 +109,7 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
       </form>
 
       <nav aria-label="Filtros" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-        {(Object.keys(FILTROS) as Filtro[]).filter((f) => termos.mostrarPlanos || (f !== "moradores" && f !== "turistas")).map((f) => (
+        {(Object.keys(filtros) as Filtro[]).filter((f) => termos.mostrarPlanos || (f !== "moradores" && f !== "turistas")).map((f) => (
           <Link
             key={f}
             href={link({ filtro: f })}
@@ -111,7 +118,7 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
               filtro === f ? "border-restinga bg-restinga text-areia" : "border-restinga/30 bg-white text-restinga"
             }`}
           >
-            {FILTROS[f]}
+            {t(filtros[f] ?? "")}
           </Link>
         ))}
       </nav>

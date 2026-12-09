@@ -44,7 +44,7 @@ export default async function PainelInicio() {
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Numero rotulo={t("Visitas")} valor={String(totalVisitas)} />
           <Numero rotulo="Gasto registrado" valor={formatarReais(gasto)} />
-          <Numero rotulo={pontos ? "Pontos dados" : "Carimbos dados"} valor={Math.max(carimbosHoje, 0).toLocaleString("pt-BR")} />
+          <Numero rotulo={pontos ? "Pontos dados" : "Selos dados"} valor={Math.max(carimbosHoje, 0).toLocaleString("pt-BR")} />
           <Numero rotulo="Novos clientes" valor={String(novos.count ?? 0)} />
         </dl>
         <p className="text-sm text-carvao/80">
