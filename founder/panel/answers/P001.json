@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Eu já tenho sistema de caixa com recursos de fidelidade, então pagar implantação, mensalidade e ainda uma porcentagem por cima não me convence. Não consigo calcular quanto vai sair no fim do mês e eu só olho o caixa na última semana.",
+  "objection": "Não entendo a conta: R$ 299,90, mais R$ 39,90 por mês, mais R$ 1 por selo ou 1,5% do consumo. Não sei quanto vou pagar de verdade e por que eu trocaria o que já uso.",
+  "would_change_my_mind": "Um preço único e fixo por mês, sem porcentagem, com um exemplo de conta feito com o movimento da minha casa, e a prova de que traz cliente de volta melhor do que o que já tenho no caixa.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 70,
+  "price_too_expensive": 130
+}

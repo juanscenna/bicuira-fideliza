@@ -1,0 +1,94 @@
+{
+ "n": 20,
+ "seed": 301762,
+ "customer": {
+  "business": "Bicuíra Fideliza: cartão de fidelidade digital no celular, sem aplicativo",
+  "target": "Dono(a) ou gerente de restaurante, bar, café/padaria ou pousada em Garopaba, Praia do Rosa e Imbituba (SC), que atende moradores e turistas e decide sozinho(a) o que contratar",
+  "where": "Garopaba, Praia do Rosa e Imbituba, Santa Catarina",
+  "age": [
+   28,
+   62
+  ],
+  "segments": [
+   {
+    "name": "Restaurante ou bar",
+    "share": 0.4,
+    "income": [
+     8000,
+     25000
+    ]
+   },
+   {
+    "name": "Pousada",
+    "share": 0.3,
+    "income": [
+     8000,
+     30000
+    ]
+   },
+   {
+    "name": "Café ou padaria",
+    "share": 0.3,
+    "income": [
+     5000,
+     15000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Dono que atende no balcão",
+    "share": 0.22,
+    "how": "Conhece quase todo cliente pelo nome e faz o caixa na maior parte do dia."
+   },
+   {
+    "name": "Desconfiado de taxa",
+    "share": 0.18,
+    "how": "Já pagou mensalidade de sistema que quase não usou; olha cada cobrança variável."
+   },
+   {
+    "name": "Quem já usa cartão de papel",
+    "share": 0.15,
+    "how": "Tem cartão de carimbo impresso e acha que funciona bem o suficiente."
+   },
+   {
+    "name": "Curioso com tecnologia",
+    "share": 0.13,
+    "how": "Gosta de testar ferramenta nova se for simples."
+   },
+   {
+    "name": "Sazonal",
+    "share": 0.12,
+    "how": "Casa cheia no verão, quase vazia no inverno; pensa em caixa mês a mês."
+   },
+   {
+    "name": "Que decide com sócio ou família",
+    "share": 0.1,
+    "how": "Não fecha nada sem conversar com sócio, cônjuge ou gerente."
+   },
+   {
+    "name": "Que já tem sistema de caixa",
+    "share": 0.1,
+    "how": "Usa sistema de comanda ou maquininha com recursos de fidelidade."
+   }
+  ],
+  "objections": [
+   "Já tenho cartão de papel e funciona",
+   "R$ 299,90 mais mensalidade mais uma porcentagem do que passa no cartão: não entendo a conta",
+   "Meu funcionário não vai lembrar de registrar a visita",
+   "O turista vai embora e não volta; para que cartão?",
+   "Existe app grátis que faz isso",
+   "Não sei se o cliente vai querer se cadastrar",
+   "Quanto tempo vou perder no caixa com isso?",
+   "E se a Bicuíra sumir e eu perder os dados dos meus clientes?"
+  ],
+  "habits": [
+   "você abre a casa cedo e fecha tarde na temporada",
+   "você responde clientes e fornecedores pelo WhatsApp",
+   "você já viu o Juan, da Bicuíra, fazer o site de outra casa da região",
+   "você olha o caixa do mês na última semana",
+   "no inverno você corta horas de funcionário"
+  ]
+ },
+ "pitch": "Bicuíra Fideliza: cartão de fidelidade no celular do seu cliente, sem aplicativo. Ele escaneia o QR Code da sua casa, se cadastra e recebe o cartão com a sua logo e suas cores.\nVocê escolhe um modelo: selos (completou o cartão, ganha o prêmio) ou pontos (R$ 1 = 1 ponto, o cliente troca por prêmios que você define).\nNo caixa, você digita o valor e o sistema registra a visita em poucos segundos. Dá para desfazer. Você vê quantos clientes voltaram.\nPreço: implantação de R$ 299,90 e R$ 39,90 por mês. No modelo selos, mais R$ 1 por selo dado. No modelo pontos, 1,5% do consumo registrado no cartão no mês.\nPronto em 10 dias úteis depois da aprovação. Quem faz é o Juan, da Bicuíra, de Garopaba. Chama no WhatsApp para ver como fica na sua casa."
+}

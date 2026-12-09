@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Não fecho nada assim, sozinho. Preciso conversar com meu sócio e com a gerente, e hoje o caixa já anda corrido. Até gostei que o Juan é daqui, mas não vou contratar sem ver funcionando e sem a casa toda concordar.",
+  "objection": "Quanto tempo vou perder no caixa com isso? Se o rapaz do caixa demora na fila de sexta à noite digitando valor de cada cliente, vira problema, e ainda tenho que convencer o sócio e a equipe a usar.",
+  "would_change_my_mind": "Ver funcionando de verdade em outra casa da região, com o dono me dizendo que não atrasa o caixa, e o Juan vir conversar com a gente (eu e meu sócio) sobre como fica na nossa casa.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

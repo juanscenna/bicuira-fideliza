@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Já tenho cartão de carimbo impresso e funciona bem o suficiente. No inverno eu corto horas de funcionário, não vou pagar mensalidade e ainda por selo por algo que meu papel já resolve.",
+  "objection": "Existe app grátis que faz isso. E ainda cobra R$ 1 por selo e mensalidade, no inverno movimento cai e eu não quero custo fixo novo.",
+  "would_change_my_mind": "Ver funcionando em uma pousada parecida com a minha, sem mensalidade no inverno e sem cobrança por selo.",
+  "price_too_cheap": 9,
+  "price_cheap": 19,
+  "price_expensive": 59,
+  "price_too_expensive": 99
+}

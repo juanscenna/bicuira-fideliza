@@ -1,0 +1,20 @@
+{
+  "business": "Bicuíra Fideliza (cenário de assinatura apenas: R$ 39,90 por estabelecimento ao mês; sem implantação e sem % variável)",
+  "unit": "estabelecimento-mês",
+  "price": 39.90,
+  "variable": [
+    {"label": "Custo variável por estabelecimento (não informado; a definir com o Juan)", "cost": 0}
+  ],
+  "fixed_monthly": [
+    {"label": "Supabase Pro (estimativa: US$ 25 x R$ 5,50)", "cost": 137.50},
+    {"label": "Vercel Pro (estimativa: US$ 20 x R$ 5,50)", "cost": 110.00},
+    {"label": "Apple Developer (estimativa: US$ 99/ano ÷ 12 x R$ 5,50)", "cost": 45.38}
+  ],
+  "startup": [
+    {"label": "Não informado (a definir)", "cost": 0}
+  ],
+  "days_per_month": 1,
+  "capacity_per_day": 1000,
+  "plan_per_day": 12,
+  "ramp_per_day": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+}

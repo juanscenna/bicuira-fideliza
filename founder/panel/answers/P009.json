@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Já tenho cartão de carimbo impresso e funciona. Os clientes conhecem, eu não gasto nada e não preciso aprender coisa nova aos 62 anos.",
+  "objection": "Pagar R$ 299,90 mais mensalidade e ainda taxa por selo para trocar uma coisa que já funciona de graça. Meus clientes são gente da região que está acostumada com o cartãozinho, e eu teria que digitar valor no caixa na hora do aperto.",
+  "would_change_my_mind": "Ver funcionando na casa de outro dono que eu conheço, com o Juan me mostrando que dá mais retorno de cliente do que o papel, e sem cobrança por selo.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 40,
+  "price_too_expensive": 70
+}
