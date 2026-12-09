@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Não tenho cabeça nem tempo para mais um sistema no meio da semana, e não fecho nada sem falar com meu sócio. Antes de qualquer coisa, preciso saber quanto isso vai me fazer perder no caixa, porque a fila já é o que mais me trava.",
+  "objection": "Quanto tempo vou perder no caixa com isso? Se cada registro demorar mais que poucos segundos, o pessoal vai reclamar da fila.",
+  "would_change_my_mind": "Ver alguém da minha equipe registrando uma visita no caixa em poucos segundos, sem travar a fila, e meu sócio aprovando a conta.",
+  "price_too_cheap": 19.90,
+  "price_cheap": 29.90,
+  "price_expensive": 49.90,
+  "price_too_expensive": 79.90
+}

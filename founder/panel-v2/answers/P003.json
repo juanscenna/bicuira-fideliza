@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Não entendo a conta. Entrada de R$ 299,90, mensalidade de R$ 39,90 e ainda uma parte que depende do cartão e dos selos: não consigo prever quanto vou pagar no mês, e já paguei mensalidade de sistema que quase não usei.",
+  "objection": "Essa parte variável: R$ 1 por selo ou 1,5% do cartão. Se o movimento cair no inverno, eu não sei o que vou pagar, e a conta que eu faço no caixa não bate com a deles.",
+  "would_change_my_mind": "Ver um exemplo com números reais do meu movimento mostrando quanto eu pagaria por mês, com teto para a parte variável e a possibilidade de cancelar sem multa.",
+  "price_too_cheap": 80,
+  "price_cheap": 180,
+  "price_expensive": 280,
+  "price_too_expensive": 320
+}

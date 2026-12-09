@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Eu já tenho a maquininha com recurso de fidelidade e não entendo essa conta: entrada de R$ 299,90, mensalidade, mais uma parte que depende do cartão. Antes de assinar qualquer coisa, preciso ver quanto isso me devolve no caixa do mês, e não está claro.",
+  "objection": "Não consigo prever quanto vou pagar por mês, porque a parte variável depende do movimento. E ainda não sei se o cliente vai usar o cartão de verdade.",
+  "would_change_my_mind": "Ver um estabelecimento parecido da região mostrando, com número real, quanto a mais entrou no caixa do mês e quanto saiu em taxas.",
+  "price_too_cheap": 79,
+  "price_cheap": 150,
+  "price_expensive": 350,
+  "price_too_expensive": 500
+}

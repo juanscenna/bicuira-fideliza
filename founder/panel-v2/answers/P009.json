@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu já tenho cartão de carimbo de papel e ele funciona bem o suficiente pra minha padaria. Cliente conhece, eu conheço, não preciso de celular no meio disso.",
+  "objection": "Não vejo o que o cliente ganha de diferente do cartão de papel, e ainda tenho que pagar entrada de R$ 299,90 mais mensalidade. Não sei se o cliente vai baixar um cadastro no celular, e se ele não usar, eu perdi dinheiro.",
+  "would_change_my_mind": "Ver na minha própria casa, com um cliente real, que as pessoas voltam mais vezes do que voltam com o cartão de papel, e que o caixa registra rápido sem atrapalhar a fila.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 90
+}

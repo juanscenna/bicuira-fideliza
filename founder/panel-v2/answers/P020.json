@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu não fecho nada sem falar com meu sócio e com o gerente, e o caixa do mês anda apertado. Mesmo que a ideia seja boa, quem vai ter que lembrar de registrar a visita é o funcionário no meio do movimento, e eu já vi cartão de fidelidade morrer assim.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita. Se o registro falhar uma semana em cada duas, o cartão vira enfeite e eu continuo pagando a mensalidade.",
+  "would_change_my_mind": "Ver rodando numa casa parecida, com o funcionário fazendo o registro sem esquecer e um número de clientes voltando que eu consiga conferir no caixa.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 90
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Já paguei mensalidade de sistema que quase não usei, e aqui são R$ 299,90 de entrada mais R$ 39,90 todo mês mais uma parte variável por selo. Eu olho cada cobrança e essa conta com taxa variável me deixa desconfiado.",
+  "objection": "A parte variável (R$ 1 por selo ou 1,5% do consumo) e a dúvida se o cartão realmente traz cliente de volta, não só cobrança.",
+  "would_change_my_mind": "Ver, com um caso real de café parecido com o meu, que o cartão trouxe clientes de volta e que eu posso cancelar sem multa e levar meus dados comigo.",
+  "price_too_cheap": 60,
+  "price_cheap": 120,
+  "price_expensive": 220,
+  "price_too_expensive": 260
+}

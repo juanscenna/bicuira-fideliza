@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Eu já conheço quase todo cliente pelo nome no balcão, então não sinto que tenho um buraco de fidelidade para tapar agora. E entregar a lista dos meus clientes para uma empresa que eu não conheço, com um app de cartão no meio, me dá um receio de perder tudo se ela sumir.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "would_change_my_mind": "Ver por escrito que eu fico com a lista dos meus clientes e que o cartão continua funcionando se a empresa fechar, e ver uma casa parecida com a minha usando isso há uns meses.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 80
+}

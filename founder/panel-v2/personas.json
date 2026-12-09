@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Ben",
+  "age": 40,
+  "segment": "Restaurante ou bar",
+  "income": 10000,
+  "behaviour": "Que já tem sistema de caixa",
+  "behaviour_how": "Usa sistema de comanda ou maquininha com recursos de fidelidade.",
+  "objection": "R$ 299,90 mais mensalidade mais uma porcentagem do que passa no cartão: não entendo a conta",
+  "habit": "você olha o caixa do mês na última semana"
+ },
+ {
+  "id": "P002",
+  "name": "Ravi",
+  "age": 36,
+  "segment": "Restaurante ou bar",
+  "income": 9000,
+  "behaviour": "Sazonal",
+  "behaviour_how": "Casa cheia no verão, quase vazia no inverno; pensa em caixa mês a mês.",
+  "objection": "R$ 299,90 mais mensalidade mais uma porcentagem do que passa no cartão: não entendo a conta",
+  "habit": "você já viu o Juan, da Bicuíra, fazer o site de outra casa da região"
+ },
+ {
+  "id": "P003",
+  "name": "Marco",
+  "age": 60,
+  "segment": "Restaurante ou bar",
+  "income": 25000,
+  "behaviour": "Desconfiado de taxa",
+  "behaviour_how": "Já pagou mensalidade de sistema que quase não usou; olha cada cobrança variável.",
+  "objection": "R$ 299,90 mais mensalidade mais uma porcentagem do que passa no cartão: não entendo a conta",
+  "habit": "no inverno você corta horas de funcionário"
+ },
+ {
+  "id": "P004",
+  "name": "Noor",
+  "age": 34,
+  "segment": "Pousada",
+  "income": 10000,
+  "behaviour": "Dono que atende no balcão",
+  "behaviour_how": "Conhece quase todo cliente pelo nome e faz o caixa na maior parte do dia.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "habit": "você olha o caixa do mês na última semana"
+ },
+ {
+  "id": "P005",
+  "name": "Kenji",
+  "age": 60,
+  "segment": "Café ou padaria",
+  "income": 9000,
+  "behaviour": "Quem já usa cartão de papel",
+  "behaviour_how": "Tem cartão de carimbo impresso e acha que funciona bem o suficiente.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita",
+  "habit": "você olha o caixa do mês na última semana"
+ },
+ {
+  "id": "P006",
+  "name": "Ada",
+  "age": 55,
+  "segment": "Restaurante ou bar",
+  "income": 25000,
+  "behaviour": "Desconfiado de taxa",
+  "behaviour_how": "Já pagou mensalidade de sistema que quase não usou; olha cada cobrança variável.",
+  "objection": "Já tenho cartão de papel e funciona",
+  "habit": "você já viu o Juan, da Bicuíra, fazer o site de outra casa da região"
+ },
+ {
+  "id": "P007",
+  "name": "Alma",
+  "age": 46,
+  "segment": "Pousada",
+  "income": 28000,
+  "behaviour": "Quem já usa cartão de papel",
+  "behaviour_how": "Tem cartão de carimbo impresso e acha que funciona bem o suficiente.",
+  "objection": "Existe app grátis que faz isso",
+  "habit": "no inverno você corta horas de funcionário"
+ },
+ {
+  "id": "P008",
+  "name": "Levi",
+  "age": 35,
+  "segment": "Pousada",
+  "income": 15000,
+  "behaviour": "Dono que atende no balcão",
+  "behaviour_how": "Conhece quase todo cliente pelo nome e faz o caixa na maior parte do dia.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "habit": "você abre a casa cedo e fecha tarde na temporada"
+ },
+ {
+  "id": "P009",
+  "name": "Emil",
+  "age": 62,
+  "segment": "Café ou padaria",
+  "income": 11000,
+  "behaviour": "Quem já usa cartão de papel",
+  "behaviour_how": "Tem cartão de carimbo impresso e acha que funciona bem o suficiente.",
+  "objection": "Já tenho cartão de papel e funciona",
+  "habit": "você já viu o Juan, da Bicuíra, fazer o site de outra casa da região"
+ },
+ {
+  "id": "P010",
+  "name": "Idris",
+  "age": 55,
+  "segment": "Restaurante ou bar",
+  "income": 10000,
+  "behaviour": "Curioso com tecnologia",
+  "behaviour_how": "Gosta de testar ferramenta nova se for simples.",
+  "objection": "Já tenho cartão de papel e funciona",
+  "habit": "você já viu o Juan, da Bicuíra, fazer o site de outra casa da região"
+ },
+ {
+  "id": "P011",
+  "name": "Kai",
+  "age": 55,
+  "segment": "Restaurante ou bar",
+  "income": 24000,
+  "behaviour": "Que decide com sócio ou família",
+  "behaviour_how": "Não fecha nada sem conversar com sócio, cônjuge ou gerente.",
+  "objection": "Quanto tempo vou perder no caixa com isso?",
+  "habit": "você já viu o Juan, da Bicuíra, fazer o site de outra casa da região"
+ },
+ {
+  "id": "P012",
+  "name": "Seth",
+  "age": 47,
+  "segment": "Café ou padaria",
+  "income": 9000,
+  "behaviour": "Desconfiado de taxa",
+  "behaviour_how": "Já pagou mensalidade de sistema que quase não usou; olha cada cobrança variável.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "habit": "você abre a casa cedo e fecha tarde na temporada"
+ },
+ {
+  "id": "P013",
+  "name": "Jasper",
+  "age": 34,
+  "segment": "Pousada",
+  "income": 29000,
+  "behaviour": "Dono que atende no balcão",
+  "behaviour_how": "Conhece quase todo cliente pelo nome e faz o caixa na maior parte do dia.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "habit": "você responde clientes e fornecedores pelo WhatsApp"
+ },
+ {
+  "id": "P014",
+  "name": "Bilal",
+  "age": 41,
+  "segment": "Café ou padaria",
+  "income": 7000,
+  "behaviour": "Curioso com tecnologia",
+  "behaviour_how": "Gosta de testar ferramenta nova se for simples.",
+  "objection": "Não sei se o cliente vai querer se cadastrar",
+  "habit": "você abre a casa cedo e fecha tarde na temporada"
+ },
+ {
+  "id": "P015",
+  "name": "Oscar",
+  "age": 44,
+  "segment": "Restaurante ou bar",
+  "income": 12000,
+  "behaviour": "Curioso com tecnologia",
+  "behaviour_how": "Gosta de testar ferramenta nova se for simples.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "habit": "você responde clientes e fornecedores pelo WhatsApp"
+ },
+ {
+  "id": "P016",
+  "name": "Zoe",
+  "age": 38,
+  "segment": "Café ou padaria",
+  "income": 9000,
+  "behaviour": "Dono que atende no balcão",
+  "behaviour_how": "Conhece quase todo cliente pelo nome e faz o caixa na maior parte do dia.",
+  "objection": "Já tenho cartão de papel e funciona",
+  "habit": "você olha o caixa do mês na última semana"
+ },
+ {
+  "id": "P017",
+  "name": "Owen",
+  "age": 52,
+  "segment": "Pousada",
+  "income": 30000,
+  "behaviour": "Que já tem sistema de caixa",
+  "behaviour_how": "Usa sistema de comanda ou maquininha com recursos de fidelidade.",
+  "objection": "Não sei se o cliente vai querer se cadastrar",
+  "habit": "você abre a casa cedo e fecha tarde na temporada"
+ },
+ {
+  "id": "P018",
+  "name": "Maeve",
+  "age": 49,
+  "segment": "Café ou padaria",
+  "income": 8000,
+  "behaviour": "Desconfiado de taxa",
+  "behaviour_how": "Já pagou mensalidade de sistema que quase não usou; olha cada cobrança variável.",
+  "objection": "Já tenho cartão de papel e funciona",
+  "habit": "você abre a casa cedo e fecha tarde na temporada"
+ },
+ {
+  "id": "P019",
+  "name": "Selin",
+  "age": 30,
+  "segment": "Pousada",
+  "income": 19000,
+  "behaviour": "Sazonal",
+  "behaviour_how": "Casa cheia no verão, quase vazia no inverno; pensa em caixa mês a mês.",
+  "objection": "Não sei se o cliente vai querer se cadastrar",
+  "habit": "você olha o caixa do mês na última semana"
+ },
+ {
+  "id": "P020",
+  "name": "Rafael",
+  "age": 36,
+  "segment": "Restaurante ou bar",
+  "income": 21000,
+  "behaviour": "Que decide com sócio ou família",
+  "behaviour_how": "Não fecha nada sem conversar com sócio, cônjuge ou gerente.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita",
+  "habit": "você olha o caixa do mês na última semana"
+ }
+]
