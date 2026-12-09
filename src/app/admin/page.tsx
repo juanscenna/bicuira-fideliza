@@ -4,28 +4,33 @@ import { exigirSuperAdmin } from "@/lib/auth";
 import { classesBotao } from "@/components/ui/Botao";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
+import { termosDo, traduzir } from "@/temas/vocabulario";
+import { TIPOS_NEGOCIO, type TipoNegocio } from "@/lib/dominio/negocio";
 
 export default async function AdminInicio() {
   await exigirSuperAdmin();
   const supabase = await supabaseServidor();
   const { data: estabelecimentos, error: erroLista } = await supabase
     .from("estabelecimentos")
-    .select("id, nome, slug, ativo")
+    .select("id, nome, slug, ativo, modelo, tipo_negocio")
     .order("nome");
   if (erroLista) console.error("[admin] lista de estabelecimentos:", erroLista.message);
   // resumo de cada um (desde o início): visitas e gasto registrado
   const resumos = new Map(
     await Promise.all(
       (estabelecimentos ?? []).map(async (e) => {
-        const [{ data }, { data: selos }, { count: totalClientes }] = await Promise.all([
+        const pontos = e.modelo === "pontos";
+        const [{ data }, { data: porMes }, { count: totalClientes }] = await Promise.all([
           supabase.rpc("metricas", { p_desde: null, p_plano: null, p_estab: e.id }),
-          supabase.rpc("selos_por_mes", { p_estab: e.id, p_meses: 2 }),
+          // cobrança: selos dados (modelo selos) ou consumo registrado (modelo pontos)
+          supabase.rpc(pontos ? "consumo_por_mes" : "selos_por_mes", { p_estab: e.id, p_meses: 2 }),
           // contagem separada (o "clientes(count)" embutido não combina com a leitura por coluna)
           supabase.from("clientes").select("id", { count: "exact", head: true }).eq("estabelecimento_id", e.id),
         ]);
         const m = data as { total_visitas: number; gasto_total_centavos: number } | null;
-        const [mesAtual, mesPassado] = (selos ?? []) as { selos: number }[];
-        return [e.id, { ...(m ?? {}), totalClientes: totalClientes ?? 0, selosMes: mesAtual?.selos ?? 0, selosMesPassado: mesPassado?.selos ?? 0 }] as const;
+        const [mesAtual, mesPassado] = (porMes ?? []) as { selos?: number; gasto_centavos?: number | string }[];
+        const valor = (x?: { selos?: number; gasto_centavos?: number | string }) => (pontos ? Number(x?.gasto_centavos ?? 0) : (x?.selos ?? 0));
+        return [e.id, { ...(m ?? {}), totalClientes: totalClientes ?? 0, mes: valor(mesAtual), mesPassado: valor(mesPassado) }] as const;
       }),
     ),
   );
@@ -55,15 +60,25 @@ export default async function AdminInicio() {
               <div>
                 <p className="text-lg font-semibold">{e.nome}</p>
                 <p className="text-sm text-carvao/80">/{e.slug}</p>
-                {/* cobrança: selos dados no mês */}
-                <p className="mt-1 text-sm">
-                  Selos dados: <strong className="tabular-nums">{resumos.get(e.id)?.selosMes ?? 0}</strong> este mês ·{" "}
-                  <span className="tabular-nums">{resumos.get(e.id)?.selosMesPassado ?? 0}</span> no mês passado
+                <p className="text-sm text-carvao/80">
+                  {TIPOS_NEGOCIO[e.tipo_negocio as TipoNegocio] ?? "Restaurante"} · cartão de {e.modelo === "pontos" ? "pontos" : "selos"}
                 </p>
+                {/* cobrança: selos dados no mês (selos) ou consumo registrado no cartão (pontos) */}
+                {e.modelo === "pontos" ? (
+                  <p className="mt-1 text-sm">
+                    Consumo no cartão: <strong className="tabular-nums">{formatarReais(resumos.get(e.id)?.mes ?? 0)}</strong> este mês ·{" "}
+                    <span className="tabular-nums">{formatarReais(resumos.get(e.id)?.mesPassado ?? 0)}</span> no mês passado
+                  </p>
+                ) : (
+                  <p className="mt-1 text-sm">
+                    Selos dados: <strong className="tabular-nums">{resumos.get(e.id)?.mes ?? 0}</strong> este mês ·{" "}
+                    <span className="tabular-nums">{resumos.get(e.id)?.mesPassado ?? 0}</span> no mês passado
+                  </p>
+                )}
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-sm">
-                  {total} {total === 1 ? "cliente" : "clientes"} · {resumos.get(e.id)?.total_visitas ?? 0} visitas ·{" "}
+                  {total} {total === 1 ? "cliente" : "clientes"} · {resumos.get(e.id)?.total_visitas ?? 0} {traduzir("visitas", termosDo({ slug: e.slug, tipo_negocio: e.tipo_negocio as TipoNegocio }))} ·{" "}
                   <strong>{formatarReais(resumos.get(e.id)?.gasto_total_centavos ?? 0)}</strong>
                 </span>
                 <span

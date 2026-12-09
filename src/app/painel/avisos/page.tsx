@@ -16,10 +16,13 @@ const STATUS: Record<string, string> = { agendada: "Agendada", enviando: "Envian
 export default async function Avisos({ searchParams }: PageProps<"/painel/avisos">) {
   const { estabelecimento } = await exigirDono();
   const termos = termosDo(estabelecimento);
+  const pontos = estabelecimento.modelo === "pontos";
   const publicos = Object.fromEntries(
     Object.entries(PUBLICOS)
       .filter(([k]) => termos.mostrarPlanos || (k !== "moradores" && k !== "turistas"))
-      .map(([k, v]) => [k, traduzir(v, termos)]),
+      // pontos: "perto da recompensa" é conta de selos; não se aplica
+      .filter(([k]) => !pontos || k !== "perto")
+      .map(([k, v]) => [k, traduzir(pontos && k === "recompensa" ? "Com pontos para trocar" : v, termos)]),
   ) as typeof PUBLICOS;
   const sp = await searchParams;
   const aba: Aba = typeof sp.aba === "string" && sp.aba in ABAS ? (sp.aba as Aba) : "nova";
@@ -48,15 +51,15 @@ export default async function Avisos({ searchParams }: PageProps<"/painel/avisos
       </nav>
 
       {aba === "nova" ? <NovaMensagem limite={LIMITE_MENSAGEM} publicos={publicos} /> : null}
-      {aba === "historico" ? <Historico supabase={supabase} termos={termos} /> : null}
-      {aba === "automaticas" ? <Automaticas supabase={supabase} estabelecimentoId={estabelecimento.id} termos={termos} /> : null}
+      {aba === "historico" ? <Historico supabase={supabase} termos={termos} modelo={estabelecimento.modelo} /> : null}
+      {aba === "automaticas" ? <Automaticas supabase={supabase} estabelecimentoId={estabelecimento.id} termos={termos} modelo={estabelecimento.modelo} /> : null}
     </div>
   );
 }
 
 type Supa = Awaited<ReturnType<typeof supabaseServidor>>;
 
-async function Historico({ supabase, termos }: { supabase: Supa; termos: Termos }) {
+async function Historico({ supabase, termos, modelo }: { supabase: Supa; termos: Termos; modelo: "selos" | "pontos" }) {
   const [{ data: campanhas }, { data: automaticas }] = await Promise.all([
     supabase.from("campanhas").select("id, texto, publico, agendada_para, status, total_alvo, total_enviados, total_pulados").order("agendada_para", { ascending: false }).limit(30),
     supabase.from("envios").select("id, texto, automacao_tipo, status, criado_em, clientes (nome)").eq("origem", "automatica").order("criado_em", { ascending: false }).limit(20),
@@ -77,7 +80,7 @@ async function Historico({ supabase, termos }: { supabase: Supa; termos: Termos 
                     {STATUS[c.status]}
                   </span>
                   <span>{formatarDiaHora(c.agendada_para)}</span>
-                  <span>{traduzir(PUBLICOS[(c.publico as { tipo: TipoPublico }).tipo] ?? "", termos)}</span>
+                  <span>{traduzir(modelo === "pontos" && (c.publico as { tipo: TipoPublico }).tipo === "recompensa" ? "Com pontos para trocar" : (PUBLICOS[(c.publico as { tipo: TipoPublico }).tipo] ?? ""), termos)}</span>
                   {c.status === "enviada" ? (
                     <span>
                       {c.total_enviados} enviados{c.total_pulados ? ` · ${c.total_pulados} pulados (limite)` : ""}
@@ -104,7 +107,7 @@ async function Historico({ supabase, termos }: { supabase: Supa; termos: Termos 
             {(automaticas ?? []).map((e) => (
               <li key={e.id} className="p-4">
                 <p className="font-semibold">
-                  {AUTOMATICAS[e.automacao_tipo as TipoAutomatica] ? automaticaDo(e.automacao_tipo as TipoAutomatica, termos).titulo : null} · {(e.clientes as unknown as { nome: string } | null)?.nome}
+                  {AUTOMATICAS[e.automacao_tipo as TipoAutomatica] ? automaticaDo(e.automacao_tipo as TipoAutomatica, termos, modelo).titulo : null} · {(e.clientes as unknown as { nome: string } | null)?.nome}
                 </p>
                 <p className="text-sm text-carvao/80">
                   {formatarDiaHora(e.criado_em)} · {e.status === "enviado" ? "enviado" : "pulado"}
@@ -118,7 +121,7 @@ async function Historico({ supabase, termos }: { supabase: Supa; termos: Termos 
   );
 }
 
-async function Automaticas({ supabase, estabelecimentoId, termos }: { supabase: Supa; estabelecimentoId: string; termos: Termos }) {
+async function Automaticas({ supabase, estabelecimentoId, termos, modelo }: { supabase: Supa; estabelecimentoId: string; termos: Termos; modelo: "selos" | "pontos" }) {
   const [{ data: automacoes }, { data: planos }] = await Promise.all([
     supabase.from("automacoes").select("tipo, ativa_morador, ativa_turista").eq("estabelecimento_id", estabelecimentoId),
     supabase.from("planos").select("tipo").eq("ativo", true),
@@ -126,13 +129,13 @@ async function Automaticas({ supabase, estabelecimentoId, termos }: { supabase: 
   const tipos = new Set((planos ?? []).map((p) => p.tipo));
   return (
     <ul className="flex flex-col gap-3">
-      {(Object.keys(AUTOMATICAS) as TipoAutomatica[]).map((tipo) => {
+      {(Object.keys(AUTOMATICAS) as TipoAutomatica[]).filter((tipo) => modelo !== "pontos" || tipo !== "falta_pouco").map((tipo) => {
         const a = automacoes?.find((x) => x.tipo === tipo);
         return (
           <li key={tipo} className="flex flex-col gap-3 rounded-2xl bg-white p-5">
             <div>
-              <p className="text-lg font-semibold text-restinga">{automaticaDo(tipo, termos).titulo}</p>
-              <p className="text-carvao/80">{automaticaDo(tipo, termos).quando}</p>
+              <p className="text-lg font-semibold text-restinga">{automaticaDo(tipo, termos, modelo).titulo}</p>
+              <p className="text-carvao/80">{automaticaDo(tipo, termos, modelo).quando}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               {tipos.has("morador") ? <InterruptorAutomacao tipo={tipo} plano="morador" ativa={Boolean(a?.ativa_morador)} /> : null}

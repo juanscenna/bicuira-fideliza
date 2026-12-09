@@ -19,9 +19,10 @@ export async function GET(_req: Request, { params }: RouteContext<"/admin/[id]/c
   const estab = await carregarEstabelecimento(id);
   if (!estab) return new Response("Não encontrado", { status: 404 });
   const clientes = await clientesDoEstabelecimento(id);
+  const pontos = estab.modelo === "pontos";
 
   const linhas = [
-    ["Nome", "Telefone", "Código", "Plano", "Visitas", "Gasto total (R$)", "Ticket médio (R$)", "Selos atuais", "Resgates", "Cadastro", "Última visita"],
+    ["Nome", "Telefone", "Código", "Plano", "Visitas", "Gasto total (R$)", "Ticket médio (R$)", pontos ? "Pontos atuais" : "Selos atuais", pontos ? "Prêmios trocados" : "Resgates", "Cadastro", "Última visita"],
     ...clientes
       .sort((a, b) => b.gastoCentavos - a.gastoCentavos)
       .map((c) => [
@@ -32,7 +33,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/admin/[id]/c
         c.visitas,
         reais(c.gastoCentavos),
         c.visitas ? reais(Math.round(c.gastoCentavos / c.visitas)) : "",
-        c.carimbos,
+        pontos ? c.saldo : c.carimbos,
         c.resgates,
         formatarDia(c.cadastroEm),
         c.ultimaVisitaEm ? formatarDia(c.ultimaVisitaEm) : "",
