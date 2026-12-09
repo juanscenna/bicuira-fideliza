@@ -38,6 +38,11 @@ export default async function AdminInicio() {
           <Plus aria-hidden className="size-5" /> Novo estabelecimento
         </Link>
       </div>
+      {erroLista ? (
+        <p role="alert" className="rounded-2xl bg-white p-5 text-carvao">
+          Não foi possível carregar a lista: <code className="break-all">{erroLista.message}</code>
+        </p>
+      ) : null}
       <ul className="flex flex-col gap-3">
         {(estabelecimentos ?? []).map((e) => {
           const total = resumos.get(e.id)?.totalClientes ?? 0;
