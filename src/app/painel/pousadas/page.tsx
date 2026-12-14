@@ -5,9 +5,7 @@ import { exigirDono } from "@/lib/auth";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarPercentual, formatarReais, percentualDe } from "@/lib/dominio/dinheiro";
 import { formatarMes, inicioDoMes } from "@/lib/dominio/datas";
-import { FormAcao } from "@/components/ui/FormAcao";
-import { Campo } from "@/components/ui/Campo";
-import { Botao } from "@/components/ui/Botao";
+import { NovaPousada } from "@/components/painel/FormsPousada";
 import { criarPousada } from "./acoes";
 
 export const metadata = { title: "Pousadas parceiras" };
@@ -78,33 +76,7 @@ export default async function Pousadas() {
         <h2 id="titulo-nova" className="font-display text-2xl text-restinga">
           Nova pousada
         </h2>
-        <FormAcao acao={criarPousada} className="rounded-2xl bg-white p-5">
-          {(estado, enviando) => (
-            <>
-              <Campo id="nome" name="nome" rotulo="Nome da pousada" required maxLength={80} erro={estado.erros?.nome} />
-              <Campo
-                id="percentual"
-                name="percentual"
-                rotulo="Cashback (%)"
-                inputMode="decimal"
-                placeholder="10"
-                required
-                ajuda="Percentual sobre o gasto dos hóspedes. Ex.: 10 = R$ 100 de cashback a cada R$ 1.000."
-                erro={estado.erros?.percentual}
-              />
-              <Campo
-                id="contato"
-                name="contato"
-                rotulo="Responsável e WhatsApp (opcional)"
-                maxLength={120}
-                ajuda="Só para o café saber com quem falar."
-              />
-              <Botao type="submit" disabled={enviando} className="self-start">
-                {enviando ? "Criando…" : "Criar cartão da pousada"}
-              </Botao>
-            </>
-          )}
-        </FormAcao>
+        <NovaPousada acao={criarPousada} />
       </section>
     </div>
   );
