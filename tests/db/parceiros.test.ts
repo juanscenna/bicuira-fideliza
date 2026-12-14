@@ -49,6 +49,20 @@ async function paraMesPassado(id: string) {
 const mesPassado = async () =>
   (await db.query("select (date_trunc('month', now() at time zone 'America/Sao_Paulo') - interval '1 month')::date::text as m")).rows[0].m as string;
 
+describe("código do cartão", () => {
+  it("cada pousada ganha um código no formato dos cartões, sem repetir os dos clientes", async () => {
+    const { codigo } = (await db.query("select codigo from parceiros where id = $1", [pousada])).rows[0];
+    expect(codigo).toMatch(/^[A-HJKMNP-Z][0-9]{4}$/);
+    const outra = (await db.query("select criar_parceiro('Pousada Dois', 5, null) as id")).rows[0].id;
+    const { codigo: c2 } = (await db.query("select codigo from parceiros where id = $1", [outra])).rows[0];
+    expect(c2).not.toBe(codigo);
+    await comoSistema(db);
+    const repetido = (await db.query("select count(*)::int as n from clientes where codigo in ($1, $2)", [codigo, c2])).rows[0].n;
+    expect(repetido).toBe(0);
+    await comoUsuario(db, DONO);
+  });
+});
+
 describe("lançar gasto de hóspede", () => {
   it("soma no mês e calcula o cashback", async () => {
     await lancar(42050);

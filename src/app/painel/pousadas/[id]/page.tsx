@@ -19,11 +19,11 @@ export default async function Pousada({ params, searchParams }: PageProps<"/pain
   const { estabelecimento } = await exigirDono();
   if (!estabelecimento.parceiros_ativo) notFound();
   const { id } = await params;
-  const { criada } = await searchParams;
+  const { criada, registrar } = await searchParams;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
 
   const supabase = await supabaseServidor();
-  const { data: p } = await supabase.from("parceiros").select("id, nome, percentual, contato, token, ativo").eq("id", id).maybeSingle();
+  const { data: p } = await supabase.from("parceiros").select("id, nome, percentual, contato, token, ativo, codigo").eq("id", id).maybeSingle();
   if (!p) notFound();
 
   const inicio = inicioDoMes();
@@ -45,9 +45,9 @@ export default async function Pousada({ params, searchParams }: PageProps<"/pain
   const mesPago = Boolean(((meses.data ?? []) as Mes[])[0]?.pago_em);
 
   const url = `${SITE_URL}/${estabelecimento.slug}/pousada/${p.token}`;
-  const svg = await qrSvg(url);
+  const svg = await qrSvg(p.codigo); // mesmo QR do cartão do cliente: o código, lido no caixa
   const whatsapp = `https://wa.me/?text=${encodeURIComponent(
-    `Olá! Este é o cartão da ${p.nome} no ${estabelecimento.nome}: lá você acompanha o gasto dos seus hóspedes e o cashback do mês.\n${url}`,
+    `Olá! Este é o cartão da ${p.nome} no ${estabelecimento.nome}: lá você acompanha o gasto dos seus hóspedes e o cashback do mês. Seus hóspedes mostram o código ${p.codigo} no caixa.\n${url}`,
   )}`;
 
   return (
@@ -79,7 +79,7 @@ export default async function Pousada({ params, searchParams }: PageProps<"/pain
           {mesPago ? (
             <p className="rounded-2xl bg-white p-5">Este mês já foi marcado como pago. Desmarque abaixo para lançar mais.</p>
           ) : (
-            <LancarGasto acao={lancarGasto.bind(null, id)} />
+            <LancarGasto acao={lancarGasto.bind(null, id)} focar={registrar === "1"} />
           )}
         </section>
       ) : null}
@@ -169,7 +169,11 @@ export default async function Pousada({ params, searchParams }: PageProps<"/pain
         <div className="flex flex-col gap-4 rounded-2xl bg-white p-5 sm:flex-row sm:items-center">
           <div className="size-36 shrink-0" aria-hidden dangerouslySetInnerHTML={{ __html: svg }} />
           <div className="flex flex-col gap-3">
-            <p>Mande este link para o dono da pousada. Por ele, ele acompanha o gasto dos hóspedes e o cashback de cada mês.</p>
+            <p>
+              Código <strong className="font-mono text-2xl tracking-[0.15em]">{p.codigo}</strong>. O hóspede mostra o código ou o QR no caixa,
+              como um cartão de cliente, e o gasto entra aqui.
+            </p>
+            <p>Mande o link para o dono da pousada: ele acompanha o gasto dos hóspedes e o cashback de cada mês, e pode passar o código para os hóspedes.</p>
             <p className="break-all text-sm text-carvao/80">{url}</p>
             <div className="flex flex-wrap gap-2">
               <CopiarLink url={url} />

@@ -10,7 +10,7 @@ import { criarPousada } from "./acoes";
 
 export const metadata = { title: "Pousadas parceiras" };
 
-type Parceiro = { id: string; nome: string; percentual: number; ativo: boolean };
+type Parceiro = { id: string; nome: string; percentual: number; ativo: boolean; codigo: string };
 
 export default async function Pousadas() {
   const { estabelecimento } = await exigirDono();
@@ -19,7 +19,7 @@ export default async function Pousadas() {
   const supabase = await supabaseServidor();
   const inicio = inicioDoMes();
   const [parceiros, gastos] = await Promise.all([
-    supabase.from("parceiros").select("id, nome, percentual, ativo").order("nome"),
+    supabase.from("parceiros").select("id, nome, percentual, ativo, codigo").order("nome"),
     supabase.from("gastos_parceiros").select("parceiro_id, valor_centavos").gte("criado_em", inicio).is("removido_em", null),
   ]);
   const doMes = new Map<string, number>();
@@ -31,8 +31,9 @@ export default async function Pousadas() {
       <section className="flex flex-col gap-2">
         <h1 className="font-display text-4xl text-restinga">Pousadas parceiras</h1>
         <p className="text-lg">
-          O hóspede diz de qual pousada é: abra a pousada e lance o valor. O gasto vai para o cartão da pousada (o hóspede não
-          ganha pontos) e ela recebe o cashback combinado no fim do mês.
+          Cada pousada tem um cartão com código próprio. No caixa, digite ou escaneie o código no Início, como o de um cliente,
+          e lance o valor: o gasto vai para o cartão da pousada (o hóspede não ganha pontos) e ela recebe o cashback combinado no
+          fim do mês.
         </p>
       </section>
 
@@ -54,7 +55,7 @@ export default async function Pousadas() {
                   >
                     <span className="flex flex-1 flex-col">
                       <span className="text-lg font-semibold text-restinga">
-                        {p.nome}
+                        {p.nome} <span className="ml-1 font-mono text-base font-normal text-carvao">{p.codigo}</span>
                         {p.ativo ? null : <span className="ml-2 text-sm font-normal text-carvao">(desativada)</span>}
                       </span>
                       <span className="text-sm text-carvao/80">
