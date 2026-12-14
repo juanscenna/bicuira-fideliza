@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Já tenho cartão de papel e funciona, custa quase nada. Pagar implantação mais mensalidade mais taxa por selo ou 1,5% do consumo é justo o tipo de cobrança variável que me queimou antes.",
+  "objection": "Não sei quanto vai vir na conta no fim do mês. R$ 1 por selo e 1,5% do consumo crescem quanto mais o cliente volta, e eu já paguei sistema que quase não usei.",
+  "would_change_my_mind": "Preço fixo e fechado por mês, sem taxa por selo nem percentual do consumo, e um teste de um ou dois meses sem implantação para eu ver se o cliente usa de verdade.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 45,
+  "price_too_expensive": 80
+}

@@ -1,0 +1,156 @@
+{
+ "business": "Bicuíra Fideliza: cartão de fidelidade digital no celular, sem aplicativo",
+ "seed": 301762,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 0,
+ "passes": 20,
+ "buy_rate": 0.0,
+ "by_segment": [
+  [
+   "Restaurante ou bar",
+   8,
+   0.0
+  ],
+  [
+   "Pousada",
+   6,
+   0.0
+  ],
+  [
+   "Café ou padaria",
+   6,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Que já tem sistema de caixa",
+   2,
+   0.0
+  ],
+  [
+   "Sazonal",
+   2,
+   0.0
+  ],
+  [
+   "Desconfiado de taxa",
+   4,
+   0.0
+  ],
+  [
+   "Dono que atende no balcão",
+   4,
+   0.0
+  ],
+  [
+   "Quem já usa cartão de papel",
+   3,
+   0.0
+  ],
+  [
+   "Curioso com tecnologia",
+   3,
+   0.0
+  ],
+  [
+   "Que decide com sócio ou família",
+   2,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$10,000 to $21,000",
+   7,
+   0.0
+  ],
+  [
+   "under $10,000",
+   6,
+   0.0
+  ],
+  [
+   "$21,000 and up",
+   7,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "habit",
+   9,
+   [
+    "Meu cartão de papel já funciona bem o suficiente e não me custa quase nada. Pagar mensalidade mais R$ 1 por selo para trocar uma coisa que já resolve não faz sentido no meu caixa.",
+    "Já tenho cartão de carimbo impresso e funciona bem o suficiente. No inverno eu corto horas de funcionário, não vou pagar mensalidade e ainda por selo por algo que meu papel já resolve."
+   ],
+   [
+    "P005",
+    "P007"
+   ]
+  ],
+  [
+   "price",
+   5,
+   [
+    "Eu já tenho sistema de caixa com recursos de fidelidade, então pagar implantação, mensalidade e ainda uma porcentagem por cima não me convence. Não consigo calcular quanto vai sair no fim do mês e eu só olho o caixa na última semana.",
+    "Não entendo a conta: tem implantação, mensalidade e ainda um pedaço por selo ou do que passa no cartão. No inverno a casa fica quase vazia e eu penso em caixa mês a mês, então não quero uma cobrança que não sei quanto vai dar."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ],
+  [
+   "trust",
+   3,
+   [
+    "Eu conheço quase todo hóspede pelo nome e atendo no balcão, então não sinto falta de um cartão no celular. E nem sei se essa empresa vai estar aí daqui a um ano.",
+    "Já paguei mensalidade de sistema que quase não usei e não quero mais cobrança variável. Aqui tem implantação, mensalidade e ainda R$ 1 por selo ou 1,5% do consumo, e eu não sei quanto vai dar no fim do mês. E se o Juan sumir, fico sem os dados dos meus clientes."
+   ],
+   [
+    "P004",
+    "P012"
+   ]
+  ],
+  [
+   "need",
+   3,
+   [
+    "Na pousada o hóspede vem, fica uns dias e some até outra temporada. Eu conheço quem volta pelo nome, então cartão de fidelidade não resolve um problema que eu sinta hoje, e ainda é mais uma coisa no caixa na alta temporada.",
+    "Na pousada o hóspede fica uns dias e vai embora, e eu conheço quase todo mundo pelo nome no balcão. Não vejo onde um cartão de selos mudaria quem volta, e ainda tem taxa por selo que eu não sei quanto vai pesar no fim do mês."
+   ],
+   [
+    "P008",
+    "P013"
+   ]
+  ]
+ ],
+ "why_yes": [],
+ "flip": [
+  "Um preço único e fixo por mês, sem porcentagem, com um exemplo de conta feito com o movimento da minha casa, e a prova de que traz cliente de volta melhor do que o que já tenho no caixa.",
+  "Um preço fechado por mês, sem porcentagem nem valor por selo, e testar uns dois meses sem pagar a implantação para ver se volta cliente. Ajudaria ver o cartão funcionando em outra casa da região, já que conheço o trabalho do Juan.",
+  "Um valor fixo por mês, sem cobrança por selo nem porcentagem, e poder cancelar quando quiser sem multa. Ou um teste de um ou dois meses sem implantação.",
+  "Poder exportar a lista dos meus clientes a qualquer hora e ver outra pousada daqui usando há tempo, e o Juan me explicar na prática, no balcão, que os dados ficam comigo.",
+  "Ver funcionando de graça por um mês na minha padaria, com o registro feito em um toque sem digitar valor, e sem cobrar por selo.",
+  "Preço fixo e fechado por mês, sem taxa por selo nem percentual do consumo, e um teste de um ou dois meses sem implantação para eu ver se o cliente usa de verdade.",
+  "Ver funcionando em uma pousada parecida com a minha, sem mensalidade no inverno e sem cobrança por selo.",
+  "Poder exportar a lista de clientes quando eu quiser, e ver um exemplo funcionando numa pousada parecida com a minha, com hóspede que voltou.",
+  "Ver funcionando na casa de outro dono que eu conheço, com o Juan me mostrando que dá mais retorno de cliente do que o papel, e sem cobrança por selo.",
+  "Ver funcionando de graça por um mês na minha casa, ou um preço fixo só de mensalidade, sem cobrança por selo, e outro dono da região me dizendo que os clientes voltaram.",
+  "Ver funcionando de verdade em outra casa da região, com o dono me dizendo que não atrasa o caixa, e o Juan vir conversar com a gente (eu e meu sócio) sobre como fica na nossa casa.",
+  "Preço fixo por mês, sem cobrança por selo nem por consumo, e a garantia por escrito de que eu posso exportar a lista dos meus clientes a qualquer hora e cancelar sem multa.",
+  "Poder exportar a lista de clientes quando eu quiser e ver outra pousada daqui usando e dizendo que os hóspedes voltaram, com um teste de um mês sem pagar a implantação.",
+  "Ver funcionando numa padaria ou café parecido, com cliente de verdade se cadastrando em poucos segundos, e poder testar um mês sem pagar implantação, ou com a cobrança por selo limitada a um teto.",
+  "Poder exportar a lista de clientes quando eu quiser, ter um teste grátis ou um mês de experiência sem pagar a implantação, e ver funcionando em outro restaurante de Garopaba.",
+  "Sem implantação e sem cobrança por selo, só uma mensalidade bem baixa, e ver na prática outra padaria da região usando e trazendo cliente de volta.",
+  "Ver funcionando numa pousada parecida e ela ter mais retorno de hóspede ou de morador, e o cadastro ser de poucos segundos, sem cobrança por selo.",
+  "Um preço fixo por mês, sem cobrança por selo nem percentual do consumo, e poder testar sem pagar a implantação.",
+  "Ver funcionando em outra pousada, com número real de hóspedes que se cadastraram e voltaram, e poder testar uns meses sem pagar a implantação, ou pausar a mensalidade no inverno.",
+  "Ver funcionando num lugar parecido com o meu, com o caixa registrando sem atrapalhar, e uma conversa com meu sócio presente. Teste de um mês sem implantação também ajudava."
+ ],
+ "purchases_first_month_per_buyer": null,
+ "price_answers": 20
+}

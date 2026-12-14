@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Na pousada o hóspede vem, fica uns dias e some até outra temporada. Eu conheço quem volta pelo nome, então cartão de fidelidade não resolve um problema que eu sinta hoje, e ainda é mais uma coisa no caixa na alta temporada.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes? Fora isso, pago mensalidade e ainda taxa por selo ou % do consumo, e não sei se meu tipo de cliente volta o suficiente pra compensar.",
+  "would_change_my_mind": "Poder exportar a lista de clientes quando eu quiser, e ver um exemplo funcionando numa pousada parecida com a minha, com hóspede que voltou.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

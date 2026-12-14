@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Minha dúvida é o cliente: no balcão da padaria ninguém quer parar para baixar nada e preencher cadastro, ainda mais na correria da manhã. E a conta tem entrada de R$ 299,90, mensalidade e uma parte variável que sobe com o movimento; na temporada até pode ser ok, mas no mês fraco eu não sei quanto vou pagar.",
+  "objection": "Se o cliente não escaneia o QR Code, ou escaneia e desiste no cadastro, o sistema fica parado e eu pago a mensalidade por um cartão que ninguém usa.",
+  "would_change_my_mind": "Ver um caixa parecido com o meu funcionando, com clientes reais se cadastrando na hora sem atrasar a fila, e uma conta do custo variável que eu consiga prever no mês fraco.",
+  "price_too_cheap": 19.9,
+  "price_cheap": 29.9,
+  "price_expensive": 49.9,
+  "price_too_expensive": 69.9
+}

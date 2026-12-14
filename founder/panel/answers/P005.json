@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Meu cartão de papel já funciona bem o suficiente e não me custa quase nada. Pagar mensalidade mais R$ 1 por selo para trocar uma coisa que já resolve não faz sentido no meu caixa.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita. No balcão cheio ele carimba o papel sem pensar, mas digitar valor no sistema ele esquece, e aí o cliente reclama e eu perco o cliente.",
+  "would_change_my_mind": "Ver funcionando de graça por um mês na minha padaria, com o registro feito em um toque sem digitar valor, e sem cobrar por selo.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 40,
+  "price_too_expensive": 70
+}

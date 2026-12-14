@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Já tenho cartão de papel e funciona. Não vejo motivo para pagar R$ 299,90 de entrada e R$ 39,90 todo mês por algo que meus clientes ainda não pediram.",
+  "objection": "Não consigo prever quanto vou pagar no fim do mês com a parte variável (R$ 1 por selo ou 1,5% do consumo). Se o movimento crescer, a conta cresce junto, e eu não tenho como saber antes.",
+  "would_change_my_mind": "Ver funcionando numa casa parecida aqui da região, com um cliente de verdade mostrando o cartão no celular e o dono dizendo quanto isso trouxe de volta.",
+  "price_too_cheap": 9.9,
+  "price_cheap": 19.9,
+  "price_expensive": 34.9,
+  "price_too_expensive": 49.9
+}

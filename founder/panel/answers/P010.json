@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Meu cartão de papel funciona e não me custa quase nada. Pagar implantação, mensalidade e ainda por selo dado, pra fazer o que o papel já faz, não fecha a conta numa casa pequena.",
+  "objection": "Cobrar R$ 1 por selo ou 1,5% do consumo além da mensalidade pesa. Não sei quanto vai dar no fim do mês e tenho medo de pagar mais do que o retorno que vejo.",
+  "would_change_my_mind": "Ver funcionando de graça por um mês na minha casa, ou um preço fixo só de mensalidade, sem cobrança por selo, e outro dono da região me dizendo que os clientes voltaram.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 50,
+  "price_too_expensive": 90
+}

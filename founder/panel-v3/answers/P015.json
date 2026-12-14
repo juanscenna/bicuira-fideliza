@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Acho a ideia prática e até testaria o mês grátis, mas não sei quem é a Bicuíra nem o que acontece se ela sumir. Pagar R$ 299,90 de entrada mais R$ 39,90 por mês, e ainda uma parte variável, para depois não ter meus dados de clientes é arriscado demais pra um bar pequeno.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes? Não sei se consigo exportar a lista e levar comigo, e não sei como fica a cobrança se o movimento cair.",
+  "would_change_my_mind": "Uma garantia por escrito de que eu fico com a lista de clientes e o cartão continua funcionando se a empresa parar, mais uma conta clara do quanto eu pagaria no mês com o movimento que eu tenho.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 49.9,
+  "price_too_expensive": 79.9
+}

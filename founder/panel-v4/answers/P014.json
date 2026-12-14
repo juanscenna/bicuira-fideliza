@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Eu curto testar coisa nova, mas minha dúvida é se o cliente de café vai mesmo escanear o QR, cadastrar o celular e usar. Se ele não se cadastrar, eu paguei a entrada de R$ 299,90 para ter um QR na parede.",
+  "objection": "Não sei se o cliente vai querer se cadastrar. Na padaria o movimento é rápido, e pedir cadastro na hora pode atrapalhar mais do que ajudar.",
+  "would_change_my_mind": "Ver um café ou padaria parecida da região com clientes cadastrados de verdade, mostrando quantos se cadastraram no primeiro mês.",
+  "price_too_cheap": 9.90,
+  "price_cheap": 19.90,
+  "price_expensive": 49.90,
+  "price_too_expensive": 79.90
+}

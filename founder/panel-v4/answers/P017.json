@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Já tenho o caixa com recurso de fidelidade na maquininha; não vejo motivo para pagar mais uma ferramenta e mais uma mensalidade só para fazer o mesmo. Além disso, o mês grátis não me convence, porque quem tem que se cadastrar é o cliente, e não sei se ele vai querer.",
+  "objection": "Não sei se o cliente vai querer se cadastrar: na temporada, quem passa uma noite ou almoça uma vez não vai baixar nada nem ler QR Code no meio do atendimento.",
+  "would_change_my_mind": "Se a maquininha que já uso não tivesse esse recurso, ou se eu visse na minha própria casa, com clientes reais, mais de metade deles se cadastrando e voltando.",
+  "price_too_cheap": 19,
+  "price_cheap": 29,
+  "price_expensive": 59,
+  "price_too_expensive": 80
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Não entendo a conta: tem implantação, mensalidade e ainda um pedaço por selo ou do que passa no cartão. No inverno a casa fica quase vazia e eu penso em caixa mês a mês, então não quero uma cobrança que não sei quanto vai dar.",
+  "objection": "Não consigo calcular quanto vou pagar por mês. Com R$ 1 por selo ou 1,5% do consumo, o custo cresce quando a casa enche e eu não sei se o cliente que volta compensa. Também tenho dúvida se meu cliente turista volta, e se o morador vai se dar ao trabalho de escanear.",
+  "would_change_my_mind": "Um preço fechado por mês, sem porcentagem nem valor por selo, e testar uns dois meses sem pagar a implantação para ver se volta cliente. Ajudaria ver o cartão funcionando em outra casa da região, já que conheço o trabalho do Juan.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

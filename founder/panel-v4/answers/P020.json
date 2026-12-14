@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Gosto da ideia de ter o cliente no celular, mas quem bate o caixa é o funcionário, e se ele não registra a visita o cartão não serve pra nada. Antes de fechar eu teria que conversar com o sócio e ver como fica na rotina do salão.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita. No movimento da noite ninguém para pra escanear nada.",
+  "would_change_my_mind": "Ver a Pousada Sonhos do Rosa funcionando com a equipe deles registrando visitas no dia a dia, sem ninguém precisar lembrar de nada, e ter o sócio de acordo com o mês grátis.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 90
+}

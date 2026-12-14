@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Na pousada meu hóspede é turista, fica poucos dias e raramente volta no mesmo ano, então cartão de fidelidade não resolve o meu problema. No inverno a casa fica quase vazia e eu não ia pagar mensalidade e implantação para algo que quase ninguém ia usar.",
+  "objection": "Não sei se o cliente vai querer se cadastrar. Hóspede quer fazer check-in e ir pra praia, não escanear QR Code e preencher cadastro. E ainda tem o custo por selo ou o percentual, que eu não consigo prever mês a mês.",
+  "would_change_my_mind": "Ver funcionando em outra pousada, com número real de hóspedes que se cadastraram e voltaram, e poder testar uns meses sem pagar a implantação, ou pausar a mensalidade no inverno.",
+  "price_too_cheap": 9,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 120
+}

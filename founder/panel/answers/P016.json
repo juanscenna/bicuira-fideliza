@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu conheço quase todo cliente pelo nome e já tenho cartão de papel que funciona e não me custa quase nada. Pagar implantação, mensalidade e ainda R$ 1 por selo é muito pra quem ganha o que eu ganho.",
+  "objection": "O cartão de papel já funciona e é de graça. Com R$ 1 por selo, quanto mais o cliente volta, mais eu pago, e eu só olho o caixa do mês na última semana, então não ia nem conferir se está valendo.",
+  "would_change_my_mind": "Sem implantação e sem cobrança por selo, só uma mensalidade bem baixa, e ver na prática outra padaria da região usando e trazendo cliente de volta.",
+  "price_too_cheap": 5,
+  "price_cheap": 15,
+  "price_expensive": 30,
+  "price_too_expensive": 50
+}

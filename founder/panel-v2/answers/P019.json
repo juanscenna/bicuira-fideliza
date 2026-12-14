@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Não sei se o meu cliente, que fica dois ou três dias na pousada, vai se dar ao trabalho de escanear um QR e se cadastrar. No inverno o caixa aperta, e eu não quero pagar R$ 299,90 de entrada mais a mensalidade antes de ver alguém usando.",
+  "objection": "Não sei se o cliente vai querer se cadastrar, principalmente o de passagem.",
+  "would_change_my_mind": "Ver uma pousada parecida da região com hóspedes cadastrados e voltando de fato, e um número claro de quanto isso devolve por mês.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 55,
+  "price_too_expensive": 90
+}

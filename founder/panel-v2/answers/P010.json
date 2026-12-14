@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Já tenho cartão de papel e funciona. Não vejo o que muda na prática pra mim, e não quero mais um sistema pra aprender no meio do movimento do caixa.",
+  "objection": "Pagar R$ 299,90 de entrada mais R$ 39,90 todo mês, e ainda uma parte que depende de quantos selos eu der. Não sei quanto isso vai custar de verdade no fim do mês.",
+  "would_change_my_mind": "Ver funcionando num restaurante da região, com cliente real e alguém do caixa mostrando que leva dois minutos por venda.",
+  "price_too_cheap": 60,
+  "price_cheap": 120,
+  "price_expensive": 250,
+  "price_too_expensive": 300
+}

@@ -18,13 +18,14 @@ const MENU: ItemMenu[] = [
   { href: "/painel/metricas", rotulo: "Métricas", icone: "metricas" },
   { href: "/painel/avisos", rotulo: "Avisos", icone: "avisos" },
 ];
+const POUSADAS: ItemMenu = { href: "/painel/pousadas", rotulo: "Pousadas", icone: "pousadas" };
 
 export default async function PainelLayout({ children }: LayoutProps<"/painel">) {
   const sessao = await exigirDono();
   const { estabelecimento } = sessao;
 
   return (
-    <Moldura titulo={estabelecimento.nome} subtitulo="Painel do estabelecimento" itens={MENU} raiz="/painel" tema={PAINEIS[temaDo(estabelecimento.slug)]}>
+    <Moldura titulo={estabelecimento.nome} subtitulo="Painel do estabelecimento" itens={estabelecimento.parceiros_ativo ? [...MENU, POUSADAS] : MENU} raiz="/painel" tema={PAINEIS[temaDo(estabelecimento.slug)]}>
       {estabelecimento.ativo ? (
         <ProvedorTermos termos={termosDo(estabelecimento)}>{children}</ProvedorTermos>
       ) : (

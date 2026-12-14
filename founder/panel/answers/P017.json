@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Já tenho sistema de caixa com recursos de fidelidade, então não vejo por que pagar implantação e mensalidade por outra coisa. Na pousada a maioria é turista que vem uma vez, e eu não quero mais um passo no caixa na temporada.",
+  "objection": "Não sei se o cliente vai querer se cadastrar, ainda mais turista que não volta. E ainda pagaria por selo ou sobre o consumo, além da mensalidade.",
+  "would_change_my_mind": "Ver funcionando numa pousada parecida e ela ter mais retorno de hóspede ou de morador, e o cadastro ser de poucos segundos, sem cobrança por selo.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 110
+}

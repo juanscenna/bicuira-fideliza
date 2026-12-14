@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu já tenho cartão de papel e ele funciona: o cliente gosta, eu conheço todo mundo pelo nome e não vejo o que muda. Pagar entrada, mensalidade e ainda por selo, sem saber quanto isso soma no mês, não faz sentido para uma casa do meu tamanho.",
+  "objection": "Se o cliente não usar o celular direito, ou se eu tiver que ficar mexendo no caixa para registrar visita, vou perder mais tempo do que ganho. E não sei quanto vou pagar por mês quando o movimento subir.",
+  "would_change_my_mind": "Uma conta simples, com o meu movimento real, mostrando que o que eu pago por mês é menor do que o que eu deixo de perder com cliente que não volta.",
+  "price_too_cheap": 9.9,
+  "price_cheap": 19.9,
+  "price_expensive": 49.9,
+  "price_too_expensive": 79.9
+}

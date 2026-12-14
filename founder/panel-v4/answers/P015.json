@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "trust",
+  "reason": "Eu testaria, porque o primeiro mês é grátis e não preciso de compromisso. A exportação da lista de clientes a qualquer hora e o cancelamento sem multa por escrito me tranquilizam sobre perder os dados.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes? Também não entendi direito a parte que cresce com a casa: R$ 1 por selo ou 1,5% do consumo no cartão pode virar uma conta que eu não consigo prever.",
+  "would_change_my_mind": "Ver a Pousada Sonhos do Rosa funcionando e um exemplo de quanto a parte variável daria por mês no meu caso.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

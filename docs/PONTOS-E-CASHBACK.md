@@ -75,3 +75,15 @@ Versão para o cliente que pediu: abrir com "Fala, [nome]! Olha como ficou o car
 - **Teste local**: `npm run db:resetar` cria "Pontos Teste" (`dono@pontos-teste.test` / `pontos-teste-local`) com uma escada fictícia.
 - **Textos por modelo (dez/2026)**: painel, avisos, métricas, lista do admin, `/admin/<id>/clientes` e CSV mostram pontos/consumo no modelo pontos e selos no modelo selos. Tipo de negócio "Café ou padaria" (migration `20261209001900_tipo_cafe.sql`).
 - **Ainda falta**: validade dos pontos; prints reais e o vídeo.
+
+## 10. Cartão de pousada (dez/2026, Dom Café)
+Pedido do Dom Café: pousadas parceiras mandam hóspedes ao café e recebem cashback sobre o que eles gastam. Decisões do Juan:
+- O cartão da pousada **não é de pontos**: é um extrato do gasto dos hóspedes no mês, com o cashback calculado (gasto × percentual da pousada, ex.: 10%).
+- O hóspede diz de qual pousada é; o caixa abre a pousada em **Painel → Pousadas** e lança o valor. **O hóspede não ganha pontos** (cada compra gera uma coisa só).
+- **Pagamento mensal, fora do sistema** (Pix ou dinheiro). Depois que o mês fecha, o café marca **Pago**: o valor fica congelado e os lançamentos daquele mês não podem ser removidos (dá para desmarcar).
+- O dono da pousada vê pelo link secreto `/<slug>/pousada/<token>`: total do mês, cashback, cada lançamento (data e valor) e os meses anteriores com "Pago em…" ou "A pagar".
+- O consumo lançado nas pousadas **entra no consumo do mês** (base do percentual da Bicuíra).
+- Ligado por estabelecimento no admin ("Cartões de pousada"). Cada pousada tem o próprio percentual; mudar o percentual vale para os meses ainda não pagos.
+- **Técnico:** migration `20261215001900_parceiros.sql` (tabelas `parceiros`, `gastos_parceiros`, `pagamentos_parceiros`; funções `criar_parceiro`, `editar_parceiro`, `registrar_gasto_parceiro`, `remover_gasto_parceiro`, `marcar_mes_pago`, `desmarcar_mes_pago`, `parceiro_por_mes`; `consumo_por_mes` passa a somar os lançamentos das pousadas). Testes em `tests/db/parceiros.test.ts`.
+- **Ainda não tem:** Wallet para o cartão da pousada (é só a página web) e identidade visual do Dom Café.
+

@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Na pousada o hóspede fica uns dias e vai embora, e eu conheço quase todo mundo pelo nome no balcão. Não vejo onde um cartão de selos mudaria quem volta, e ainda tem taxa por selo que eu não sei quanto vai pesar no fim do mês.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes? É um cara só, de Garopaba. Pago implantação e depois fico dependente dele.",
+  "would_change_my_mind": "Poder exportar a lista de clientes quando eu quiser e ver outra pousada daqui usando e dizendo que os hóspedes voltaram, com um teste de um mês sem pagar a implantação.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 120
+}

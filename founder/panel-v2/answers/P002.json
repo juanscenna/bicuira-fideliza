@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Entrada de R$ 299,90, mensalidade de R$ 39,90 e mais uma parte que depende do cartão: eu não consigo calcular quanto vou pagar no mês. Na baixa temporada, com a casa quase vazia, não vou assumir uma conta que não entendo.",
+  "objection": "Não entendo a conta: quanto eu pago no total, e quanto da porcentagem do cartão sai do meu caixa em janeiro.",
+  "would_change_my_mind": "Uma conta simples, com exemplo real de um mês fraco e de um mês forte, mostrando o valor total que eu pagaria, e uma opção de começar sem a entrada ou só na alta temporada.",
+  "price_too_cheap": 99,
+  "price_cheap": 199,
+  "price_expensive": 349.9,
+  "price_too_expensive": 450
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Não fecho nada sem falar com meu sócio, e hoje o que me preocupa é o caixa do mês. Pra mim o gargalo é o funcionário no caixa lembrar de digitar a visita, e eu não vi como isso se resolve.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita. Se ele esquece ou o cliente reclama na fila, o cartão vira bagunça e eu ainda pago R$ 1 por selo e mensalidade em cima.",
+  "would_change_my_mind": "Ver funcionando num lugar parecido com o meu, com o caixa registrando sem atrapalhar, e uma conversa com meu sócio presente. Teste de um mês sem implantação também ajudava.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 120
+}

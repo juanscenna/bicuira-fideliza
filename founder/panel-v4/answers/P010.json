@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu já tenho cartão de papel e funciona. Meus clientes conhecem, eu conheço, e não vejo o que muda para o meu bolso com um app-less no celular, ainda mais com taxa por selo que cresce conforme o movimento.",
+  "objection": "Essa parte que cresce com a casa: R$ 1 por selo ou 1,5% do consumo no cartão. Com um ganho de salário pequeno, não sei quanto vou pagar no fim do mês, e isso me deixa sem chão.",
+  "would_change_my_mind": "Ver a Pousada Sonhos do Rosa funcionando e um cliente meu de fato voltando mais por causa do cartão no celular, com número que eu consiga conferir.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 45,
+  "price_too_expensive": 60
+}

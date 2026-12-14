@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu já tenho cartão de papel e ele funciona; conheço quase todo cliente pelo nome e não vejo o que um celular vai mudar no meu balcão. Não quero mexer em algo que dá certo sem uma razão clara.",
+  "objection": "Se o cliente não tiver interesse em escanear um QR Code e instalar nada, o cartão novo vira mais um trabalho para mim no caixa, e a parte que cresce com o faturamento me preocupa.",
+  "would_change_my_mind": "Ver, na prática, clientes que deixaram de perder os selos do cartão de papel e voltaram mais vezes, numa casa parecida com a minha da região.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 45,
+  "price_too_expensive": 60
+}

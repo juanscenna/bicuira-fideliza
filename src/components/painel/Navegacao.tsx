@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bell, Home, QrCode, Store, Users } from "lucide-react";
+import { BarChart3, BedDouble, Bell, Home, QrCode, Store, Users } from "lucide-react";
 
 // Ícones por nome: componentes não podem ser passados do servidor para o navegador.
-const ICONES = { inicio: Home, clientes: Users, metricas: BarChart3, avisos: Bell, estabelecimentos: Store, qr: QrCode };
+const ICONES = { inicio: Home, clientes: Users, metricas: BarChart3, avisos: Bell, estabelecimentos: Store, qr: QrCode, pousadas: BedDouble };
 
 export type ItemMenu = { href: string; rotulo: string; icone: keyof typeof ICONES };
 
@@ -21,7 +21,7 @@ export function Navegacao({ itens, raiz }: { itens: ItemMenu[]; raiz: string }) 
       aria-label="Menu principal"
       className="fixed inset-x-0 bottom-0 z-20 border-t border-areia/15 bg-restinga pb-[env(safe-area-inset-bottom)] md:static md:w-56 md:shrink-0 md:border-t-0 md:pb-0"
     >
-      <ul className="grid grid-cols-4 md:flex md:flex-col md:gap-1 md:p-3">
+      <ul className={`grid ${itens.length > 4 ? "grid-cols-5" : "grid-cols-4"} md:flex md:flex-col md:gap-1 md:p-3`}>
         {itens.map(({ href, rotulo, icone }) => {
           const Icone = ICONES[icone];
           const atual = ativo(caminho, href, raiz);

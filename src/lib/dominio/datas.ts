@@ -26,3 +26,15 @@ export function relativo(iso: string | null, agora = new Date()) {
 export function diasAtras(dias: number, agora = new Date()) {
   return new Date(agora.getTime() - dias * 86_400_000).toISOString();
 }
+
+const fmtMes = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", month: "long", year: "numeric" });
+
+/** Primeiro dia do mês atual em São Paulo, como instante ISO (UTC). */
+export function inicioDoMes(agora = new Date()) {
+  return new Date(`${fmtIso.format(agora).slice(0, 7)}-01T00:00:00-03:00`).toISOString();
+}
+
+/** "2026-12-01" → "dezembro de 2026" */
+export function formatarMes(mes: string) {
+  return fmtMes.format(new Date(`${mes.slice(0, 10)}T12:00:00Z`));
+}

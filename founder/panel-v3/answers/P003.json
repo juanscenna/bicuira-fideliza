@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Não entendo a conta. São R$ 299,90 de entrada, mais R$ 39,90 por mês, mais R$ 1 por selo ou 1,5% do que passa no cartão, e não sei quanto isso vai dar no fim do mês. Já paguei mensalidade de sistema que quase não usei, então eu olho cada cobrança.",
+  "objection": "A parte que cresce com o movimento: quanto mais a casa vende, mais eu pago, e não tenho como prever o valor.",
+  "would_change_my_mind": "Um teto fixo por mês, escrito no contrato, e a prova de que meus clientes voltam de verdade, com números que eu consiga conferir.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 40,
+  "price_too_expensive": 60
+}

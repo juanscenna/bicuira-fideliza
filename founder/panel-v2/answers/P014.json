@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Gosto de testar coisa nova se for simples, e o cartão no celular parece simples. Mas minha clientela é de passagem e de mesa, e não sei se o cliente da padaria vai escanear um QR, se cadastrar e baixar nada pra ganhar um selo.",
+  "objection": "Não sei se o cliente vai querer se cadastrar. Se ele não se cadastrar, eu pago 299,90 mais 39,90 por mês pra ninguém usar.",
+  "would_change_my_mind": "Ver um cliente meu de verdade usando o QR no caixa, sem precisar eu explicar a cada um, e pelo menos uma conta de quanto volta pra casa no primeiro mês.",
+  "price_too_cheap": 79,
+  "price_cheap": 149,
+  "price_expensive": 299,
+  "price_too_expensive": 450
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Eu já tenho o cartão de carimbo impresso e ele funciona bem o suficiente. Não vejo motivo para trocar uma coisa que está dando certo por um sistema no celular que depende de alguém no caixa lembrar de registrar cada visita.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita. Se o cliente escaneia e ninguém registra, ele perde o selo e eu perco a confiança dele.",
+  "would_change_my_mind": "Ver o sistema rodando no caixa de uma casa parecida, com o funcionário registrando sem esquecer e clientes voltando mais por causa dele.",
+  "price_too_cheap": 15,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 90
+}

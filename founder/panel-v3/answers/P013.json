@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Eu entendo a ideia do cartão no celular, mas minha base de clientes é o que mais tenho de valor. Se a empresa sumir, eu perco tudo, e pelo que está escrito não sei como ficam meus dados nem como eu os levaria de volta.",
+  "objection": "E se a Bicuíra sumir e eu perder os dados dos meus clientes?",
+  "would_change_my_mind": "Ver por escrito que eu sou dono da lista de clientes, com exportação completa e um prazo claro para eu ficar com tudo se a empresa parar.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 80,
+  "price_too_expensive": 150
+}

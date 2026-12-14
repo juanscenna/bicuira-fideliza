@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Eu nem entendi a conta: entrada de R$ 299,90, mensalidade de R$ 39,90 e mais uma parte que depende do que passa no cartão. Com a casa vazia no inverno, não sei quanto vou pagar por mês, e não contrato algo que não consigo calcular antes.",
+  "objection": "Não consigo prever o custo mensal. A parte de R$ 1 por selo ou 1,5% do cartão cresce junto com as vendas, e no inverno eu não sei quanto isso vai dar.",
+  "would_change_my_mind": "Um exemplo por escrito com números da minha casa: quanto eu pagaria num mês fraco e num mês de verão, com um teto para a parte variável.",
+  "price_too_cheap": 60,
+  "price_cheap": 120,
+  "price_expensive": 220,
+  "price_too_expensive": 260
+}

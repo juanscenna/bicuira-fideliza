@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Já tenho o sistema de caixa com recursos de fidelidade, então não vejo motivo para trocar ou pagar mais por outro cartão. Na temporada eu não tenho tempo para mais uma coisa no balcão.",
+  "objection": "Não sei se o cliente vai querer se cadastrar. Pedir telefone e ainda mandar baixar o cartão no celular pode afastar o pessoal de sempre.",
+  "would_change_my_mind": "Mostrar que o meu sistema atual não faz o que o cartão faz e que o cliente se cadastra sem atrito, com um caso de pousada parecida com a minha que tenha funcionado de verdade.",
+  "price_too_cheap": 30,
+  "price_cheap": 100,
+  "price_expensive": 200,
+  "price_too_expensive": 250
+}

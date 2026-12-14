@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Já tenho cartão de carimbo de papel e ele funciona bem o suficiente. Não vejo motivo para mudar um sistema que os clientes já conhecem e pagar mensalidade por isso.",
+  "objection": "Por que pagar R$ 39,90 por mês mais R$ 299,90 de entrada e ainda R$ 1 por selo, se o cartão de papel já faz o mesmo trabalho sem custo?",
+  "would_change_my_mind": "Se o cliente deixasse de perder ou esquecer o cartão de papel e eu visse, em conta, que o sistema traz clientes novos que hoje não voltam; mas isso eu só acreditaria vendo na prática.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 20,
+  "price_too_expensive": 25
+}
