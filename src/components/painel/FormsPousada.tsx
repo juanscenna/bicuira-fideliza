@@ -35,7 +35,7 @@ export function NovaPousada({ acao }: { acao: Acao }) {
   );
 }
 
-export function LancarGasto({ acao }: { acao: Acao }) {
+export function LancarGasto({ acao, focar = false }: { acao: Acao; focar?: boolean }) {
   return (
     <FormAcao acao={acao} className="rounded-2xl bg-white p-5">
       {(estado, enviando) => (
@@ -48,6 +48,7 @@ export function LancarGasto({ acao }: { acao: Acao }) {
             placeholder="0,00"
             required
             autoComplete="off"
+            autoFocus={focar}
             erro={estado.erros?.valor}
           />
           <Campo id="descricao" name="descricao" rotulo="Observação (opcional)" maxLength={200} ajuda="Ex.: nome do hóspede ou quarto." />

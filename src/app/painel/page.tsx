@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BedDouble, Gift } from "lucide-react";
+import { Gift } from "lucide-react";
 import { exigirDono } from "@/lib/auth";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
@@ -35,15 +35,6 @@ export default async function PainelInicio() {
       <section className="flex flex-col gap-4">
         <h1 className="font-display text-4xl text-restinga">{t("Registrar visita")}</h1>
         <BuscaCodigo />
-        {estabelecimento.parceiros_ativo ? (
-          <Link
-            href="/painel/pousadas"
-            className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-restinga bg-white px-4 font-semibold text-restinga"
-          >
-            <BedDouble aria-hidden className="size-6 shrink-0" />
-            Hóspede de pousada parceira? Lance no cartão da pousada
-          </Link>
-        ) : null}
       </section>
 
       <section aria-labelledby="titulo-hoje" className="flex flex-col gap-3">

@@ -27,7 +27,7 @@ export function BuscaCodigo() {
       setErro(null);
       iniciar(async () => {
         const r = await buscarPorCodigo(valor);
-        if ("id" in r) router.push(`/painel/clientes/${r.id}?registrar=1`);
+        if ("href" in r) router.push(r.href);
         else setErro(r.erro);
       });
     },

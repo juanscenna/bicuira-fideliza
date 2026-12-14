@@ -79,11 +79,11 @@ Versão para o cliente que pediu: abrir com "Fala, [nome]! Olha como ficou o car
 ## 10. Cartão de pousada (dez/2026, Dom Café)
 Pedido do Dom Café: pousadas parceiras mandam hóspedes ao café e recebem cashback sobre o que eles gastam. Decisões do Juan:
 - O cartão da pousada **não é de pontos**: é um extrato do gasto dos hóspedes no mês, com o cashback calculado (gasto × percentual da pousada, ex.: 10%).
-- O hóspede diz de qual pousada é; o caixa abre a pousada em **Painel → Pousadas** e lança o valor. **O hóspede não ganha pontos** (cada compra gera uma coisa só).
+- **Funciona como um cartão normal:** cada pousada tem um código próprio (1 letra + 4 números, nunca igual ao de um cliente) e um QR. O hóspede mostra o cartão da pousada; o caixa digita ou escaneia o código no Início, cai na tela da pousada e lança o valor. **O hóspede não ganha pontos** (cada compra gera uma coisa só).
 - **Pagamento mensal, fora do sistema** (Pix ou dinheiro). Depois que o mês fecha, o café marca **Pago**: o valor fica congelado e os lançamentos daquele mês não podem ser removidos (dá para desmarcar).
 - O dono da pousada vê pelo link secreto `/<slug>/pousada/<token>`: total do mês, cashback, cada lançamento (data e valor) e os meses anteriores com "Pago em…" ou "A pagar".
 - O consumo lançado nas pousadas **entra no consumo do mês** (base do percentual da Bicuíra).
 - **O próprio dono cria os cartões no painel**: ligado por padrão em todos os estabelecimentos, menos nas pousadas (migration `20261215002000_parceiros_padrao.sql`). A Bicuíra pode desligar no admin ("Cartões de pousada"). Cada pousada tem o próprio percentual; mudar o percentual vale para os meses ainda não pagos.
-- **Técnico:** migration `20261215001900_parceiros.sql` (tabelas `parceiros`, `gastos_parceiros`, `pagamentos_parceiros`; funções `criar_parceiro`, `editar_parceiro`, `registrar_gasto_parceiro`, `remover_gasto_parceiro`, `marcar_mes_pago`, `desmarcar_mes_pago`, `parceiro_por_mes`; `consumo_por_mes` passa a somar os lançamentos das pousadas). Testes em `tests/db/parceiros.test.ts`.
+- **Técnico:** migration `20261215001900_parceiros.sql` (tabelas `parceiros`, `gastos_parceiros`, `pagamentos_parceiros`; funções `criar_parceiro`, `editar_parceiro`, `registrar_gasto_parceiro`, `remover_gasto_parceiro`, `marcar_mes_pago`, `desmarcar_mes_pago`, `parceiro_por_mes`; `consumo_por_mes` passa a somar os lançamentos das pousadas); `20261215002100_parceiros_codigo.sql` (coluna `parceiros.codigo`, gerada por `gerar_codigo_cartao`, que passa a evitar códigos de clientes e pousadas). Testes em `tests/db/parceiros.test.ts`.
 - **Ainda não tem:** Wallet para o cartão da pousada (é só a página web) e identidade visual do Dom Café.
 

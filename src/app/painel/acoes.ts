@@ -82,14 +82,22 @@ export async function desfazerAjuste(eventoId: string): Promise<Resultado> {
   return operar("desfazer_ajuste", { p_evento: eventoId });
 }
 
-/** Código digitado ou lido no QR → id do cliente (só do próprio estabelecimento, pelo RLS). */
-export async function buscarPorCodigo(codigo: string): Promise<{ id: string } | { erro: string }> {
-  await exigirDono();
+/**
+ * Código digitado ou lido no QR → cartão do cliente ou cartão de pousada parceira
+ * (só do próprio estabelecimento, pelo RLS).
+ */
+export async function buscarPorCodigo(codigo: string): Promise<{ href: string } | { erro: string }> {
+  const { estabelecimento } = await exigirDono();
   const limpo = codigo.trim().toUpperCase();
   if (!/^[A-HJKMNP-Z]\d{4}$/.test(limpo)) return { erro: "O código tem 1 letra e 4 números. Ex.: K4827" };
   const supabase = await supabaseServidor();
   const { data } = await supabase.from("clientes").select("id").eq("codigo", limpo).is("anonimizado_em", null).maybeSingle();
-  return data ? { id: data.id } : { erro: `Nenhum cartão com o código ${limpo}.` };
+  if (data) return { href: `/painel/clientes/${data.id}?registrar=1` };
+  if (estabelecimento.parceiros_ativo) {
+    const { data: pousada } = await supabase.from("parceiros").select("id").eq("codigo", limpo).maybeSingle();
+    if (pousada) return { href: `/painel/pousadas/${pousada.id}?registrar=1` };
+  }
+  return { erro: `Nenhum cartão com o código ${limpo}.` };
 }
 
 /**

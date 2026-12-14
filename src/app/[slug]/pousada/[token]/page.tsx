@@ -5,6 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { formatarPercentual, formatarReais } from "@/lib/dominio/dinheiro";
 import { formatarDia, formatarDiaHora, formatarMes, inicioDoMes } from "@/lib/dominio/datas";
 import { MolduraPublica } from "@/components/publico/MolduraPublica";
+import { qrSvg } from "@/lib/qr";
 
 // Cartão da pousada parceira: extrato do gasto dos hóspedes e do cashback de cada mês.
 // O link é secreto (token), como o do cartão do cliente. Sempre lido na hora.
@@ -31,7 +32,7 @@ export default async function CartaoPousada({ params }: P) {
   const admin = supabaseAdmin();
   const { data: p } = await admin
     .from("parceiros")
-    .select("id, nome, percentual")
+    .select("id, nome, percentual, codigo")
     .eq("estabelecimento_id", estab.id)
     .eq("token", token)
     .maybeSingle();
@@ -53,6 +54,7 @@ export default async function CartaoPousada({ params }: P) {
   const atual = todos[0];
   const anteriores = todos.slice(1).filter((m) => m.gasto_centavos > 0 || m.pago_em);
   const lista = gastos.data ?? [];
+  const svg = await qrSvg(p.codigo);
 
   return (
     <MolduraPublica estab={estab}>
@@ -63,6 +65,16 @@ export default async function CartaoPousada({ params }: P) {
           <p className="text-base">
             Cashback de <strong>{formatarPercentual(Number(p.percentual))}</strong> sobre o que os seus hóspedes gastam no {estab.nome}.
           </p>
+        </section>
+
+        {/* Igual ao cartão do cliente: o código e o QR são lidos no caixa */}
+        <section aria-label="Código do cartão" className="flex items-center gap-4 rounded-2xl border-2 border-neutral-900 bg-white p-5">
+          <div className="size-28 shrink-0" aria-hidden dangerouslySetInnerHTML={{ __html: svg }} />
+          <div className="flex flex-col gap-1">
+            <p className="text-sm text-neutral-700">Código para o caixa</p>
+            <p className="font-mono text-4xl font-black tracking-[0.15em]">{p.codigo}</p>
+            <p className="text-sm">Seus hóspedes mostram este código ou o QR no {estab.nome}.</p>
+          </div>
         </section>
 
         <section aria-labelledby="titulo-mes" className="flex flex-col gap-3 rounded-2xl border-2 border-neutral-900 bg-white p-5">
@@ -118,7 +130,7 @@ export default async function CartaoPousada({ params }: P) {
             Como funciona
           </h2>
           <ul className="list-disc pl-6 text-base leading-relaxed">
-            <li>O hóspede diz no caixa que está na {p.nome}, e o valor gasto entra neste cartão.</li>
+            <li>O hóspede mostra o código {p.codigo} (ou o QR) no caixa, e o valor gasto entra neste cartão.</li>
             <li>No fim de cada mês, o {estab.nome} paga o cashback do mês.</li>
             <li>Este link é só seu: não compartilhe.</li>
           </ul>
