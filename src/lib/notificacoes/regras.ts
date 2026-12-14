@@ -36,6 +36,16 @@ export const AUTOMATICAS: Record<TipoAutomatica, { titulo: string; quando: strin
   recompensa_esquecida: { titulo: "Recompensa esquecida", quando: "Quando a recompensa está disponível há mais de 15 dias sem resgate." },
 };
 
+/** Como cada aviso funciona no modelo de pontos (painel). "Falta pouco" não existe em pontos. */
+export const AUTOMATICAS_PONTOS: Partial<Record<TipoAutomatica, { titulo: string; quando: string }>> = {
+  recompensa_disponivel: { titulo: "Prêmio disponível", quando: "Quando uma visita faz o saldo alcançar um prêmio novo (uma vez até a próxima troca)." },
+  sentimos_falta: AUTOMATICAS.sentimos_falta,
+  recompensa_esquecida: {
+    titulo: "Pontos esquecidos",
+    quando: "Quando o cliente tem pontos para trocar por um prêmio há mais de 15 dias e ainda não trocou.",
+  },
+};
+
 export function textoAutomatico(tipo: TipoAutomatica, c: { recompensa: string; carimbos: number; meta: number }) {
   switch (tipo) {
     case "falta_pouco":

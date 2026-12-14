@@ -8,6 +8,8 @@ export type ClienteAdmin = {
   codigo: string;
   plano: "morador" | "turista";
   carimbos: number;
+  /** modelo pontos: saldo atual */
+  saldo: number;
   cadastroEm: string;
   ultimaVisitaEm: string | null;
   removido: boolean;
@@ -29,11 +31,11 @@ async function todas<T>(consulta: (de: number, ate: number) => PromiseLike<{ dat
 /** Clientes de um estabelecimento com visitas, gasto e resgates (só o super admin vê de todos, pelo RLS). */
 export async function clientesDoEstabelecimento(estabId: string): Promise<ClienteAdmin[]> {
   const supabase = await supabaseServidor();
-  const [clientes, visitas, resgates] = await Promise.all([
+  const [clientes, visitas, resgates, trocas, desfeitos] = await Promise.all([
     todas((de, ate) =>
       supabase
         .from("clientes")
-        .select("id, nome, telefone, codigo, plano_tipo, carimbos_atuais, criado_em, ultima_visita_em, anonimizado_em")
+        .select("id, nome, telefone, codigo, plano_tipo, carimbos_atuais, saldo, criado_em, ultima_visita_em, anonimizado_em")
         .eq("estabelecimento_id", estabId)
         .order("criado_em")
         .range(de, ate),
@@ -43,6 +45,13 @@ export async function clientesDoEstabelecimento(estabId: string): Promise<Client
     ),
     todas((de, ate) =>
       supabase.from("eventos_carimbo").select("cliente_id").eq("estabelecimento_id", estabId).eq("tipo", "resgate").order("id").range(de, ate),
+    ),
+    // modelo pontos: trocas de prêmio, sem as desfeitas
+    todas((de, ate) =>
+      supabase.from("eventos_saldo").select("id, cliente_id").eq("estabelecimento_id", estabId).eq("tipo", "resgate").order("id").range(de, ate),
+    ),
+    todas((de, ate) =>
+      supabase.from("eventos_saldo").select("evento_desfeito_id").eq("estabelecimento_id", estabId).not("evento_desfeito_id", "is", null).order("id").range(de, ate),
     ),
   ]);
 
@@ -54,6 +63,8 @@ export async function clientesDoEstabelecimento(estabId: string): Promise<Client
     s.gasto += v.valor_centavos;
   }
   for (const r of resgates) de(r.cliente_id).resgates++;
+  const desfeito = new Set(desfeitos.map((d) => d.evento_desfeito_id));
+  for (const r of trocas) if (!desfeito.has(r.id)) de(r.cliente_id).resgates++;
 
   return clientes.map((c) => {
     const s = soma.get(c.id) ?? { visitas: 0, gasto: 0, resgates: 0 };
@@ -64,6 +75,7 @@ export async function clientesDoEstabelecimento(estabId: string): Promise<Client
       codigo: c.codigo,
       plano: c.plano_tipo as ClienteAdmin["plano"],
       carimbos: c.carimbos_atuais,
+      saldo: c.saldo ?? 0,
       cadastroEm: c.criado_em,
       ultimaVisitaEm: c.ultima_visita_em,
       removido: Boolean(c.anonimizado_em),

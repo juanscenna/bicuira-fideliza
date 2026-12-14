@@ -60,7 +60,7 @@ export function SeusDados({
       {confirmando ? (
         <div className="flex flex-col gap-3">
           <p className={texto}>
-            Apagar seus dados? Seu cadastro, os carimbos, as recompensas e o histórico deste cartão serão apagados e o cartão
+            Apagar seus dados? Seu cadastro, o que você juntou no cartão, as recompensas e o histórico deste cartão serão apagados e o cartão
             para de funcionar. Não dá para desfazer.
           </p>
           <div className="flex flex-wrap gap-3">

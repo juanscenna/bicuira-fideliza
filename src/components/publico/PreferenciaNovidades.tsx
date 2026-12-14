@@ -70,7 +70,7 @@ export function PreferenciaNovidades({
       <p className={texto} aria-live="polite">
         {aceita
           ? `Você recebe novidades e promoções de ${nomeEstabelecimento} neste cartão.`
-          : "Desligado. Você recebe só os avisos do seu cartão (carimbos e recompensas)."}
+          : "Desligado. Você recebe só os avisos do seu cartão (o que você ganhou e as recompensas)."}
       </p>
       <button
         type="button"

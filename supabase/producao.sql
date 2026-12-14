@@ -2196,6 +2196,14 @@ after update of ativo on public.estabelecimentos
 for each row when (old.ativo and not new.ativo)
 execute function public.cancelar_campanhas_ao_desativar();
 
+-- ===== 20261209001900_tipo_cafe.sql =====
+-- Tipo de negócio "café" (café ou padaria): mesmo funcionamento do restaurante,
+-- com o vocabulário do painel e os avisos falando "café".
+alter table public.estabelecimentos drop constraint if exists estabelecimentos_tipo_negocio_check;
+alter table public.estabelecimentos
+  add constraint estabelecimentos_tipo_negocio_check
+  check (tipo_negocio in ('restaurante', 'cafe', 'bar', 'pousada'));
+
 -- ===== 20261215001900_parceiros.sql =====
 -- Cartão de pousada (parceiros do estabelecimento).
 --

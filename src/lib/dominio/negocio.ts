@@ -1,11 +1,12 @@
 // Tipo de negócio: define a configuração inicial e o vocabulário do painel.
-// Restaurante e bar dão selo por gasto mínimo; pousada dá selo por estadia (valor opcional).
+// Restaurante, café e bar dão selo por gasto mínimo; pousada dá selo por estadia (valor opcional).
 import type { DadosEstabelecimento } from "./estabelecimento";
 
-export type TipoNegocio = "restaurante" | "bar" | "pousada";
+export type TipoNegocio = "restaurante" | "cafe" | "bar" | "pousada";
 
 export const TIPOS_NEGOCIO: Record<TipoNegocio, string> = {
   restaurante: "Restaurante",
+  cafe: "Café ou padaria",
   bar: "Bar",
   pousada: "Pousada",
 };
@@ -24,6 +25,13 @@ export const PADRAO_POR_NEGOCIO: Record<TipoNegocio, Padrao> = {
     dias_inatividade: 30,
     morador: { ativo: true, carimbos_meta: 10, recompensa_texto: "1 prato" },
     turista: { ativo: true, carimbos_meta: 5, recompensa_texto: "1 sobremesa" },
+  },
+  // café: conta pequena e cliente frequente; o gasto mínimo evita selo em cafezinho avulso (ajustável)
+  cafe: {
+    gasto_minimo_centavos: 1000,
+    dias_inatividade: 30,
+    morador: { ativo: true, carimbos_meta: 10, recompensa_texto: "1 café" },
+    turista: { ativo: true, carimbos_meta: 5, recompensa_texto: "1 café" },
   },
   bar: {
     gasto_minimo_centavos: 2000,

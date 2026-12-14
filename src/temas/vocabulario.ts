@@ -1,6 +1,6 @@
-// Vocabulário do painel do dono por tipo de negócio (restaurante, bar, pousada), com ajustes
+// Vocabulário do painel do dono por tipo de negócio (restaurante, café, bar, pousada), com ajustes
 // opcionais por tema. Ex.: pousada: visita → hospedagem, caixa → recepção, sem valor gasto.
-import { AUTOMATICAS, textoAutomatico, type TipoAutomatica } from "@/lib/notificacoes/regras";
+import { AUTOMATICAS, AUTOMATICAS_PONTOS, textoAutomatico, type TipoAutomatica } from "@/lib/notificacoes/regras";
 import type { TipoNegocio } from "@/lib/dominio/negocio";
 import { temaDo, type IdTema } from "./config";
 
@@ -77,6 +77,10 @@ const POUSADA: Partial<Termos> = {
 /** Vocabulário por tipo de negócio (o restaurante é o padrão). */
 const POR_NEGOCIO: Record<TipoNegocio, Partial<Termos>> = {
   restaurante: {},
+  cafe: {
+    trocas: { "do restaurante": "do café", "o restaurante": "o café", restaurante: "café" },
+    exemploMensagem: "Ex.: Hoje tem bolo de cenoura saindo do forno!",
+  },
   bar: {
     trocas: { "do restaurante": "do bar", "o restaurante": "o bar", restaurante: "bar" },
     exemploMensagem: "Ex.: Hoje tem happy hour até as 20h!",
@@ -114,7 +118,11 @@ export function traduzir(texto: string, termos: Termos): string {
 }
 
 /** Título e explicação de um aviso automático no vocabulário do tema (painel). */
-export function automaticaDo(tipo: TipoAutomatica, termos: Termos) {
+export function automaticaDo(tipo: TipoAutomatica, termos: Termos, modelo: "selos" | "pontos" = "selos") {
+  if (modelo === "pontos") {
+    const p = AUTOMATICAS_PONTOS[tipo] ?? AUTOMATICAS[tipo];
+    return { titulo: traduzir(p.titulo, termos), quando: traduzir(p.quando, termos) };
+  }
   const proprio = termos.automaticas[tipo];
   return {
     titulo: proprio?.titulo ?? traduzir(AUTOMATICAS[tipo].titulo, termos),
