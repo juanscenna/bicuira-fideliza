@@ -227,7 +227,7 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
 
         <Secao
           titulo="Cartões de pousada"
-          descricao="Pousadas parceiras recebem cashback sobre o que os hóspedes gastam aqui. O dono cria os cartões em Painel → Pousadas."
+          descricao="Pousadas parceiras recebem cashback sobre o que os hóspedes gastam aqui. O próprio dono cria os cartões em Painel → Pousadas. Ligado por padrão; desligue se não fizer sentido para este estabelecimento."
         >
           <label className="flex min-h-12 items-center gap-3 rounded-xl bg-white px-4 font-semibold">
             <input type="checkbox" name="parceiros_ativo" defaultChecked={inicial.parceiros_ativo} className="size-5 accent-restinga" />
