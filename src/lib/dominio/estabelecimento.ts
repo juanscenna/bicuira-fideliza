@@ -50,6 +50,8 @@ export type DadosEstabelecimento = {
   valor_alerta_centavos: number;
   /** pontos: percentual da Bicuíra sobre o consumo registrado no mês (1.5 = 1,5%) */
   percentual_consumo: number;
+  /** cartões de pousada: parceiras que recebem cashback sobre o gasto dos hóspedes */
+  parceiros_ativo: boolean;
   premios: PremioForm[];
   gasto_minimo_centavos: number;
   /** null = sem limite (o cliente nunca vira inativo) */

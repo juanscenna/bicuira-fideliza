@@ -74,3 +74,15 @@ Versão para o cliente que pediu: abrir com "Fala, [nome]! Olha como ficou o car
 - **Cobrança** (atualizado em dez/2026): em **Métricas**, o dono vê o bloco "Consumo no cartão" com o total do mês em destaque e, em letra pequena, "Bicuíra Fideliza (1,5% do consumo): R$ …", além dos meses anteriores. O admin mostra o mesmo bloco. O percentual fica em "Percentual da Bicuíra sobre o consumo" no admin (`estabelecimentos.percentual_consumo`, padrão 1,5; migration `20261208001700_consumo.sql`, função `consumo_por_mes`). Visitas removidas não contam; cliente apagado sai da conta. A função `retorno_por_mes` continua no banco, mas não é mais usada na tela.
 - **Teste local**: `npm run db:resetar` cria "Pontos Teste" (`dono@pontos-teste.test` / `pontos-teste-local`) com uma escada fictícia.
 - **Ainda falta**: validade dos pontos; tela de clientes do admin (`/admin/<id>/clientes`) e CSV ainda mostram só carimbos; prints reais e o vídeo.
+
+## 10. Cartão de pousada (dez/2026, Dom Café)
+Pedido do Dom Café: pousadas parceiras mandam hóspedes ao café e recebem cashback sobre o que eles gastam. Decisões do Juan:
+- O cartão da pousada **não é de pontos**: é um extrato do gasto dos hóspedes no mês, com o cashback calculado (gasto × percentual da pousada, ex.: 10%).
+- O hóspede diz de qual pousada é; o caixa abre a pousada em **Painel → Pousadas** e lança o valor. **O hóspede não ganha pontos** (cada compra gera uma coisa só).
+- **Pagamento mensal, fora do sistema** (Pix ou dinheiro). Depois que o mês fecha, o café marca **Pago**: o valor fica congelado e os lançamentos daquele mês não podem ser removidos (dá para desmarcar).
+- O dono da pousada vê pelo link secreto `/<slug>/pousada/<token>`: total do mês, cashback, cada lançamento (data e valor) e os meses anteriores com "Pago em…" ou "A pagar".
+- O consumo lançado nas pousadas **entra no consumo do mês** (base do percentual da Bicuíra).
+- Ligado por estabelecimento no admin ("Cartões de pousada"). Cada pousada tem o próprio percentual; mudar o percentual vale para os meses ainda não pagos.
+- **Técnico:** migration `20261215001900_parceiros.sql` (tabelas `parceiros`, `gastos_parceiros`, `pagamentos_parceiros`; funções `criar_parceiro`, `editar_parceiro`, `registrar_gasto_parceiro`, `remover_gasto_parceiro`, `marcar_mes_pago`, `desmarcar_mes_pago`, `parceiro_por_mes`; `consumo_por_mes` passa a somar os lançamentos das pousadas). Testes em `tests/db/parceiros.test.ts`.
+- **Ainda não tem:** Wallet para o cartão da pousada (é só a página web) e identidade visual do Dom Café.
+

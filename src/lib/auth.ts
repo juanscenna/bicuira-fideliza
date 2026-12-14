@@ -14,6 +14,8 @@ export type Estabelecimento = {
   tipo_negocio: TipoNegocio;
   /** selos ou pontos (um modelo por estabelecimento) */
   modelo: "selos" | "pontos";
+  /** cartões de pousada (parceiros que recebem cashback do gasto dos hóspedes), ligado no /admin */
+  parceiros_ativo: boolean;
 };
 
 export type Sessao =
@@ -33,7 +35,7 @@ export const obterSessao = cache(async (): Promise<Sessao | null> => {
 export async function carregarPerfil(supabase: SupabaseClient, userId: string, email: string): Promise<Sessao | null> {
   const { data: perfil } = await supabase
     .from("perfis")
-    .select("papel, estabelecimento:estabelecimentos (id, slug, nome, ativo, tipo_negocio, modelo)")
+    .select("papel, estabelecimento:estabelecimentos (id, slug, nome, ativo, tipo_negocio, modelo, parceiros_ativo)")
     .eq("user_id", userId)
     .maybeSingle();
   if (!perfil) return null;
