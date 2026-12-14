@@ -7,9 +7,7 @@ import { SITE_URL } from "@/lib/env";
 import { qrSvg } from "@/lib/qr";
 import { formatarPercentual, formatarReais, percentualDe } from "@/lib/dominio/dinheiro";
 import { formatarDia, formatarDiaHora, formatarMes, inicioDoMes } from "@/lib/dominio/datas";
-import { FormAcao } from "@/components/ui/FormAcao";
-import { Campo } from "@/components/ui/Campo";
-import { Botao } from "@/components/ui/Botao";
+import { EditarPousada, LancarGasto } from "@/components/painel/FormsPousada";
 import { BotaoConfirmar, CopiarLink } from "@/components/painel/Pousadas";
 import { editarPousada, lancarGasto, marcarPago, removerGasto } from "../acoes";
 
@@ -81,26 +79,7 @@ export default async function Pousada({ params, searchParams }: PageProps<"/pain
           {mesPago ? (
             <p className="rounded-2xl bg-white p-5">Este mês já foi marcado como pago. Desmarque abaixo para lançar mais.</p>
           ) : (
-            <FormAcao acao={lancarGasto.bind(null, id)} className="rounded-2xl bg-white p-5">
-              {(estado, enviando) => (
-                <>
-                  <Campo
-                    id="valor"
-                    name="valor"
-                    rotulo="Valor gasto (R$)"
-                    inputMode="decimal"
-                    placeholder="0,00"
-                    required
-                    autoComplete="off"
-                    erro={estado.erros?.valor}
-                  />
-                  <Campo id="descricao" name="descricao" rotulo="Observação (opcional)" maxLength={200} ajuda="Ex.: nome do hóspede ou quarto." />
-                  <Botao type="submit" grande disabled={enviando} className="self-start">
-                    {enviando ? "Lançando…" : "Lançar no cartão da pousada"}
-                  </Botao>
-                </>
-              )}
-            </FormAcao>
+            <LancarGasto acao={lancarGasto.bind(null, id)} />
           )}
         </section>
       ) : null}
@@ -206,31 +185,10 @@ export default async function Pousada({ params, searchParams }: PageProps<"/pain
         <h2 id="titulo-editar" className="font-display text-2xl text-restinga">
           Editar pousada
         </h2>
-        <FormAcao acao={editarPousada.bind(null, id)} className="rounded-2xl bg-white p-5">
-          {(estado, enviando) => (
-            <>
-              <Campo id="nome" name="nome" rotulo="Nome da pousada" defaultValue={p.nome} required maxLength={80} erro={estado.erros?.nome} />
-              <Campo
-                id="percentual"
-                name="percentual"
-                rotulo="Cashback (%)"
-                inputMode="decimal"
-                defaultValue={formatarPercentual(percentual).replace("%", "")}
-                required
-                ajuda="Vale para os meses ainda não pagos."
-                erro={estado.erros?.percentual}
-              />
-              <Campo id="contato" name="contato" rotulo="Responsável e WhatsApp (opcional)" defaultValue={p.contato ?? ""} maxLength={120} />
-              <label className="flex min-h-12 items-center gap-3 font-semibold">
-                <input type="checkbox" name="ativo" defaultChecked={p.ativo} className="size-5 accent-restinga" />
-                Pousada ativa (desativada: não recebe lançamentos; o histórico continua)
-              </label>
-              <Botao type="submit" variante="secundario" disabled={enviando} className="self-start">
-                {enviando ? "Salvando…" : "Salvar"}
-              </Botao>
-            </>
-          )}
-        </FormAcao>
+        <EditarPousada
+          acao={editarPousada.bind(null, id)}
+          inicial={{ nome: p.nome, percentual: formatarPercentual(percentual).replace("%", ""), contato: p.contato ?? "", ativo: p.ativo }}
+        />
       </section>
     </div>
   );
