@@ -9,7 +9,7 @@
 
 import { SITE_URL } from "@/lib/env";
 
-export type IdTema = "basico" | "rosa-norte" | "sonhos-do-rosa";
+export type IdTema = "basico" | "rosa-norte" | "sonhos-do-rosa" | "dom-cafe";
 
 export type ConfigTema = {
   /** cor de fundo do cartão / cabeçalho (também usada no Wallet e no ícone) */
@@ -31,12 +31,14 @@ export type ConfigTema = {
    * logo centralizada sobre `cor_primaria`. `escala`: quanto da largura a logo ocupa (logo redonda: 1;
    * logo larga: ~0.75 para nada encostar na borda do círculo).
    */
-  logoWallet?: { escala: number; fundo?: string };
+  logoWallet?: { escala: number; fundo?: string; /** versão da logo só para o círculo do Wallet (ex.: empilhada); sem ela, usa `logoUrl` */ arquivo?: string };
   /**
    * OBRIGATÓRIO: visual da faixa de selos do Google Wallet (imagem de destaque), copiado do cartão web
    * do tema (mesmo fundo, mesmas cores do número, dos selos e da pílula "Faltam X"). Ver docs/ONBOARDING-ESTABELECIMENTO.md.
    */
   faixa: FaixaWallet;
+  /** logo no topo do cartão de pontos (no lugar do nome em texto), na cor que contrasta com `faixa.fundo` */
+  logoCartaoPontos?: string;
 };
 
 /** Cores da faixa de selos do Google Wallet. Aceita cor ou degradê CSS (linear-/radial-gradient). */
@@ -116,6 +118,27 @@ export const TEMAS: Record<IdTema, ConfigTema> = {
       presenteNoUltimo: { cor: "#065DA0", borda: "4px solid #065DA0" },
     },
   },
+  // Dom – Casa da arte e café (Praia do Rosa) — manual da marca: creme, oliva, terracota e lilás.
+  // Texto pequeno e botões nas versões escuras (oliva #5C5D33, terracota #7E4F35, café #3B2A1E): ver dom-cafe/estilo.ts
+  "dom-cafe": { cor_primaria: "#A4A579", cor_secundaria: "#A0694A", logoUrl: `${SITE_URL}/temas/dom-cafe/logo.png`, favicon: "/temas/dom-cafe/logo-256.png",
+    badge: "/temas/dom-cafe/badge.png",
+    wallet: { instagram: "dompraiadorosa" },
+    // no círculo do Wallet: xícara + "DOM" empilhados (a logo larga fica pequena demais), creme sobre o oliva
+    logoWallet: { escala: 0.62, arquivo: "/temas/dom-cafe/logo-wallet.png" },
+    logoCartaoPontos: "/temas/dom-cafe/logo-cafe.png",
+    // igual ao cartão de pontos web: creme, barra oliva, número terracota, pílula oliva escuro
+    faixa: {
+      fundo: "#F2EAD7",
+      barra: "#A4A579",
+      numero: "#A0694A",
+      numeroMeta: "#6B5443",
+      pilula: "#5C5D33",
+      textoPilula: "#F2EAD7",
+      aro: "#7E4F35",
+      vazio: { fundo: "#E3D6BC", borda: "3px dashed rgba(59,42,30,0.3)", opacidadeSelo: 0.4 },
+      presenteNoUltimo: { cor: "#7E4F35", borda: "4px solid #7E4F35" },
+    },
+  },
 };
 
 /** endereço do estabelecimento → tema. Ex.: "bar-do-ze": "bar-do-ze" */
@@ -123,6 +146,7 @@ const TEMA_POR_SLUG: Record<string, IdTema> = {
   comidacaseirarosanorte: "rosa-norte",
   "comida-caseira-rosa-norte": "rosa-norte",
   pousadasonhosdorosa: "sonhos-do-rosa",
+  domcafe: "dom-cafe",
 };
 
 export function temaDo(slug: string): IdTema {

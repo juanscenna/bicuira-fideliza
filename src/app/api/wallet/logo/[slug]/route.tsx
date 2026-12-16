@@ -14,7 +14,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/l
   const tema = TEMAS[temaDo(slug)];
   if (!tema.logoUrl) return Response.redirect(`${SITE_URL}/${slug}/icone/512`, 302);
 
-  const r = await fetch(tema.logoUrl);
+  const r = await fetch(tema.logoWallet?.arquivo ? `${SITE_URL}${tema.logoWallet.arquivo}` : tema.logoUrl);
   if (!r.ok) return new Response("Logo indisponível", { status: 502 });
   const dados = Buffer.from(await r.arrayBuffer());
   const { largura, altura } = tamanhoPng(dados);
