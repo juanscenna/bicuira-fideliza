@@ -62,10 +62,10 @@ p,li{font-size:var(--t-s);line-height:1.45;text-wrap:pretty}
 .ol .passos div>span{color:var(--creme);opacity:.9}
 .ol .num{background:var(--creme);color:var(--olivaE)}
 /* telas */
-.tel{border-radius:6.5mm;border:1.8mm solid var(--cafe);background:var(--cafe);overflow:hidden;box-shadow:0 4mm 10mm -2mm rgba(59,42,30,.28)}
-.ol .tel{border-color:#2d2118;box-shadow:0 4mm 12mm -2mm rgba(0,0,0,.35)}
+.tel{border-radius:6.5mm;border:1.8mm solid var(--cafe);background:var(--cafe);overflow:hidden}
+.ol .tel{border-color:#2d2118}
 .tel img,.recorte img{display:block;width:100%}
-.recorte{border-radius:4mm;overflow:hidden}
+.recorte{border-radius:4.2mm;overflow:hidden;background:var(--papel)}
 .leg{font-size:10pt;font-weight:600;color:var(--suave);margin-top:3.5mm;text-align:center}
 .ol .leg{color:var(--areia)}
 .nota{display:flex;flex-direction:column;gap:1mm;background:var(--areia);border-radius:4mm;padding:4.5mm 6mm}
@@ -194,7 +194,7 @@ p,li{font-size:var(--t-s);line-height:1.45;text-wrap:pretty}
       </ol>
       <div><div class="tel"><img src="img/dom/caixa-inicio-c.webp" alt="Painel: Início com código do cartão e Escanear QR Code"></div><p class="leg">Início do painel</p></div>
       <div style="display:grid;gap:6mm">
-        <div class="recorte" style="background:var(--creme);padding:3mm"><img src="img/dom/ficha-registrar.webp" alt="Registrar visita com valor de R$ 26,00"></div>
+        <div class="recorte"><img src="img/dom/ficha-registrar-r.webp" alt="Registrar visita com valor de R$ 26,00"></div>
         <p class="peq">Valor alto pede uma confirmação a mais, para evitar erro de digitação.</p>
       </div>
     </div>
@@ -214,7 +214,7 @@ p,li{font-size:var(--t-s);line-height:1.45;text-wrap:pretty}
       </ol>
       <div><div class="tel"><img src="img/dom/ficha-topo-c.webp" alt="Ficha da cliente com 74 pontos e prêmios"></div><p class="leg">Ficha do cliente · tela real</p></div>
       <div style="display:grid;gap:6mm">
-        <div class="recorte"><img src="img/dom/ficha-trocar.webp" alt="Trocar pontos por prêmio: 1 cappuccino, 50 pts"></div>
+        <div class="recorte"><img src="img/dom/ficha-trocar-r.webp" alt="Trocar pontos por prêmio: 1 cappuccino, 50 pts"></div>
         <div class="nota"><b>Trocou errado?</b><p>“Desfazer” fica disponível por 10 minutos e os pontos voltam.</p></div>
       </div>
     </div>
@@ -236,7 +236,7 @@ p,li{font-size:var(--t-s);line-height:1.45;text-wrap:pretty}
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
         <h3>Dar ou tirar pontos à mão</h3>
         <p class="peq">Para casos especiais. O motivo é obrigatório e fica no histórico.</p>
-        <div class="recorte" style="margin-top:auto"><img src="img/dom/ficha-ajustar.webp" alt="Ajustar pontos à mão com motivo obrigatório"></div>
+        <div class="recorte" style="margin-top:auto"><img src="img/dom/ficha-ajustar-r.webp" alt="Ajustar pontos à mão com motivo obrigatório"></div>
       </div>
       <div class="bloco" style="display:flex;flex-direction:column;gap:4mm">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7v6h6M3 13a9 9 0 1 0 3-7.7L3 8"/></svg></span>
@@ -299,9 +299,9 @@ p,li{font-size:var(--t-s);line-height:1.45;text-wrap:pretty}
           <div><h3>Métricas</h3><p class="peq" style="margin-top:1.5mm;color:var(--suave)">Novos, retorno, ticket médio e prêmios trocados, em 7, 30 ou 90 dias.</p></div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5mm">
-          <div class="recorte"><img src="img/dom/met-retorno.webp" alt="Métrica: clientes que retornaram"></div>
-          <div class="recorte"><img src="img/dom/met-ticket.webp" alt="Métrica: ticket médio de retorno"></div>
-          <div class="recorte"><img src="img/dom/met-premios.webp" alt="Métrica: prêmios trocados"></div>
+          <div class="recorte"><img src="img/dom/met-retorno-r.webp" alt="Métrica: clientes que retornaram"></div>
+          <div class="recorte"><img src="img/dom/met-ticket-r.webp" alt="Métrica: ticket médio de retorno"></div>
+          <div class="recorte"><img src="img/dom/met-premios-r.webp" alt="Métrica: prêmios trocados"></div>
         </div>
         <p class="peq" style="color:var(--suave)">Os números mostram só o que foi registrado no painel, não o faturamento do café.</p>
       </div>
