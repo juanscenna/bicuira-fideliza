@@ -4,9 +4,9 @@ import { BarChart3, ChevronLeft, Download, ExternalLink } from "lucide-react";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
 import { temaDo } from "@/temas/config";
-import { anonimizarCliente, criarLoginDono, redefinirSenhaDono, salvarEstabelecimento } from "@/app/admin/acoes";
+import { anonimizarCliente, criarLoginDono, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
 import { FormEstabelecimento } from "@/components/admin/FormEstabelecimento";
-import { FormAnonimizar, FormCriarDono, FormRedefinirSenha } from "@/components/admin/Secoes";
+import { FormAnonimizar, FormCriarDono, FormRedefinirSenha, FormRemoverDono } from "@/components/admin/Secoes";
 import { classesBotao } from "@/components/ui/Botao";
 import { qrSvg } from "@/lib/qr";
 import { SITE_URL } from "@/lib/env";
@@ -94,6 +94,10 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
             <p role="status" className="rounded-xl bg-lima px-4 py-3 font-medium">
               Login criado. Passe ao dono o e-mail e a senha inicial que você digitou.
             </p>
+          ) : dono === "removido" ? (
+            <p role="status" className="rounded-xl bg-lima px-4 py-3 font-medium">
+              Login removido. Crie o novo login abaixo.
+            </p>
           ) : null}
           {donos.length === 0 ? (
             <FormCriarDono acao={criarLoginDono.bind(null, id)} />
@@ -104,6 +108,7 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
                   Login: <strong>{d.email}</strong>
                 </p>
                 <FormRedefinirSenha acao={redefinirSenhaDono.bind(null, id, d.userId)} email={d.email} />
+                <FormRemoverDono acao={removerLoginDono.bind(null, id, d.userId)} email={d.email} />
               </div>
             ))
           )}

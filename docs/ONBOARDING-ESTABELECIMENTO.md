@@ -34,6 +34,8 @@ Use este roteiro sempre que entrar um restaurante, bar ou pousada (com área de 
 
 Se o dono esquecer a senha: use "Redefinir senha" na mesma tela do `/admin/<id>`.
 
+Para trocar o login (ex.: apagar um login de teste ou mudar o e-mail do dono): "Remover login" na mesma tela (digite REMOVER). Só o acesso é apagado; clientes, cartões e histórico continuam. Depois crie o novo login.
+
 ## 3. Baixar o QR Code (`/admin/<id>` → QR Code)
 
 1. Baixe o PNG (para WhatsApp, Instagram, redes) ou o PDF (para impressão).
