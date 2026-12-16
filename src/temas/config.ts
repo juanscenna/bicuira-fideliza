@@ -31,7 +31,7 @@ export type ConfigTema = {
    * logo centralizada sobre `cor_primaria`. `escala`: quanto da largura a logo ocupa (logo redonda: 1;
    * logo larga: ~0.75 para nada encostar na borda do círculo).
    */
-  logoWallet?: { escala: number; fundo?: string };
+  logoWallet?: { escala: number; fundo?: string; /** versão da logo só para o círculo do Wallet (ex.: empilhada); sem ela, usa `logoUrl` */ arquivo?: string };
   /**
    * OBRIGATÓRIO: visual da faixa de selos do Google Wallet (imagem de destaque), copiado do cartão web
    * do tema (mesmo fundo, mesmas cores do número, dos selos e da pílula "Faltam X"). Ver docs/ONBOARDING-ESTABELECIMENTO.md.
@@ -123,8 +123,8 @@ export const TEMAS: Record<IdTema, ConfigTema> = {
   "dom-cafe": { cor_primaria: "#A4A579", cor_secundaria: "#A0694A", logoUrl: `${SITE_URL}/temas/dom-cafe/logo.png`, favicon: "/temas/dom-cafe/logo-256.png",
     badge: "/temas/dom-cafe/badge.png",
     wallet: { instagram: "dompraiadorosa" },
-    // logo larga creme: sobre o oliva da casa, longe da borda do círculo
-    logoWallet: { escala: 0.78 },
+    // no círculo do Wallet: xícara + "DOM" empilhados (a logo larga fica pequena demais), creme sobre o oliva
+    logoWallet: { escala: 0.62, arquivo: "/temas/dom-cafe/logo-wallet.png" },
     logoCartaoPontos: "/temas/dom-cafe/logo-cafe.png",
     // igual ao cartão de pontos web: creme, barra oliva, número terracota, pílula oliva escuro
     faixa: {
