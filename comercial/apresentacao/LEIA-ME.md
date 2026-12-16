@@ -22,3 +22,11 @@
 - Fonte: `apresentacao-cafe.html` (cópia adaptada da `apresentacao-tela.html`) · PDF: `Bicuira-Fideliza-Cafes-e-Padarias.pdf`.
 - Exemplos de café, padaria e confeitaria são ilustrativos. O case real continua sendo a Pousada Sonhos do Rosa (não há café cliente ainda).
 - Regerar o PDF: abrir o HTML no Chrome → Imprimir → Salvar como PDF (sem margens, com gráficos de fundo).
+
+## Guia do sistema para o Dom - Casa da arte e café
+- Fonte: `apresentacao-dom.html` (13 slides, 320 × 200 mm, identidade do Dom: Fraunces + Cabin, cores de `src/temas/dom-cafe/estilo.ts`). Público: dono e equipe do caixa (treinamento), não é material de venda.
+- Arquivos para enviar: `Dom-Cartao-de-Pontos-Guia.pdf` e `Dom-Cartao-de-Pontos-Guia.html` (um arquivo só, abre offline).
+- Prints em `img/dom/`: telas reais do sistema geradas localmente com clientes e pousadas **fictícios** de demonstração (marcado nos slides). O Google Wallet é **simulação**. Fotos e logo vêm de `public/temas/dom-cafe/`.
+- Pontos por R$ ainda **a definir**: o slide 3 diz isso; nos prints, R$ 1 = 1 ponto é só exemplo. Quando definir, atualizar o slide 3.
+- O percentual da Bicuíra não aparece no guia.
+- Regerar: `node gerar-dom.mjs` (HTML único) e PDF pelo Chrome (Imprimir → Salvar como PDF, sem margens, com gráficos de fundo).
