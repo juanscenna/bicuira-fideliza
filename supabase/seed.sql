@@ -134,5 +134,5 @@ insert into public.premios (estabelecimento_id, nome, pontos) values
   ('e0000000-0000-4000-8000-000000000002', '1 prato do dia', 1000);
 
 -- pousada parceira fictícia (cartão de pousada: cashback sobre o gasto dos hóspedes)
-insert into public.parceiros (estabelecimento_id, nome, percentual) values
-  ('e0000000-0000-4000-8000-000000000002', 'Pousada Teste', 10);
+insert into public.parceiros (estabelecimento_id, nome, percentual, codigo) values
+  ('e0000000-0000-4000-8000-000000000002', 'Pousada Teste', 10, public.gerar_codigo_cartao('e0000000-0000-4000-8000-000000000002'));
