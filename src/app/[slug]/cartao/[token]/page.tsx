@@ -10,6 +10,7 @@ import { MolduraPublica } from "@/components/publico/MolduraPublica";
 import { CartaoAoVivo } from "@/components/publico/CartaoAoVivo";
 import { BotoesWallet, SalvarNaTelaInicial } from "@/components/publico/BotoesWallet";
 import { PAGINAS_CARTAO } from "@/temas/paginas-cartao";
+import { classesPagina } from "@/temas/classes-pagina";
 import { iconesDo, TEMAS } from "@/temas/config";
 import { textoSobre } from "@/lib/tema";
 import { AtivarAvisos } from "@/components/publico/AtivarAvisos";
@@ -61,12 +62,13 @@ export default async function PaginaCartao({ params, searchParams }: P) {
   const wallet = walletVisivel() ? <BotoesWallet token={token} slug={slug} apple={appleConfigurado()} google={googleConfigurado()} /> : null;
   const walletAcima = Boolean(novo || recuperado);
   const pontos = cartao.modelo === "pontos";
-  const visualPontos = { faixa: TEMAS[estab.tema].faixa, texto: textoSobre(TEMAS[estab.tema].cor_primaria) };
+  const visualPontos = { faixa: TEMAS[estab.tema].faixa, texto: textoSobre(TEMAS[estab.tema].cor_primaria), logo: TEMAS[estab.tema].logoCartaoPontos };
   const porReal = pontos ? await pontosPorReal(estab.id) : 1;
 
   // Tema com página do cartão própria (ex.: Rosa Norte)
   const PaginaDoTema = PAGINAS_CARTAO[estab.tema];
   if (PaginaDoTema) {
+    const c = classesPagina(estab.tema);
     return (
       <>
       {guardar}
@@ -84,10 +86,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
             inicial={cartao}
             qrSvg={svg}
             visualPontos={visualPontos}
-            classes={{
-              mensagem: "border-2 border-[#E8115A] bg-[#151515] text-[#F3EEE5]",
-              aviso: "border-4 border-[#0A0A0A] bg-[#F2B315] uppercase text-[#0A0A0A] shadow-[0_8px_0_#E8115A]",
-            }}
+            classes={{ mensagem: c.mensagem, aviso: c.aviso }}
           />
         }
         guardar={
@@ -97,11 +96,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
                 token={token}
                 slug={slug}
                 chavePublica={chavePush}
-                classes={{
-                  caixa: "border-2 border-[#E8115A] bg-[#151515] text-[#F3EEE5]",
-                  botao: "bg-[#F2B315] uppercase text-[#0A0A0A]",
-                  texto: "text-[#F3EEE5]/80",
-                }}
+                classes={{ caixa: c.caixa, botao: c.botao, texto: c.texto }}
               />
             ) : null}
             <PreferenciaNovidades
@@ -109,14 +104,14 @@ export default async function PaginaCartao({ params, searchParams }: P) {
               nomeEstabelecimento={estab.nome}
               acao={acaoNovidades}
               pergunta={Boolean(novo)}
-              classes={{ caixa: "border-2 border-[#E8115A] bg-[#151515] text-[#F3EEE5]", texto: "text-[#F3EEE5]/80" }}
+              classes={{ caixa: c.caixa, texto: c.texto }}
             />
-            <SalvarNaTelaInicial className="border-2 border-[#F3EEE5]/15 bg-[#151515] text-[#F3EEE5]" />
+            <SalvarNaTelaInicial className={c.caixaNeutra} />
             <SeusDados
               slug={slug}
               token={token}
               acaoApagar={acaoApagar}
-              classes={{ caixa: "border-2 border-[#F3EEE5]/15 bg-[#151515] text-[#F3EEE5]", texto: "text-[#F3EEE5]/80", perigo: "bg-[#E8115A] text-white" }}
+              classes={{ caixa: c.caixaNeutra, texto: c.texto, perigo: c.perigo }}
             />
           </div>
         }

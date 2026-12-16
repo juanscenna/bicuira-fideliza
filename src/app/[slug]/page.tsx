@@ -8,6 +8,7 @@ import { abrirCartao, cadastrar } from "./acoes";
 import { JaTenhoCartao } from "@/components/publico/JaTenhoCartao";
 import { AbrirCartaoSalvo } from "@/components/publico/CartaoNoAparelho";
 import { CADASTROS } from "@/temas/cadastros";
+import { classesPagina } from "@/temas/classes-pagina";
 
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const estab = await estabelecimentoPorSlug((await params).slug);
@@ -37,12 +38,13 @@ export default async function PaginaCadastro({ params }: PageProps<"/[slug]">) {
   // Tema com página de cadastro própria (ex.: Rosa Norte)
   const CadastroDoTema = CADASTROS[estab.tema];
   if (CadastroDoTema && estab.ativo && estab.planos.length > 0) {
+    const c = classesPagina(estab.tema);
     const jaTenho = (
       <>
-        <AbrirCartaoSalvo slug={slug} classe="bg-[#0A0A0A] text-[#F3EEE5] font-[family-name:var(--fonte-rosa)] uppercase" />
+        <AbrirCartaoSalvo slug={slug} classe={c.abrirSalvo} />
         <JaTenhoCartao
           acao={abrirCartao.bind(null, slug)}
-          classes={{ link: "text-[#C40E4C]", campo: "border-[#0A0A0A]/30 bg-white text-[#0A0A0A]", botao: "bg-[#0A0A0A] text-[#F3EEE5]", erro: "text-[#C40E4C]" }}
+          classes={c.jaTenho}
         />
       </>
     );

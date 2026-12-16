@@ -244,3 +244,65 @@ body {
   background: url("/temas/rosa-norte/selo-cinza.webp") center / cover;
   opacity: 0.3;
 }
+
+/* ---- Painel do dono: Dom – Casa da arte e café ----
+   Claro como a casa: fundo creme, blocos papel com borda areia, ações em oliva escuro
+   (creme por cima, 5,7:1), destaques em terracota escuro. Títulos em Fraunces. */
+.tema-dom-cafe {
+  --painel-topo: #3B2A1E;
+  --painel-topo-veu: linear-gradient(180deg, rgba(59,42,30,0.25) 0%, rgba(59,42,30,0.7) 100%);
+  --painel-texto-topo: #F2EAD7;
+  --painel-destaque: #A0694A;
+  --painel-faixa: #A4A579;
+  --painel-faixa-texto: #3B2A1E;
+  --painel-faixa-linha: #5C5D33;
+  --painel-faixa-borda: 1px;
+  --painel-faixa-peso: 600;
+  --painel-faixa-caixa: none;
+  --painel-lateral: #FBF7EE;
+  --painel-lateral-linha: #E3D6BC;
+  --color-restinga: #3B2A1E;
+  --color-carvao: #3B2A1E;
+  --color-areia: #F2EAD7;
+  --color-lima: #5C5D33;
+  --color-sol: #7E4F35;
+  --color-oceano: #7E4F35;
+  --font-display: var(--fonte-dom-titulo), Georgia, serif;
+  --font-sans: var(--fonte-dom), system-ui, sans-serif;
+  background: #F2EAD7;
+  color: #3B2A1E;
+  color-scheme: light;
+}
+.tema-dom-cafe :focus-visible {
+  outline-color: #7E4F35;
+}
+.tema-dom-cafe .bg-lima,
+.tema-dom-cafe .bg-lima * {
+  color: #F2EAD7;
+}
+.tema-dom-cafe .bg-white {
+  background-color: #FBF7EE;
+}
+.tema-dom-cafe .bg-white:not(input, textarea, select, button, [role="tablist"] *) {
+  border: 1px solid #E3D6BC;
+  box-shadow: 0 18px 40px -26px rgba(59, 42, 30, 0.4);
+}
+.tema-dom-cafe .font-display {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.tema-dom-cafe main h1.font-display::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 0.3rem;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: #A0694A;
+}
+/* nome da casa no topo quebra linha em vez de cortar */
+.tema-dom-cafe > header .truncate {
+  white-space: normal;
+  font-size: clamp(1.25rem, 5vw, 1.875rem);
+  line-height: 1.05;
+}

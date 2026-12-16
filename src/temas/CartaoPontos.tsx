@@ -4,7 +4,7 @@ import type { FaixaWallet } from "./config";
 import type { EstabTema } from "./tipos";
 
 /** Cores do cartão de pontos: as da `faixa` do tema (as mesmas do Google Wallet) + a cor do texto sobre o fundo. */
-export type VisualPontos = { faixa: FaixaWallet; texto: string };
+export type VisualPontos = { faixa: FaixaWallet; texto: string; logo?: string };
 
 export type PropsCartaoPontos = {
   estab: EstabTema;
@@ -39,7 +39,12 @@ export function CartaoPontos({ estab, cliente, saldo, premios, qrSvg, visual }: 
       <header className="flex items-end justify-between gap-3 px-6 pt-5">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] opacity-75">Cartão de pontos</p>
-          <p className={`text-xl font-black leading-tight [overflow-wrap:anywhere] ${caixa}`}>{estab.nome}</p>
+          {visual.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={visual.logo} alt={estab.nome} className="mt-1 h-11 w-auto max-w-full" />
+          ) : (
+            <p className={`text-xl font-black leading-tight [overflow-wrap:anywhere] ${caixa}`}>{estab.nome}</p>
+          )}
         </div>
         <p className="shrink-0 text-right leading-none">
           <span className="block text-5xl font-black tabular-nums" style={{ color: faixa.numero }}>
