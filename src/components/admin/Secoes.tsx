@@ -57,6 +57,31 @@ export function FormRedefinirSenha({ acao, email }: { acao: Acao; email: string 
   );
 }
 
+/** Remove o login do dono (com confirmação digitada). */
+export function FormRemoverDono({ acao, email }: { acao: Acao; email: string }) {
+  const id = `remover-${email.replace(/[^a-z0-9]/gi, "-")}`;
+  return (
+    <FormAcao acao={acao}>
+      {(estado, enviando) => (
+        <div className="flex flex-col gap-3 rounded-xl border-2 border-carvao/15 p-4">
+          <p className="text-sm">
+            Remover este login apaga só o acesso de <strong>{email}</strong>. Clientes, cartões e histórico continuam. Depois você pode criar outro
+            login.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="flex-1">
+              <Campo id={id} name="confirmacao" rotulo="Digite REMOVER para confirmar" autoComplete="off" autoCapitalize="characters" erro={estado.erros?.confirmacao} />
+            </div>
+            <Botao type="submit" variante="secundario" disabled={enviando}>
+              {enviando ? "Removendo…" : "Remover login"}
+            </Botao>
+          </div>
+        </div>
+      )}
+    </FormAcao>
+  );
+}
+
 export function FormAnonimizar({ acao }: { acao: Acao }) {
   return (
     <FormAcao acao={acao}>

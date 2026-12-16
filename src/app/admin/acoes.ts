@@ -234,6 +234,34 @@ export async function redefinirSenhaDono(
   return { ok: true, mensagem: "Senha redefinida. Passe a nova senha ao dono." };
 }
 
+/**
+ * Remove o login do dono (ex.: um login de teste, ou trocar o e-mail do dono). Apaga só o usuário:
+ * clientes, cartões, visitas e histórico do estabelecimento continuam; nos registros, "quem fez" fica vazio.
+ * Depois a seção volta a mostrar "Criar login do dono".
+ */
+export async function removerLoginDono(estabelecimentoId: string, userId: string, _a: EstadoForm, form: FormData): Promise<EstadoForm> {
+  const sessao = await exigirSuperAdmin();
+  if (texto(form, "confirmacao").toUpperCase() !== "REMOVER") return { erros: { confirmacao: "Digite REMOVER para confirmar." } };
+
+  // só um login de dono deste estabelecimento (nunca um super admin)
+  const donos = await donosDoEstabelecimento(estabelecimentoId);
+  const dono = donos.find((d) => d.userId === userId);
+  if (!dono) return { mensagem: "Esse login não pertence a este estabelecimento." };
+
+  const { error } = await supabaseAdmin().auth.admin.deleteUser(userId);
+  if (error) return { mensagem: `Não foi possível remover o login: ${error.message}` };
+
+  await registrarAuditoria({
+    acao: "dono.remover_login",
+    userId: sessao.userId,
+    estabelecimentoId,
+    alvoTipo: "usuario",
+    alvoId: userId,
+    antes: { email: dono.email },
+  });
+  redirect(`/admin/${estabelecimentoId}?dono=removido`);
+}
+
 /** LGPD: apaga o cliente de vez (cadastro, cartão, visitas e histórico) e encerra o cartão no Wallet. */
 export async function anonimizarCliente(estabelecimentoId: string, _a: EstadoForm, form: FormData): Promise<EstadoForm> {
   const sessao = await exigirSuperAdmin();
