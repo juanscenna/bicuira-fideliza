@@ -9,6 +9,8 @@ import { NovaMensagem } from "@/components/painel/NovaMensagem";
 import { BotaoCancelarCampanha, InterruptorAutomacao } from "@/components/painel/AvisosControles";
 
 const ABAS = { nova: "Nova mensagem", historico: "Histórico", automaticas: "Automáticas" } as const;
+/** rótulo curto no celular, para as três abas caberem numa linha */
+const CURTO: Partial<Record<keyof typeof ABAS, string>> = { nova: "Nova" };
 type Aba = keyof typeof ABAS;
 
 const STATUS: Record<string, string> = { agendada: "Agendada", enviando: "Enviando", enviada: "Enviada", cancelada: "Cancelada" };
@@ -41,11 +43,18 @@ export default async function Avisos({ searchParams }: PageProps<"/painel/avisos
             key={a}
             href={`/painel/avisos?aba=${a}`}
             aria-current={aba === a ? "page" : undefined}
-            className={`flex min-h-12 flex-1 items-center justify-center rounded-xl px-2 text-center text-sm font-semibold sm:text-base ${
+            className={`flex min-h-12 flex-1 items-center justify-center rounded-xl px-2 text-center text-sm font-semibold whitespace-nowrap sm:text-base ${
               aba === a ? "bg-restinga text-areia" : "text-restinga"
             }`}
           >
-            {ABAS[a]}
+            {CURTO[a] ? (
+              <>
+                <span aria-hidden className="sm:hidden">{CURTO[a]}</span>
+                <span className="sr-only sm:not-sr-only">{ABAS[a]}</span>
+              </>
+            ) : (
+              ABAS[a]
+            )}
           </Link>
         ))}
       </nav>

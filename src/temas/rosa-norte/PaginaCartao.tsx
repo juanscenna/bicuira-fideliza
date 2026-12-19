@@ -11,7 +11,7 @@ const FOTO = "/temas/rosa-norte";
  * Página do cartão da Comida Caseira Rosa Norte: mesma linguagem da página de cadastro
  * (foto do salão, adesivos, faixa amarela), agora com o cartão de verdade no centro.
  */
-export function PaginaCartaoRosaNorte({ estab, primeiroNome, status, wallet, cartao, guardar, regras, privacidadeHref, outroCartaoHref }: PropsPaginaCartao) {
+export function PaginaCartaoRosaNorte({ estab, primeiroNome, status, wallet, cartao, avisos, guardar, regras, privacidadeHref, outroCartaoHref }: PropsPaginaCartao) {
   const cores = {
     "--estab-primaria": ROSA.preto,
     "--estab-texto-primaria": ROSA.creme,
@@ -94,6 +94,8 @@ export function PaginaCartaoRosaNorte({ estab, primeiroNome, status, wallet, car
           <div aria-hidden className="absolute -right-10 bottom-10 size-48 -z-10 bg-[radial-gradient(closest-side,rgba(242,179,21,0.45),transparent)] motion-safe:animate-[pulsar_4s_ease-in-out_infinite_1s]" />
           {cartao}
         </section>
+
+        {avisos}
 
         {status ? null : wallet}
 

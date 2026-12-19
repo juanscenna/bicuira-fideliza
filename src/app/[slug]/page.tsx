@@ -4,6 +4,7 @@ import { estabelecimentoPorSlug } from "@/lib/publico";
 import { textoConsentimento, textoNovidades } from "@/lib/dominio/consentimento";
 import { MolduraPublica } from "@/components/publico/MolduraPublica";
 import { FormCadastro } from "@/components/publico/FormCadastro";
+import { pushConfigurado } from "@/lib/push";
 import { abrirCartao, cadastrar } from "./acoes";
 import { JaTenhoCartao } from "@/components/publico/JaTenhoCartao";
 import { AbrirCartaoSalvo } from "@/components/publico/CartaoNoAparelho";
@@ -32,6 +33,7 @@ export default async function PaginaCadastro({ params }: PageProps<"/[slug]">) {
       perguntarPlano={estab.planos.length > 1}
       textoConsentimento={textoConsentimento(estab.versao_politica, estab.nome)}
       textoNovidades={textoNovidades(estab.versao_politica, estab.nome)}
+      chavePush={pushConfigurado() ? process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY! : null}
     />
   );
 

@@ -5,6 +5,9 @@ import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
 import { diasAtras } from "@/lib/dominio/datas";
+import { alcanceAvisos } from "@/lib/alcance-avisos";
+import { walletVisivel } from "@/lib/wallet/config";
+import { BellRing } from "lucide-react";
 import { ConsumoDados, SelosDados, type ConsumoMes, type SelosMes } from "@/components/painel/SelosDados";
 
 type M = {
@@ -39,7 +42,8 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
   let consultaSelos = supabase.from("selos_dados").select("delta").eq("estabelecimento_id", estabelecimento.id);
   if (desde) consultaSelos = consultaSelos.gte("criado_em", desde);
   const pontos = estabelecimento.modelo === "pontos";
-  const [planosAtivos, consumo, config, selos, selosPeriodo, ...resultados] = await Promise.all([
+  const [alcance, planosAtivos, consumo, config, selos, selosPeriodo, ...resultados] = await Promise.all([
+    alcanceAvisos(estabelecimento.id),
     supabase.from("planos").select("tipo").eq("ativo", true),
     pontos ? supabase.rpc("consumo_por_mes", { p_estab: estabelecimento.id, p_meses: 6 }) : null,
     pontos ? supabase.from("estabelecimentos").select("percentual_consumo").eq("id", estabelecimento.id).maybeSingle() : null,
@@ -108,25 +112,44 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
         />
       )}
 
+      <section aria-labelledby="titulo-alcance" className="flex flex-col gap-2 rounded-2xl bg-white p-5">
+        <h2 id="titulo-alcance" className="flex items-center gap-2 font-semibold text-restinga">
+          <BellRing aria-hidden className="size-5 shrink-0" /> Clientes que recebem avisos no celular (agora)
+        </h2>
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-display text-4xl leading-tight text-carvao tabular-nums">{pct(alcance.comAvisos, alcance.clientes)}</span>
+          <span className="text-carvao/80 tabular-nums">
+            {alcance.comAvisos} de {alcance.clientes} {alcance.clientes === 1 ? "cliente" : "clientes"}
+          </span>
+        </p>
+        <p className="text-sm text-carvao/80">
+          Permitiram as notificações: {alcance.push}
+          {alcance.apple > 0 ? ` · Apple Wallet: ${alcance.apple}` : ""}
+          {walletVisivel() && alcance.googleAbertos > 0
+            ? `. Abriram o Google Wallet: ${alcance.googleAbertos} (o Google não informa quantos salvaram).`
+            : "."}
+        </p>
+      </section>
+
       <div className="flex flex-col gap-3">
         <Segmentado rotulo="Período" itens={PERIODOS} atual={periodo} href={(k) => link({ periodo: k })} />
         {doisPlanos ? <Segmentado rotulo="Público" itens={PUBLICOS} atual={publico} href={(k) => link({ publico: k })} /> : null}
       </div>
 
-      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {indicadores.map((i) => (
-          <div key={i.rotulo} className="flex flex-col gap-1 rounded-2xl bg-white p-5">
-            <dt className="font-semibold text-restinga">{i.rotulo}</dt>
-            <dd className="font-display text-4xl leading-tight text-carvao tabular-nums">{i.valor(m)}</dd>
-            <dd className="text-sm text-carvao/80">{i.explicacao}</dd>
+          <div key={i.rotulo} className="flex flex-col gap-1 rounded-2xl bg-white p-4 sm:p-5">
+            <dt className="text-sm leading-snug font-semibold text-restinga sm:text-base">{i.rotulo}</dt>
+            <dd className="order-first font-display text-2xl leading-tight text-carvao tabular-nums sm:text-4xl">{i.valor(m)}</dd>
+            <dd className="text-[13px] leading-snug text-carvao/80 sm:text-sm">{i.explicacao}</dd>
           </div>
         ))}
         {/* selos dados no período (todos os clientes; base da cobrança). Pontos: a base é o consumo, no bloco acima */}
         {pontos ? null : (
-          <div className="flex flex-col gap-1 rounded-2xl bg-white p-5">
-            <dt className="font-semibold text-restinga">Selos dados</dt>
-            <dd className="font-display text-4xl leading-tight text-carvao tabular-nums">{selosNoPeriodo}</dd>
-            <dd className="text-sm text-carvao/80">{t("Selos ganhos no período, já descontados os desfeitos e removidos. Base da cobrança.")}</dd>
+          <div className="flex flex-col gap-1 rounded-2xl bg-white p-4 sm:p-5">
+            <dt className="text-sm leading-snug font-semibold text-restinga sm:text-base">Selos dados</dt>
+            <dd className="order-first font-display text-2xl leading-tight text-carvao tabular-nums sm:text-4xl">{selosNoPeriodo}</dd>
+            <dd className="text-[13px] leading-snug text-carvao/80 sm:text-sm">{t("Selos ganhos no período, já descontados os desfeitos e removidos. Base da cobrança.")}</dd>
           </div>
         )}
       </dl>

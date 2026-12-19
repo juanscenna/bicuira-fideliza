@@ -35,7 +35,7 @@ export default async function Privacidade({ params }: PageProps<"/[slug]/privaci
         <ul className="list-disc pl-6">
           <li>Manter seu cartão fidelidade, contar carimbos e liberar recompensas.</li>
           <li>Recuperar seu cartão se você trocar de celular (pelo número de telefone).</li>
-          <li>Mostrar no cartão avisos sobre seus carimbos e recompensas (por exemplo, quando a recompensa estiver disponível).</li>
+          <li>Avisar sobre seus pontos, carimbos e recompensas, no cartão e, se você permitir, na tela do celular (por exemplo, quando a recompensa estiver disponível).</li>
           <li>
             Somente se você aceitar: enviar novidades e promoções do estabelecimento pelo cartão. Isso não faz parte do aceite
             do cadastro: você liga e desliga no próprio cartão, em &quot;Novidades e promoções&quot;, quando quiser.
@@ -46,9 +46,9 @@ export default async function Privacidade({ params }: PageProps<"/[slug]/privaci
 
         <h2>Notificações no celular</h2>
         <p>
-          As notificações na tela do celular só são ligadas se você tocar em &quot;Ativar avisos&quot; no cartão e permitir no
-          navegador. Para parar, toque em &quot;Desligar avisos&quot; no cartão ou bloqueie as notificações deste site nas
-          configurações do celular.
+          Os avisos do cartão (pontos, carimbos, prêmios e recados) fazem parte do programa. Na tela do celular, eles só
+          aparecem se você permitir quando o celular perguntar: ao criar o cartão ou em &quot;Receber avisos&quot;. Para parar,
+          toque em &quot;Desligar&quot; no cartão ou bloqueie as notificações deste site nas configurações do celular.
         </p>
 
         <h2>Cookies e armazenamento no aparelho</h2>
