@@ -4,14 +4,18 @@ import { TEMAS, temaDo } from "@/temas/config";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { situacaoPontos } from "@/lib/dominio/pontos";
 
-const LARGURA = 1032; // tamanho recomendado pelo Google para a imagem de destaque
-const ALTURA = 336;
+const LARGURA = 1032; // largura recomendada pelo Google para a imagem de destaque (a altura acompanha a escada)
 const BARRA = 10;
+const TOPO = 330; // saldo, barra e pílula
+const LINHA = 92; // cada prêmio da escada
+const ESPACO = 14;
+const MAX_LINHAS = 8; // acima disso, a última linha vira "+ N prêmios"
 
 /**
- * Faixa do cartão de pontos no Google Wallet: "/api/wallet/pontos/<slug>/<saldo>.png".
- * Saldo grande, barra até o próximo prêmio ainda não alcançado e quanto falta. Mesmo visual (`faixa` do tema)
- * do cartão web. Os prêmios por extenso ficam nos detalhes do cartão.
+ * Imagem de destaque do cartão de pontos no Google Wallet: "/api/wallet/pontos/<slug>/<saldo>.png".
+ * Igual ao cartão web (`faixa` do tema): saldo grande, barra até o próximo prêmio, pílula com quanto falta
+ * e a escada de prêmios, com os liberados em destaque. O Google mostra a imagem na largura do cartão e com
+ * altura proporcional, então ela cresce com o número de prêmios.
  */
 export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/pontos/[slug]/[arquivo]">) {
   const { slug, arquivo } = await params;
@@ -24,52 +28,105 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/p
   const s = situacaoPontos(saldo, premios);
   const fonte = await fetch(`${SITE_URL}/temas/rosa-norte/montserrat-900.woff`).then((r) => r.arrayBuffer());
   const pilula = s.proximo
-    ? `${s.proximo.faltam === 1 ? "Falta" : "Faltam"} ${s.proximo.faltam.toLocaleString("pt-BR")}`
+    ? curto(`${s.proximo.faltam === 1 ? "Falta" : "Faltam"} ${s.proximo.faltam.toLocaleString("pt-BR")} para ${s.proximo.nome}`, 80)
     : premios.length
       ? "Prêmio liberado!"
       : "Prêmios em breve";
-  const nome = s.proximo ? curto(`para ${s.proximo.nome}`) : s.liberados.length ? curto(s.liberados.at(-1)!.nome) : null;
   const trilho = f.vazio.fundo === "transparent" ? "rgba(127,127,127,0.3)" : f.vazio.fundo;
+  const bordaVazio = f.vazio.borda.replace(/^\d+px/, "3px");
+
+  const visiveis = premios.length > MAX_LINHAS ? premios.slice(0, MAX_LINHAS - 1) : premios;
+  const escondidos = premios.length - visiveis.length;
+  const linhas = visiveis.length + (escondidos ? 1 : 0);
+  const duasLinhas = pilula.length > 48; // a pílula quebra em duas linhas (como no cartão web)
+  const altura = TOPO + (duasLinhas ? 42 : 0) + (linhas ? linhas * LINHA + (linhas - 1) * ESPACO + 44 : 0);
 
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", fontFamily: "Montserrat", background: f.fundo }}>
         <div style={{ display: "flex", height: BARRA, width: "100%", background: f.barra }} />
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 22, padding: "0 48px" }}>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24 }}>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 14, color: f.numero, fontSize: 112, fontWeight: 900, lineHeight: 1 }}>
-              {saldo.toLocaleString("pt-BR")}
-              <span style={{ fontSize: 40, color: f.numeroMeta, marginBottom: 12 }}>{saldo === 1 ? "ponto" : "pontos"}</span>
-            </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24, padding: "36px 48px 0" }}>
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 14, color: f.numero, fontSize: 112, fontWeight: 900, lineHeight: 1 }}>
+            {saldo.toLocaleString("pt-BR")}
+            <span style={{ fontSize: 40, color: f.numeroMeta, marginBottom: 12 }}>{saldo === 1 ? "ponto" : "pontos"}</span>
+          </div>
+          <div style={{ display: "flex", height: 30, borderRadius: 999, background: trilho, overflow: "hidden" }}>
+            <div style={{ display: "flex", height: "100%", width: `${Math.max(Math.round(s.progresso * 100), 3)}%`, borderRadius: 999, background: f.pilula }} />
+          </div>
+          <div style={{ display: "flex" }}>
             <div
               style={{
                 display: "flex",
-                padding: "12px 22px",
-                borderRadius: 999,
+                padding: "12px 26px",
+                borderRadius: 32,
+                lineHeight: 1.2,
                 background: f.pilula,
                 color: f.textoPilula,
                 fontSize: 34,
                 fontWeight: 900,
                 textTransform: f.maiusculas ? "uppercase" : "none",
-                whiteSpace: "nowrap",
-                marginBottom: 6,
               }}
             >
               {pilula}
             </div>
           </div>
-          {s.proximo ? (
-            <div style={{ display: "flex", height: 30, borderRadius: 999, background: trilho, overflow: "hidden" }}>
-              <div style={{ display: "flex", height: "100%", width: `${Math.max(Math.round(s.progresso * 100), 3)}%`, borderRadius: 999, background: f.pilula }} />
-            </div>
-          ) : null}
-          {nome ? (
-            <div style={{ display: "flex", justifyContent: "flex-end", color: f.numeroMeta, fontSize: 32, fontWeight: 900 }}>{nome}</div>
-          ) : null}
         </div>
+        {linhas ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: ESPACO, padding: "34px 48px 44px" }}>
+            {visiveis.map((p) => {
+              const liberado = saldo >= p.pontos;
+              return (
+                <div
+                  key={p.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 22,
+                    height: LINHA,
+                    padding: "0 28px",
+                    borderRadius: 22,
+                    border: liberado ? `3px solid ${f.aro}` : bordaVazio,
+                    color: liberado ? f.aro : f.numeroMeta,
+                    fontSize: 34,
+                    fontWeight: 900,
+                  }}
+                >
+                  {liberado ? <Check cor={f.aro} /> : <Presente cor={f.numeroMeta} />}
+                  <span style={{ display: "flex", flex: 1, overflow: "hidden", whiteSpace: "nowrap" }}>{curto(p.nome, 34)}</span>
+                  <span style={{ display: "flex" }}>{p.pontos.toLocaleString("pt-BR")}</span>
+                </div>
+              );
+            })}
+            {escondidos ? (
+              <div style={{ display: "flex", alignItems: "center", height: LINHA, padding: "0 28px", color: f.numeroMeta, fontSize: 32, fontWeight: 900 }}>
+                {`+ ${escondidos} ${escondidos === 1 ? "prêmio" : "prêmios"} nos detalhes`}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     ),
-    { width: LARGURA, height: ALTURA, fonts: [{ name: "Montserrat", data: fonte, weight: 900, style: "normal" }], headers: { "Cache-Control": "public, max-age=31536000, immutable" } },
+    { width: LARGURA, height: altura, fonts: [{ name: "Montserrat", data: fonte, weight: 900, style: "normal" }], headers: { "Cache-Control": "public, max-age=31536000, immutable" } },
+  );
+}
+
+/** Ícones do cartão web (lucide: gift e check), desenhados em SVG para a imagem. */
+function Presente({ cor }: { cor: string }) {
+  return (
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={cor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13" />
+      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+    </svg>
+  );
+}
+
+function Check({ cor }: { cor: string }) {
+  return (
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={cor} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
   );
 }
 
@@ -85,8 +142,8 @@ async function premiosDo(slug: string) {
 }
 
 /** Uma linha: corta numa palavra inteira. */
-function curto(texto: string) {
-  if (texto.length <= 40) return texto;
-  const corte = texto.slice(0, 39);
-  return `${corte.slice(0, corte.lastIndexOf(" ") > 15 ? corte.lastIndexOf(" ") : 39).trimEnd()}…`;
+function curto(texto: string, max = 40) {
+  if (texto.length <= max) return texto;
+  const corte = texto.slice(0, max - 1);
+  return `${corte.slice(0, corte.lastIndexOf(" ") > 15 ? corte.lastIndexOf(" ") : max - 1).trimEnd()}…`;
 }

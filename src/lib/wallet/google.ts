@@ -14,7 +14,7 @@ const API = "https://walletobjects.googleapis.com/walletobjects/v1";
  * Versão do desenho da faixa de selos. A imagem fica em cache por 1 ano (no Google e na Vercel):
  * ao mudar o visual de um tema (`faixa` em src/temas/config.ts), aumente este número.
  */
-export const VERSAO_FAIXA = 3;
+export const VERSAO_FAIXA = 4;
 
 type ContaServico = { client_email: string; private_key: string };
 
