@@ -133,25 +133,36 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
   };
 }
 
+/** Resposta do Google, para mostrar no admin quando algo falha. */
+export type ResultadoGoogle = { ok: true } | { ok: false; status: number; erro: string };
+
+function erroGoogle(status: number, dados: unknown): ResultadoGoogle {
+  const msg = (dados as { error?: { message?: string } } | undefined)?.error?.message ?? JSON.stringify(dados).slice(0, 300);
+  return { ok: false, status, erro: msg };
+}
+
 /** Cria a classe do estabelecimento se ainda não existir; senão, atualiza nome/logo/cor. */
-async function garantirClasse(d: DadosPass) {
+async function garantirClasse(d: DadosPass): Promise<ResultadoGoogle> {
   const classe = montarClasse(d);
   const r = await chamar("GET", `/loyaltyClass/${encodeURIComponent(classe.id)}`);
   if (r.status === 404) {
     const novo = await chamar("POST", "/loyaltyClass", classe);
     if (novo.status >= 300) throw new Error(`Google Wallet: classe ${novo.status} ${JSON.stringify(novo.data)}`);
-  } else if (r.status < 300) {
-    const semRevisao: Partial<typeof classe> = { ...classe };
-    delete semRevisao.reviewStatus; // a revisão só é pedida na criação
-    const r2 = await chamar("PATCH", `/loyaltyClass/${encodeURIComponent(classe.id)}`, semRevisao);
-    if (r2.status >= 300) console.error("[wallet:google] atualizar classe", r2.status, JSON.stringify(r2.data));
-  } else throw new Error(`Google Wallet: classe ${r.status}`);
+    return { ok: true };
+  }
+  if (r.status >= 300) throw new Error(`Google Wallet: classe ${r.status}`);
+  // o Google exige reviewStatus UNDER_REVIEW (ou DRAFT) também na atualização: sem ele a mudança é recusada e
+  // a cor, a logo e o nome do cartão ficavam como na criação
+  const r2 = await chamar("PATCH", `/loyaltyClass/${encodeURIComponent(classe.id)}`, classe);
+  if (r2.status < 300) return { ok: true };
+  console.error("[wallet:google] atualizar classe", r2.status, JSON.stringify(r2.data));
+  return erroGoogle(r2.status, r2.data);
 }
 
 /** Atualiza o nome, a logo, a cor e o título do cartão (classe) de um estabelecimento no Google Wallet. */
-export async function atualizarClasseGoogle(d: DadosPass) {
-  if (!googleConfigurado()) return;
-  await garantirClasse(d);
+export async function atualizarClasseGoogle(d: DadosPass): Promise<ResultadoGoogle> {
+  if (!googleConfigurado()) return { ok: false, status: 0, erro: "Google Wallet não configurado (variáveis de ambiente)." };
+  return garantirClasse(d);
 }
 
 function base64url(dados: string | Buffer) {
@@ -160,7 +171,8 @@ function base64url(dados: string | Buffer) {
 
 /** Link "Salvar no Google Wallet": JWT assinado pela conta de serviço, com o objeto completo dentro. */
 export async function linkSalvarGoogle(d: DadosPass) {
-  await garantirClasse(d);
+  const classe = await garantirClasse(d);
+  if (!classe.ok) console.error("[wallet:google] classe não atualizada", classe.status, classe.erro);
   const c = conta();
   const objeto = montarObjeto(d);
   const cabecalho = { alg: "RS256", typ: "JWT" };
@@ -179,15 +191,18 @@ export async function linkSalvarGoogle(d: DadosPass) {
 }
 
 /** Atualiza o objeto do cliente (só se ele já salvou o cartão no Google Wallet). */
-export async function atualizarObjetoGoogle(d: DadosPass) {
-  if (!d.googleObjectId) return;
+export async function atualizarObjetoGoogle(d: DadosPass): Promise<ResultadoGoogle | null> {
+  if (!d.googleObjectId) return null;
   if (!googleConfigurado()) {
     console.info(`[wallet:google] modo de teste: atualização do objeto ${d.googleObjectId} registrada`);
-    return;
+    return null;
   }
   // PUT substitui o objeto inteiro (um campo que deixou de existir também some do cartão)
   const r = await chamar("PUT", `/loyaltyObject/${encodeURIComponent(d.googleObjectId)}`, montarObjeto(d));
-  if (r.status >= 300 && r.status !== 404) console.error("[wallet:google] atualizar", r.status, JSON.stringify(r.data));
+  if (r.status < 300) return { ok: true };
+  if (r.status === 404) return null; // o cliente tirou o cartão do Wallet
+  console.error("[wallet:google] atualizar", r.status, JSON.stringify(r.data));
+  return erroGoogle(r.status, r.data);
 }
 
 /**

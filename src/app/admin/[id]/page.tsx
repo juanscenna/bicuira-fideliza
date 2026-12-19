@@ -4,9 +4,9 @@ import { BarChart3, ChevronLeft, Download, ExternalLink } from "lucide-react";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
 import { temaDo } from "@/temas/config";
-import { anonimizarCliente, criarLoginDono, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
+import { anonimizarCliente, atualizarGoogleWalletAgora, criarLoginDono, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
 import { FormEstabelecimento } from "@/components/admin/FormEstabelecimento";
-import { FormAnonimizar, FormCriarDono, FormRedefinirSenha, FormRemoverDono } from "@/components/admin/Secoes";
+import { FormAnonimizar, FormAtualizarGoogle, FormCriarDono, FormRedefinirSenha, FormRemoverDono } from "@/components/admin/Secoes";
 import { classesBotao } from "@/components/ui/Botao";
 import { qrSvg } from "@/lib/qr";
 import { SITE_URL } from "@/lib/env";
@@ -121,6 +121,15 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
         novo={false}
         urlBase={SITE_URL}
       />
+
+      <section aria-labelledby="titulo-google" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
+        <h2 id="titulo-google" className="font-display text-2xl text-restinga">Google Wallet</h2>
+        <p>
+          Salvar o estabelecimento já atualiza os cartões. Use este botão quando algo não mudar no cartão: ele atualiza agora o
+          nome, a logo, a cor e todos os cartões salvos, e mostra aqui o que o Google respondeu.
+        </p>
+        <FormAtualizarGoogle acao={atualizarGoogleWalletAgora.bind(null, id)} />
+      </section>
 
       <section aria-labelledby="titulo-lgpd" className="flex flex-col gap-4 rounded-2xl border-2 border-carvao/15 bg-white p-5">
         <h2 id="titulo-lgpd" className="font-display text-2xl text-restinga">Apagar dados de um cliente (LGPD)</h2>

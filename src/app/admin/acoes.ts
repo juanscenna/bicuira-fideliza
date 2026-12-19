@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { atualizarWalletDoEstabelecimento } from "@/lib/wallet";
+import { atualizarWalletDoEstabelecimento, sincronizarGoogleDoEstabelecimento } from "@/lib/wallet";
 import { redirect } from "next/navigation";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
@@ -295,4 +295,23 @@ export async function anonimizarCliente(estabelecimentoId: string, _a: EstadoFor
     antes: { codigo: cliente.codigo },
   });
   return { ok: true, mensagem: `Cliente ${cliente.codigo} apagado de vez.` };
+}
+
+/** Atualiza agora o Google Wallet do estabelecimento e mostra o que o Google respondeu. */
+export async function atualizarGoogleWalletAgora(estabelecimentoId: string): Promise<EstadoForm> {
+  await exigirSuperAdmin();
+  const { data: passes } = await supabaseAdmin()
+    .from("passes")
+    .select("cliente_id")
+    .eq("estabelecimento_id", estabelecimentoId)
+    .not("google_object_id", "is", null);
+  const ids = (passes ?? []).map((p) => p.cliente_id as string);
+  if (!ids.length) return { mensagem: "Nenhum cliente deste estabelecimento salvou o cartão no Google Wallet ainda." };
+  const r = await sincronizarGoogleDoEstabelecimento(ids);
+  const partes = [
+    r.classe === null ? null : r.classe.ok ? "Nome, logo e cor: atualizados." : `Nome, logo e cor: o Google recusou (${r.classe.status}): ${r.classe.erro}`,
+    `Cartões atualizados: ${r.cartoes} de ${ids.length}.`,
+    ...r.erros.map((e) => `Recusado: ${e}`),
+  ].filter(Boolean);
+  return { ok: (r.classe?.ok ?? true) && r.erros.length === 0, mensagem: partes.join(" ") };
 }
