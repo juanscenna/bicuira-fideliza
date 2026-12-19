@@ -2,7 +2,7 @@ import "server-only";
 import { avisarAparelhosApple } from "./apple";
 import { walletVisivel } from "./config";
 import { dadosPorCliente } from "./dados";
-import { atualizarClasseGoogle, atualizarObjetoGoogle } from "./google";
+import { atualizarClasseGoogle, atualizarObjetoGoogle, type ResultadoGoogle } from "./google";
 
 /**
  * Atualiza o cartão do cliente no Apple Wallet (push → o iPhone busca a versão nova)
@@ -25,4 +25,23 @@ export async function atualizarWalletDoEstabelecimento(clienteIds: string[]) {
   const d = await dadosPorCliente(clienteIds[0]);
   if (d) await atualizarClasseGoogle(d).catch((erro) => console.error("[wallet:google] classe", erro));
   for (const id of clienteIds) await atualizarWallet(id);
+}
+
+/**
+ * Atualiza agora, no Google Wallet, a classe (nome, logo, cor, título) e todos os cartões salvos de um
+ * estabelecimento, e devolve o que o Google respondeu (botão do /admin, para conferir quando algo não muda).
+ */
+export async function sincronizarGoogleDoEstabelecimento(clienteIds: string[]) {
+  if (!walletVisivel()) return { classe: { ok: false, status: 0, erro: "Wallet desligado (WALLET_ATIVO)." } as ResultadoGoogle, cartoes: 0, erros: [] as string[] };
+  const dados = (await Promise.all(clienteIds.map((id) => dadosPorCliente(id)))).filter((d) => d !== null);
+  if (!dados.length) return { classe: null, cartoes: 0, erros: [] as string[] };
+  const classe = await atualizarClasseGoogle(dados[0]).catch((e: Error) => ({ ok: false, status: 0, erro: e.message }) as ResultadoGoogle);
+  let cartoes = 0;
+  const erros: string[] = [];
+  for (const d of dados) {
+    const r = await atualizarObjetoGoogle(d).catch((e: Error) => ({ ok: false, status: 0, erro: e.message }) as ResultadoGoogle);
+    if (r?.ok) cartoes++;
+    else if (r) erros.push(`${d.codigo}: ${r.status} ${r.erro}`);
+  }
+  return { classe, cartoes, erros };
 }

@@ -112,3 +112,16 @@ export function FormAnonimizar({ acao }: { acao: Acao }) {
     </FormAcao>
   );
 }
+
+/** Botão do admin: atualiza agora o Google Wallet e mostra a resposta do Google. */
+export function FormAtualizarGoogle({ acao }: { acao: () => Promise<EstadoForm> }) {
+  return (
+    <FormAcao acao={acao}>
+      {(_estado, enviando) => (
+        <Botao type="submit" variante="secundario" disabled={enviando} className="self-start">
+          {enviando ? "Atualizando…" : "Atualizar Google Wallet agora"}
+        </Botao>
+      )}
+    </FormAcao>
+  );
+}
