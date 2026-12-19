@@ -102,7 +102,7 @@ describe("Google Wallet", () => {
     expect(c.programLogo.sourceUri.uri).toBe("https://fideliza.bicuira.com.br/restaurante-teste/icone/512");
     expect(o.classId).toBe(c.id);
     expect(o.id).toBe("3388000000012345678.cliente_11111111222243338444555555555555");
-    expect(o.loyaltyPoints.balance.string).toBe("7/10");
+    expect((o as { loyaltyPoints: { balance: { string: string } } }).loyaltyPoints.balance.string).toBe("7/10");
     expect(o.barcode).toEqual({ type: "QR_CODE", value: "K4827", alternateText: "K4827" });
     expect(o.accountName).toBe("Ana Souza");
     // nome do estabelecimento + tipo de cartão (sem repetir o nome), sem textos longos na frente (o Google corta)
@@ -154,10 +154,10 @@ describe("Wallet no modelo de pontos", () => {
     expect(verso.regras).not.toMatch(/selo/);
   });
 
-  it("Google: saldo nativo, barra de pontos como imagem e prêmios nos detalhes", async () => {
+  it("Google: saldo só na imagem (sem o campo embaixo do QR) e prêmios nos detalhes", async () => {
     const { montarClasse, montarObjeto } = await import("@/lib/wallet/google");
-    const o = montarObjeto(pontos, "1") as ReturnType<typeof montarObjeto> & { loyaltyPoints: { label: string; balance: { int?: number } } };
-    expect(o.loyaltyPoints).toEqual({ label: "Pontos", balance: { int: 142 } });
+    const o = montarObjeto(pontos, "1") as ReturnType<typeof montarObjeto> & { loyaltyPoints?: unknown };
+    expect(o.loyaltyPoints).toBeUndefined(); // o saldo fica só na imagem de destaque
     expect(o.heroImage.sourceUri.uri).toMatch(/\/api\/wallet\/pontos\/restaurante-teste\/142\.png\?v=/);
     const modulos = Object.fromEntries(o.textModulesData.map((t) => [t.id, t.body]));
     expect(modulos.recompensa).toBe("Faltam 58 para Sobremesa");

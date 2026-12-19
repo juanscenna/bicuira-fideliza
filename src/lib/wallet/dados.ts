@@ -75,7 +75,7 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
     slug: e.slug,
     estabelecimento: e.nome,
     logoUrl: TEMAS[temaDo(e.slug)].logoUrl,
-    corPrimaria: TEMAS[temaDo(e.slug)].cor_primaria,
+    corPrimaria: TEMAS[temaDo(e.slug)].corWallet ?? TEMAS[temaDo(e.slug)].cor_primaria,
     corSecundaria: TEMAS[temaDo(e.slug)].cor_secundaria,
     nome: linha.nome,
     codigo: linha.codigo,

@@ -14,6 +14,8 @@ export type IdTema = "basico" | "rosa-norte" | "sonhos-do-rosa" | "dom-cafe";
 export type ConfigTema = {
   /** cor de fundo do cartão / cabeçalho (também usada no Wallet e no ícone) */
   cor_primaria: string;
+  /** fundo do cartão no Apple/Google Wallet, quando precisa ser diferente de `cor_primaria` (ex.: mais escuro para a logo e o texto aparecerem) */
+  corWallet?: string;
   /** cor de apoio (faixa de carimbos no Wallet) */
   cor_secundaria: string;
   /** logo pública (arquivo em /public/temas/<id>/...), ou null para usar a inicial do nome */
@@ -31,7 +33,14 @@ export type ConfigTema = {
    * logo centralizada sobre `cor_primaria`. `escala`: quanto da largura a logo ocupa (logo redonda: 1;
    * logo larga: ~0.75 para nada encostar na borda do círculo).
    */
-  logoWallet?: { escala: number; fundo?: string; /** versão da logo só para o círculo do Wallet (ex.: empilhada); sem ela, usa `logoUrl` */ arquivo?: string };
+  logoWallet?: {
+    escala: number;
+    fundo?: string;
+    /** versão da logo só para o círculo do Wallet (ex.: empilhada); sem ela, usa `logoUrl` */
+    arquivo?: string;
+    /** altura (0 a 1) do centro visual da logo, que vai no centro do círculo. Logo com a parte larga embaixo: > 0.5 */
+    centroY?: number;
+  };
   /**
    * OBRIGATÓRIO: visual da faixa de selos do Google Wallet (imagem de destaque), copiado do cartão web
    * do tema (mesmo fundo, mesmas cores do número, dos selos e da pílula "Faltam X"). Ver docs/ONBOARDING-ESTABELECIMENTO.md.
@@ -120,11 +129,14 @@ export const TEMAS: Record<IdTema, ConfigTema> = {
   },
   // Dom – Casa da arte e café (Praia do Rosa) — manual da marca: creme, oliva, terracota e lilás.
   // Texto pequeno e botões nas versões escuras (oliva #5C5D33, terracota #7E4F35, café #3B2A1E): ver dom-cafe/estilo.ts
-  "dom-cafe": { cor_primaria: "#A4A579", cor_secundaria: "#A0694A", logoUrl: `${SITE_URL}/temas/dom-cafe/logo.png`, favicon: "/temas/dom-cafe/logo-256.png",
+  "dom-cafe": { cor_primaria: "#A4A579", cor_secundaria: "#A0694A",
+    // no Wallet, oliva escuro: texto branco 6,8:1 e logo creme 5,7:1 (sobre o oliva claro ficavam 2,6:1 e 2,1:1)
+    corWallet: "#5C5D33", logoUrl: `${SITE_URL}/temas/dom-cafe/logo.png`, favicon: "/temas/dom-cafe/logo-256.png",
     badge: "/temas/dom-cafe/badge.png",
     wallet: { instagram: "dompraiadorosa" },
-    // no círculo do Wallet: xícara + "DOM" empilhados (a logo larga fica pequena demais), creme sobre o oliva
-    logoWallet: { escala: 0.62, arquivo: "/temas/dom-cafe/logo-wallet.png" },
+    // no círculo do Wallet: xícara + "DOM" empilhados (a logo larga fica pequena demais), creme sobre o oliva escuro,
+    // no maior tamanho em que o "DOM" (parte larga, embaixo) não é cortado pelo círculo
+    logoWallet: { escala: 0.755, centroY: 0.609, fundo: "#5C5D33", arquivo: "/temas/dom-cafe/logo-wallet.png" },
     logoCartaoPontos: "/temas/dom-cafe/logo-cafe.png",
     // igual ao cartão de pontos web: creme, barra oliva, número terracota, pílula oliva escuro
     faixa: {

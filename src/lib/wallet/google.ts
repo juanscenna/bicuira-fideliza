@@ -14,7 +14,7 @@ const API = "https://walletobjects.googleapis.com/walletobjects/v1";
  * Versão do desenho da faixa de selos. A imagem fica em cache por 1 ano (no Google e na Vercel):
  * ao mudar o visual de um tema (`faixa` em src/temas/config.ts), aumente este número.
  */
-export const VERSAO_FAIXA = 4;
+export const VERSAO_FAIXA = 5;
 
 type ContaServico = { client_email: string; private_key: string };
 
@@ -95,7 +95,7 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
     // na frente só valores curtos (o Google corta textos longos); quanto falta e a recompensa vão na faixa de selos
     ...(d.modelo === "pontos"
       ? {
-          loyaltyPoints: { label: "Pontos", balance: { int: d.saldo } },
+          // sem o saldo nativo do Google (aparecia pequeno embaixo do QR): o saldo fica só na imagem, em destaque
           // faixa vira a barra até o próximo prêmio (/api/wallet/pontos); a URL muda a cada saldo e a cada mudança na escada
           heroImage: {
             sourceUri: { uri: `${SITE_URL}/api/wallet/pontos/${d.slug}/${d.saldo}.png?v=${VERSAO_FAIXA}-${assinaturaPremios(d)}` },
