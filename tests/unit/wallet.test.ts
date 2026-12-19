@@ -105,9 +105,9 @@ describe("Google Wallet", () => {
     expect(o.loyaltyPoints.balance.string).toBe("7/10");
     expect(o.barcode).toEqual({ type: "QR_CODE", value: "K4827", alternateText: "K4827" });
     expect(o.accountName).toBe("Ana Souza");
-    // nome do estabelecimento como título, sem textos longos na frente (o Google corta)
+    // nome do estabelecimento + tipo de cartão (sem repetir o nome), sem textos longos na frente (o Google corta)
     expect(c.issuerName).toBe("Restaurante Teste");
-    expect(c.programName).toBe("Restaurante Teste");
+    expect(c.programName).toBe("Cartão fidelidade");
     expect(o.textModulesData.find((t) => t.id === "recompensa")!.body).toBe("Faltam 3 para 1 prato");
     expect(o.heroImage.sourceUri.uri).toMatch(/\/api\/wallet\/selos\/restaurante-teste\/7-10-morador\.png\?v=\d+$/);
   });
@@ -155,13 +155,26 @@ describe("Wallet no modelo de pontos", () => {
   });
 
   it("Google: saldo nativo, barra de pontos como imagem e prêmios nos detalhes", async () => {
-    const { montarObjeto } = await import("@/lib/wallet/google");
+    const { montarClasse, montarObjeto } = await import("@/lib/wallet/google");
     const o = montarObjeto(pontos, "1") as ReturnType<typeof montarObjeto> & { loyaltyPoints: { label: string; balance: { int?: number } } };
     expect(o.loyaltyPoints).toEqual({ label: "Pontos", balance: { int: 142 } });
     expect(o.heroImage.sourceUri.uri).toMatch(/\/api\/wallet\/pontos\/restaurante-teste\/142\.png\?v=/);
     const modulos = Object.fromEntries(o.textModulesData.map((t) => [t.id, t.body]));
     expect(modulos.recompensa).toBe("Faltam 58 para Sobremesa");
-    expect(modulos.premios).toMatch(/Refri/);
+    // um bloco por prêmio, para todos aparecerem sem abrir
+    const premios = o.textModulesData.filter((t) => t.id.startsWith("premio_")).map((t) => [t.header, t.body]);
+    expect(premios).toEqual([["100 pontos", "Refri"], ["200 pontos", "Sobremesa"], ["1.000 pontos", "Prato"]]);
+    expect(montarClasse(pontos, "1").programName).toBe("Cartão de pontos");
+  });
+
+  it("Google: escada longa não passa de 10 blocos (o resto vai junto no último)", async () => {
+    const { montarObjeto } = await import("@/lib/wallet/google");
+    const muitos = Array.from({ length: 12 }, (_, i) => ({ id: String(i), nome: `Prêmio ${i + 1}`, pontos: (i + 1) * 100 }));
+    const o = montarObjeto({ ...pontos, premios: muitos, mensagem: "Oi" }, "1");
+    expect(o.textModulesData).toHaveLength(10);
+    const mais = o.textModulesData.find((t) => t.id === "premios_mais")!;
+    expect(mais.body.split("\n")).toHaveLength(12 - 5);
+    expect(mais.body).toMatch(/1\.200 pontos: Prêmio 12$/);
   });
 
   it("a imagem muda quando a escada de prêmios muda", async () => {
