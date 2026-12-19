@@ -43,6 +43,7 @@ Um cliente (restaurante) pediu **pontos em vez de cartão de selos**: R$ 1 = 1 p
 Em `comercial/apresentacao/` (ver o `LEIA-ME.md` de lá):
 - **Geral**: `apresentacao-tela.html` → `Bicuira-Fideliza-Apresentacao.pdf` (21 slides, três modelos nos slides 6 a 10).
 - **Cafés e padarias**: `apresentacao-cafe.html` → `Bicuira-Fideliza-Cafes-e-Padarias.pdf`.
+- **Barbearias e salões de beleza**: `apresentacao-barbearia.html` → `Bicuira-Fideliza-Barbearias-e-Saloes.pdf` (dez/2026).
 - Sem selo "Produto em desenvolvimento" (decisão do Juan). Cartões de pontos/cashback/café são **ilustração**, marcados como tal; o único case real é a **Pousada Sonhos do Rosa**.
 - Pendências: confirmar se o Google Wallet já foi liberado (hoje há nota "após a aprovação do Google e da Apple"); confirmar a frase "Estamos buscando … para fechar este piloto".
 - O Juan vai apagar as apresentações do site (`site-bicuira`); a página `/fideliza` do site ainda mostra "em desenvolvimento".

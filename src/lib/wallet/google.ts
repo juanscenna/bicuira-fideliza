@@ -44,15 +44,36 @@ function assinaturaPremios(d: Pick<DadosPass, "premios">) {
   return h.toString(36);
 }
 
+/** O Google mostra no máximo 10 blocos de texto do objeto. */
+const MAX_MODULOS = 10;
+
+/**
+ * Escada de prêmios nos detalhes: um bloco por prêmio ("50 pontos" / "Cappuccino"), para todos aparecerem sem
+ * precisar abrir (o Google recolhe blocos com várias linhas). `outros` = blocos que já ocupam espaço; se não
+ * couber um por prêmio, os que sobram vão juntos no último bloco.
+ */
+export function modulosPremios(d: Pick<DadosPass, "premios">, outros: number) {
+  const vagas = MAX_MODULOS - outros;
+  if (!d.premios.length) return [{ id: "premios", header: "Prêmios", body: listaPremios(d) }];
+  const linha = (p: DadosPass["premios"][number]) => ({ header: `${p.pontos.toLocaleString("pt-BR")} pontos`, body: p.nome });
+  const cabem = d.premios.length <= vagas ? d.premios : d.premios.slice(0, vagas - 1);
+  const resto = d.premios.slice(cabem.length);
+  return [
+    ...cabem.map((p, i) => ({ id: `premio_${i + 1}`, ...linha(p) })),
+    ...(resto.length ? [{ id: "premios_mais", header: "Mais prêmios", body: listaPremios({ premios: resto }) }] : []),
+  ];
+}
+
 /** Loyalty Class: uma por estabelecimento (nome, logo e cor). */
 export function montarClasse(d: DadosPass, issuer = emissor()) {
   // logo quadrada, centralizada para o recorte em círculo do Google (sem logo: ícone gerado com a inicial)
   const logo = d.logoUrl ? `${SITE_URL}/api/wallet/logo/${d.slug}.png?v=${VERSAO_FAIXA}` : `${SITE_URL}/${d.slug}/icone/512`;
   return {
     id: idClasse(d.estabelecimentoId, issuer),
-    // o cartão se apresenta só com o nome do estabelecimento (textos longos são cortados pelo Google)
+    // o Google mostra os dois no topo: nome do estabelecimento + tipo de cartão (curto, para não ser cortado e
+    // não repetir o nome duas vezes)
     issuerName: d.estabelecimento,
-    programName: d.estabelecimento,
+    programName: d.modelo === "pontos" ? "Cartão de pontos" : "Cartão fidelidade",
     programLogo: { sourceUri: { uri: logo }, contentDescription: { defaultValue: { language: "pt-BR", value: d.estabelecimento } } },
     hexBackgroundColor: d.corPrimaria,
     reviewStatus: "UNDER_REVIEW",
@@ -96,7 +117,7 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
       ...(d.mensagem ? [{ id: "recado", header: `Recado · ${d.estabelecimento}`, body: d.mensagem }] : []),
       // texto completo, sem cortes, nos detalhes
       { id: "recompensa", header: d.modelo === "pontos" ? "Próximo prêmio" : "Sua recompensa", body: statusRecompensa(d) },
-      ...(d.modelo === "pontos" ? [{ id: "premios", header: "Prêmios", body: listaPremios(d) }] : []),
+      ...(d.modelo === "pontos" ? modulosPremios(d, d.mensagem ? 4 : 3) : []),
       { id: "regras", header: "Como funciona", body: regras(d) },
       { id: "bicuira", header: "Tecnologia", body: "por Bicuíra Digital" },
     ],

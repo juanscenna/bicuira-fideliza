@@ -31,6 +31,7 @@
 - [ ] QR testado no celular
 - [x] Tema próprio (código; aguardando aprovação dos prints)
 - [ ] Conferir a faixa do Google Wallet (`/api/wallet/pontos/domcafe/74.png`)
+- [ ] No admin (conferido no Google Wallet em 19/12/2026): nome com acento ("Dom - Casa da arte e café"), prêmios de 300 e 1000 pontos (só 50 e 100 aparecem) e grafia "Cappuccino"
 - [ ] Conferência final
 - [ ] Placa 10x15 impressa
 - [ ] Mensagem de WhatsApp enviada
