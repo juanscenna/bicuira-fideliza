@@ -95,7 +95,7 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
     // na frente só valores curtos (o Google corta textos longos); quanto falta e a recompensa vão na faixa de selos
     ...(d.modelo === "pontos"
       ? {
-          loyaltyPoints: { label: "Pontos", balance: { int: d.saldo } },
+          // sem o saldo nativo do Google (aparecia pequeno embaixo do QR): o saldo fica só na imagem, em destaque
           // faixa vira a barra até o próximo prêmio (/api/wallet/pontos); a URL muda a cada saldo e a cada mudança na escada
           heroImage: {
             sourceUri: { uri: `${SITE_URL}/api/wallet/pontos/${d.slug}/${d.saldo}.png?v=${VERSAO_FAIXA}-${assinaturaPremios(d)}` },
