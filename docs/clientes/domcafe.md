@@ -12,26 +12,28 @@
 
 ## Regras do cartão (pontos)
 - Pontos por R$ 1: **a definir** (o cartão usa o valor do admin; com 1 ponto/R$ o cappuccino sai a cada R$ 50, retorno bem acima dos 3–5%)
-- Gasto mínimo: **a definir**
-- Prêmios (Aliane, 15/12/2026): 50 = 1 cappuccino · 100 = Combo torta + café · 300 = Sanduba caprese + torta + café · 1000 = Ecobag + um combo
+- Gasto mínimo: não tem (Juan, 19/12/2026)
+- Prêmios (enviados pela Aliane, 15/12/2026): 50 = 1 cappuccino · 100 = Combo torta + café · 300 = Sanduba caprese + torta + café · 1000 = Ecobag + um combo
   - A mesma lista está em `src/temas/dom-cafe/estilo.ts` (cartão de demonstração do cadastro): mudar nos dois lugares.
-- Cartões de pousada: cashback de 10% do consumo dos hóspedes
+- Cartões de pousada: cashback de 10% do consumo dos hóspedes (configurado no admin; os novos cartões de pousada ficam com eles)
 
 ## Cobrança
 - 1,5% do consumo registrado no cartão (padrão do admin)
-- Implantação / mensalidade: a definir com o Juan
+- Mensalidade: R$ 39,90 + 1,5% do consumo registrado no cartão (Juan, 19/12/2026)
+- Implantação: a definir
 
 ## Divulgação
 - Público, lista de envio, frase da placa, case no site: a definir
 
 ## Status
 - [x] Estabelecimento criado (/admin)
-- [ ] Prêmios e percentual de pousada no admin
-- [ ] Login do caixa criado
+- [x] Prêmios e percentual de pousada no admin
+- [x] Login do caixa criado
 - [ ] QR testado no celular
-- [x] Tema próprio (código; aguardando aprovação dos prints)
+- [x] Tema próprio (prints aprovados)
 - [ ] Conferir a faixa do Google Wallet (`/api/wallet/pontos/domcafe/74.png`)
-- [ ] No admin (conferido no Google Wallet em 19/12/2026): nome com acento ("Dom - Casa da arte e café"), prêmios de 300 e 1000 pontos (só 50 e 100 aparecem) e grafia "Cappuccino"
+- [x] No admin: prêmios de 300 e 1000 pontos e grafia "Cappuccino"
+- [ ] No admin: nome com acento ("Dom - Casa da arte e café") — Juan fazendo em 19/12/2026
 - [ ] Conferência final
 - [ ] Placa 10x15 impressa
 - [ ] Mensagem de WhatsApp enviada
