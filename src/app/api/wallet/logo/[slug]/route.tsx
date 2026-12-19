@@ -22,12 +22,16 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/l
   // cabe num quadrado de LADO × escala, mantendo a proporção
   const max = LADO * escala;
   const fator = Math.min(max / largura, max / altura);
+  const w = Math.round(largura * fator);
+  const h = Math.round(altura * fator);
+  // o centro visual da logo (centroY) vai no centro do círculo
+  const topo = Math.round(LADO / 2 - h * (tema.logoWallet?.centroY ?? 0.5));
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: tema.logoWallet?.fundo ?? tema.cor_primaria }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: tema.logoWallet?.fundo ?? tema.corWallet ?? tema.cor_primaria }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`data:image/png;base64,${dados.toString("base64")}`} alt="" width={Math.round(largura * fator)} height={Math.round(altura * fator)} />
+        <img src={`data:image/png;base64,${dados.toString("base64")}`} alt="" width={w} height={h} style={{ position: "absolute", left: Math.round((LADO - w) / 2), top: topo }} />
       </div>
     ),
     { width: LADO, height: LADO, headers: { "Cache-Control": "public, max-age=31536000, immutable" } },

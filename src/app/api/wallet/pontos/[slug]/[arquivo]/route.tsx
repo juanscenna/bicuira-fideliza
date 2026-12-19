@@ -6,7 +6,7 @@ import { situacaoPontos } from "@/lib/dominio/pontos";
 
 const LARGURA = 1032; // largura recomendada pelo Google para a imagem de destaque (a altura acompanha a escada)
 const BARRA = 10;
-const TOPO = 330; // saldo, barra e pílula
+const TOPO = 372; // saldo, barra e pílula
 const LINHA = 92; // cada prêmio da escada
 const ESPACO = 14;
 const MAX_LINHAS = 8; // acima disso, a última linha vira "+ N prêmios"
@@ -46,9 +46,9 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/p
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", fontFamily: "Montserrat", background: f.fundo }}>
         <div style={{ display: "flex", height: BARRA, width: "100%", background: f.barra }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 24, padding: "36px 48px 0" }}>
-          <div style={{ display: "flex", alignItems: "flex-end", gap: 14, color: f.numero, fontSize: 112, fontWeight: 900, lineHeight: 1 }}>
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 14, color: f.numero, fontSize: 150, fontWeight: 900, lineHeight: 1 }}>
             {saldo.toLocaleString("pt-BR")}
-            <span style={{ fontSize: 40, color: f.numeroMeta, marginBottom: 12 }}>{saldo === 1 ? "ponto" : "pontos"}</span>
+            <span style={{ fontSize: 52, color: f.numeroMeta, marginBottom: 16 }}>{saldo === 1 ? "ponto" : "pontos"}</span>
           </div>
           <div style={{ display: "flex", height: 30, borderRadius: 999, background: trilho, overflow: "hidden" }}>
             <div style={{ display: "flex", height: "100%", width: `${Math.max(Math.round(s.progresso * 100), 3)}%`, borderRadius: 999, background: f.pilula }} />
