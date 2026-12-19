@@ -11,6 +11,8 @@ export type DadosPass = {
   estabelecimento: string;
   logoUrl: string | null;
   corPrimaria: string;
+  /** título do cartão no Google Wallet definido no tema (opcional) */
+  tituloWallet?: string;
   corSecundaria: string;
   nome: string;
   codigo: string;
@@ -76,6 +78,7 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
     estabelecimento: e.nome,
     logoUrl: TEMAS[temaDo(e.slug)].logoUrl,
     corPrimaria: TEMAS[temaDo(e.slug)].corWallet ?? TEMAS[temaDo(e.slug)].cor_primaria,
+    tituloWallet: TEMAS[temaDo(e.slug)].tituloWallet,
     corSecundaria: TEMAS[temaDo(e.slug)].cor_secundaria,
     nome: linha.nome,
     codigo: linha.codigo,

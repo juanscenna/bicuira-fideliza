@@ -16,6 +16,8 @@ export type ConfigTema = {
   cor_primaria: string;
   /** fundo do cartão no Apple/Google Wallet, quando precisa ser diferente de `cor_primaria` (ex.: mais escuro para a logo e o texto aparecerem) */
   corWallet?: string;
+  /** título do cartão no Google Wallet, no lugar de "Cartão de pontos"/"Cartão fidelidade" */
+  tituloWallet?: string;
   /** cor de apoio (faixa de carimbos no Wallet) */
   cor_secundaria: string;
   /** logo pública (arquivo em /public/temas/<id>/...), ou null para usar a inicial do nome */
@@ -131,7 +133,7 @@ export const TEMAS: Record<IdTema, ConfigTema> = {
   // Texto pequeno e botões nas versões escuras (oliva #5C5D33, terracota #7E4F35, café #3B2A1E): ver dom-cafe/estilo.ts
   "dom-cafe": { cor_primaria: "#A4A579", cor_secundaria: "#A0694A",
     // no Wallet, oliva escuro: texto branco 6,8:1 e logo creme 5,7:1 (sobre o oliva claro ficavam 2,6:1 e 2,1:1)
-    corWallet: "#5C5D33", logoUrl: `${SITE_URL}/temas/dom-cafe/logo.png`, favicon: "/temas/dom-cafe/logo-256.png",
+    corWallet: "#5C5D33", tituloWallet: "Dom Café", logoUrl: `${SITE_URL}/temas/dom-cafe/logo.png`, favicon: "/temas/dom-cafe/logo-256.png",
     badge: "/temas/dom-cafe/badge.png",
     wallet: { instagram: "dompraiadorosa" },
     // no círculo do Wallet: xícara + "DOM" empilhados (a logo larga fica pequena demais), creme sobre o oliva escuro,
