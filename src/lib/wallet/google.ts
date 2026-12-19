@@ -151,9 +151,9 @@ async function garantirClasse(d: DadosPass): Promise<ResultadoGoogle> {
     return { ok: true };
   }
   if (r.status >= 300) throw new Error(`Google Wallet: classe ${r.status}`);
-  const semRevisao: Partial<typeof classe> = { ...classe };
-  delete semRevisao.reviewStatus; // a revisão só é pedida na criação
-  const r2 = await chamar("PATCH", `/loyaltyClass/${encodeURIComponent(classe.id)}`, semRevisao);
+  // o Google exige reviewStatus UNDER_REVIEW (ou DRAFT) também na atualização: sem ele a mudança é recusada e
+  // a cor, a logo e o nome do cartão ficavam como na criação
+  const r2 = await chamar("PATCH", `/loyaltyClass/${encodeURIComponent(classe.id)}`, classe);
   if (r2.status < 300) return { ok: true };
   console.error("[wallet:google] atualizar classe", r2.status, JSON.stringify(r2.data));
   return erroGoogle(r2.status, r2.data);
