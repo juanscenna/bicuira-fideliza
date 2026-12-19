@@ -91,7 +91,9 @@ export async function enviarMensagens(p: Pedido): Promise<Resumo> {
     await admin.from("envios").insert({ ...base, status: "enviado", canais });
     resumo.enviados++;
     tokens.push(c.token_cartao);
-    paraWallet.push({ clienteId: c.id, texto, notificarGoogle: decisao.notificarGoogle });
+    // sem aviso em dobro: quem tem a notificação do site (com o texto inteiro) recebe só ela;
+    // no Google Wallet a mensagem entra no cartão sem tocar
+    paraWallet.push({ clienteId: c.id, texto, notificarGoogle: decisao.notificarGoogle && !comPush.has(c.id) });
     if (comPush.has(c.id) && estab) paraPush.push({ clienteId: c.id, texto, url: `${SITE_URL}/${estab.slug}/cartao/${c.token_cartao}` });
   }
 

@@ -11,7 +11,7 @@ const FOTO = "/temas/sonhos-do-rosa";
  * Página do cartão da Pousada Sonhos do Rosa: mesmo layout da página de cadastro
  * (foto da praia, etiqueta, faixa areia), com o cartão de verdade no centro.
  */
-export function PaginaCartaoSonhosDoRosa({ estab, primeiroNome, status, wallet, cartao, guardar, regras, privacidadeHref, outroCartaoHref }: PropsPaginaCartao) {
+export function PaginaCartaoSonhosDoRosa({ estab, primeiroNome, status, wallet, cartao, avisos, guardar, regras, privacidadeHref, outroCartaoHref }: PropsPaginaCartao) {
   const cores = {
     "--estab-primaria": SONHOS.sol,
     "--estab-texto-primaria": "#FFFFFF",
@@ -91,6 +91,8 @@ export function PaginaCartaoSonhosDoRosa({ estab, primeiroNome, status, wallet, 
           <div aria-hidden className="absolute -right-10 bottom-10 size-48 -z-10 bg-[radial-gradient(closest-side,rgba(6,93,160,0.14),transparent)] motion-safe:animate-[pulsar_4s_ease-in-out_infinite_1s]" />
           {cartao}
         </section>
+
+        {avisos}
 
         {status ? null : wallet}
 

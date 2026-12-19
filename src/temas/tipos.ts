@@ -40,7 +40,12 @@ export type PropsPaginaCartao = {
    * Nunca no fim da página.
    */
   wallet: React.ReactNode;
-  /** avisos, novidades, "salvar na tela inicial" e "seus dados" */
+  /**
+   * OBRIGATÓRIO em todo tema: faixa "Receber avisos" (null sem web push). Fica LOGO ABAIXO do cartão,
+   * antes de tudo: é o que mais aumenta a quantidade de clientes avisados.
+   */
+  avisos: React.ReactNode;
+  /** novidades, "salvar na tela inicial" e "seus dados" */
   guardar: React.ReactNode;
   /** `pontos`: o estabelecimento usa pontos (a página mostra as regras de pontos no lugar das de selos) */
   regras: {

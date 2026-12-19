@@ -193,7 +193,7 @@ export function FormCadastro({ acao, slug, perguntarPlano, textoConsentimento, t
           </p>
         ) : avisos ? (
           <p className="text-center text-sm text-neutral-700">
-            Seu celular vai perguntar se pode mostrar os avisos do cartão. Toque em <strong>Permitir</strong>. Dá para desligar quando quiser.
+            Em seguida o celular pergunta se pode te avisar quando liberar um prêmio. Toque em <strong>Permitir</strong>.
           </p>
         ) : null}
       </div>

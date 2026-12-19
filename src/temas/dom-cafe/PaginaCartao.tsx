@@ -8,7 +8,7 @@ import { Etiqueta, FaixaPadrao, Padrao } from "./Pecas";
 const TITULO = "font-[family-name:var(--fonte-dom-titulo)] font-bold tracking-tight";
 
 /** Página do cartão da Dom: mesma abertura do cadastro (fachada + logo), cartão real no centro. */
-export function PaginaCartaoDom({ estab, primeiroNome, status, wallet, cartao, guardar, regras, privacidadeHref, outroCartaoHref }: PropsPaginaCartao) {
+export function PaginaCartaoDom({ estab, primeiroNome, status, wallet, cartao, avisos, guardar, regras, privacidadeHref, outroCartaoHref }: PropsPaginaCartao) {
   const cores = {
     "--estab-primaria": DOM.olivaEscuro,
     "--estab-texto-primaria": DOM.creme,
@@ -85,6 +85,8 @@ export function PaginaCartaoDom({ estab, primeiroNome, status, wallet, cartao, g
           <div aria-hidden className="absolute inset-0 -z-10 translate-x-2 translate-y-3 rotate-2 rounded-3xl bg-[#B491A9]" />
           <div className="mx-auto max-w-[380px] rounded-3xl shadow-[0_0_0_1px_#E3D6BC,0_24px_50px_-28px_rgba(59,42,30,0.7)]">{cartao}</div>
         </section>
+
+        {avisos}
 
         {status ? null : wallet}
 

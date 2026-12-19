@@ -64,6 +64,8 @@ export default async function PaginaCartao({ params, searchParams }: P) {
   const pontos = cartao.modelo === "pontos";
   const visualPontos = { faixa: TEMAS[estab.tema].faixa, texto: textoSobre(TEMAS[estab.tema].cor_primaria), logo: TEMAS[estab.tema].logoCartaoPontos };
   const porReal = pontos ? await pontosPorReal(estab.id) : 1;
+  // a faixa de avisos pergunta pelo que o cliente ganha com ela
+  const tituloAvisos = pontos ? "Quer saber quando liberar um prêmio?" : "Quer saber quando sua recompensa estiver pronta?";
 
   // Tema com página do cartão própria (ex.: Rosa Norte)
   const PaginaDoTema = PAGINAS_CARTAO[estab.tema];
@@ -89,16 +91,19 @@ export default async function PaginaCartao({ params, searchParams }: P) {
             classes={{ mensagem: c.mensagem, aviso: c.aviso }}
           />
         }
+        avisos={
+          chavePush ? (
+            <AtivarAvisos
+              token={token}
+              slug={slug}
+              chavePublica={chavePush}
+              titulo={tituloAvisos}
+              classes={{ caixa: c.caixa, botao: c.botao, texto: c.texto }}
+            />
+          ) : null
+        }
         guardar={
           <div className="flex flex-col gap-3">
-            {chavePush ? (
-              <AtivarAvisos
-                token={token}
-                slug={slug}
-                chavePublica={chavePush}
-                classes={{ caixa: c.caixa, botao: c.botao, texto: c.texto }}
-              />
-            ) : null}
             <PreferenciaNovidades
               inicial={novidades}
               nomeEstabelecimento={estab.nome}
@@ -156,13 +161,14 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           visualPontos={visualPontos}
         />
 
+        {chavePush ? <AtivarAvisos token={token} slug={slug} chavePublica={chavePush} titulo={tituloAvisos} /> : null}
+
         {walletAcima ? null : wallet}
 
         <section aria-labelledby="titulo-wallet" className="flex flex-col gap-3">
           <h2 id="titulo-wallet" className="text-xl font-bold">
             Guarde no celular
           </h2>
-          {chavePush ? <AtivarAvisos token={token} slug={slug} chavePublica={chavePush} /> : null}
           {novo ? null : <PreferenciaNovidades inicial={novidades} nomeEstabelecimento={estab.nome} acao={acaoNovidades} />}
           <SalvarNaTelaInicial />
         </section>

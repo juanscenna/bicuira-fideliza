@@ -5,6 +5,9 @@ import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
 import { diasAtras } from "@/lib/dominio/datas";
+import { alcanceAvisos } from "@/lib/alcance-avisos";
+import { walletVisivel } from "@/lib/wallet/config";
+import { BellRing } from "lucide-react";
 import { ConsumoDados, SelosDados, type ConsumoMes, type SelosMes } from "@/components/painel/SelosDados";
 
 type M = {
@@ -39,7 +42,8 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
   let consultaSelos = supabase.from("selos_dados").select("delta").eq("estabelecimento_id", estabelecimento.id);
   if (desde) consultaSelos = consultaSelos.gte("criado_em", desde);
   const pontos = estabelecimento.modelo === "pontos";
-  const [planosAtivos, consumo, config, selos, selosPeriodo, ...resultados] = await Promise.all([
+  const [alcance, planosAtivos, consumo, config, selos, selosPeriodo, ...resultados] = await Promise.all([
+    alcanceAvisos(estabelecimento.id),
     supabase.from("planos").select("tipo").eq("ativo", true),
     pontos ? supabase.rpc("consumo_por_mes", { p_estab: estabelecimento.id, p_meses: 6 }) : null,
     pontos ? supabase.from("estabelecimentos").select("percentual_consumo").eq("id", estabelecimento.id).maybeSingle() : null,
@@ -107,6 +111,25 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
           explicacao={t("Selos ganhos pelos clientes no mês (visitas e +1 manual), já descontados os desfeitos e removidos. Base da cobrança mensal.")}
         />
       )}
+
+      <section aria-labelledby="titulo-alcance" className="flex flex-col gap-2 rounded-2xl bg-white p-5">
+        <h2 id="titulo-alcance" className="flex items-center gap-2 font-semibold text-restinga">
+          <BellRing aria-hidden className="size-5 shrink-0" /> Clientes que recebem avisos no celular (agora)
+        </h2>
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-display text-4xl leading-tight text-carvao tabular-nums">{pct(alcance.comAvisos, alcance.clientes)}</span>
+          <span className="text-carvao/80 tabular-nums">
+            {alcance.comAvisos} de {alcance.clientes} {alcance.clientes === 1 ? "cliente" : "clientes"}
+          </span>
+        </p>
+        <p className="text-sm text-carvao/80">
+          Permitiram as notificações: {alcance.push}
+          {alcance.apple > 0 ? ` · Apple Wallet: ${alcance.apple}` : ""}
+          {walletVisivel() && alcance.googleAbertos > 0
+            ? `. Abriram o Google Wallet: ${alcance.googleAbertos} (o Google não informa quantos salvaram).`
+            : "."}
+        </p>
+      </section>
 
       <div className="flex flex-col gap-3">
         <Segmentado rotulo="Período" itens={PERIODOS} atual={periodo} href={(k) => link({ periodo: k })} />
