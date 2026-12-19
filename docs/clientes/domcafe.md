@@ -33,7 +33,7 @@
 - [x] Tema próprio (prints aprovados)
 - [ ] Conferir a faixa do Google Wallet (`/api/wallet/pontos/domcafe/74.png`)
 - [x] No admin: prêmios de 300 e 1000 pontos e grafia "Cappuccino"
-- [ ] No admin: nome com acento ("Dom - Casa da arte e café") — Juan fazendo em 19/12/2026
+- [x] No admin: nome com acento ("Dom - Casa da arte e café"), conferido no cadastro em 19/12/2026
 - [ ] Conferência final
 - [ ] Placa 10x15 impressa
 - [ ] Mensagem de WhatsApp enviada
