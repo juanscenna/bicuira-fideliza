@@ -8,6 +8,13 @@ export type SelosMes = { mes: string; selos: number };
 const nomeMes = (mes: string) =>
   new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${mes}T12:00:00Z`));
 
+/** Mês curto para as tabelas, sem quebrar linha no celular: "Nov 2026" */
+const mesCurto = (mes: string) => {
+  const d = new Date(`${mes}T12:00:00Z`);
+  const nome = new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" }).format(d).replace(".", "");
+  return `${nome.charAt(0).toUpperCase()}${nome.slice(1)} ${d.getUTCFullYear()}`;
+};
+
 export function SelosDados({ meses, explicacao }: { meses: SelosMes[]; explicacao: string }) {
   const [atual, ...anteriores] = meses;
   if (!atual) return null;
@@ -37,7 +44,9 @@ export function SelosDados({ meses, explicacao }: { meses: SelosMes[]; explicaca
           <tbody>
             {anteriores.map((m) => (
               <tr key={m.mes} className="border-b border-carvao/5 last:border-0">
-                <th scope="row" className="py-2 font-normal first-letter:uppercase">{nomeMes(m.mes)}</th>
+                <th scope="row" className="py-2 font-normal whitespace-nowrap">
+                  <abbr title={nomeMes(m.mes)} className="no-underline">{mesCurto(m.mes)}</abbr>
+                </th>
                 <td className="py-2 text-right font-semibold tabular-nums">{m.selos}</td>
               </tr>
             ))}
@@ -90,7 +99,9 @@ export function ConsumoDados({ meses, percentual, explicacao }: { meses: Consumo
           <tbody>
             {anteriores.map((m) => (
               <tr key={m.mes} className="border-b border-carvao/5 last:border-0">
-                <th scope="row" className="py-2 font-normal first-letter:uppercase">{nomeMes(m.mes)}</th>
+                <th scope="row" className="py-2 font-normal whitespace-nowrap">
+                  <abbr title={nomeMes(m.mes)} className="no-underline">{mesCurto(m.mes)}</abbr>
+                </th>
                 <td className="py-2 pl-3 text-right font-semibold whitespace-nowrap tabular-nums">{formatarReais(gasto(m))}</td>
                 <td className="py-2 pl-3 text-right text-sm whitespace-nowrap text-carvao/80 tabular-nums">
                   {formatarReais(percentualDe(gasto(m), percentual))}

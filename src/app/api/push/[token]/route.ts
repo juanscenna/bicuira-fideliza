@@ -1,15 +1,8 @@
-import { after } from "next/server";
 import { estabelecimentoPorSlug } from "@/lib/publico";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { enviarPush, pushConfigurado } from "@/lib/push";
-import { endpointPushValido } from "@/lib/dominio/push";
-import { SITE_URL } from "@/lib/env";
-import { iconesPushDo } from "@/temas/config";
-import { termosDo, traduzir } from "@/temas/vocabulario";
-
-const MAX_INSCRICOES_POR_CLIENTE = 5;
-
-type Inscricao = { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
+import { pushConfigurado } from "@/lib/push";
+import { guardarInscricao, lerInscricao } from "@/lib/push-inscricao";
+import { termosDo } from "@/temas/vocabulario";
 
 async function cartao(req: Request, token: string) {
   const slug = new URL(req.url).searchParams.get("e") ?? "";
@@ -23,8 +16,14 @@ async function cartao(req: Request, token: string) {
     .eq("token_cartao", token)
     .is("anonimizado_em", null)
     .maybeSingle();
-  return data ? { clienteId: data.id as string, nome: estab.nome, slug, termos: termosDo(estab) } : null;
+  return data ? { clienteId: data.id as string, nome: estab.nome, slug, token, termos: termosDo(estab) } : null;
 }
+
+const FALHAS = {
+  limite: ["Muitas tentativas", 429],
+  aparelhos_demais: ["Aparelhos demais", 409],
+  erro: ["Erro", 500],
+} as const;
 
 /**
  * O cartão aceitou notificações: guarda a inscrição do navegador.
@@ -36,41 +35,12 @@ export async function POST(req: Request, { params }: RouteContext<"/api/push/[to
   const c = await cartao(req, token);
   if (!c) return new Response("Não encontrado", { status: 404 });
 
-  const i = (await req.json().catch(() => null)) as Inscricao | null;
-  const endpoint = typeof i?.endpoint === "string" ? i.endpoint : "";
-  const p256dh = typeof i?.keys?.p256dh === "string" ? i.keys.p256dh : "";
-  const auth = typeof i?.keys?.auth === "string" ? i.keys.auth : "";
-  if (!endpointPushValido(endpoint) || !/^[A-Za-z0-9_-]{20,200}={0,2}$/.test(p256dh) || !/^[A-Za-z0-9_-]{8,100}={0,2}$/.test(auth)) {
-    return new Response("Inscrição inválida", { status: 400 });
-  }
-  const admin = supabaseAdmin();
-  const { data: permitido } = await admin.rpc("consumir_limite", {
-    p_chave: `push:${c.clienteId}`,
-    p_maximo: 20,
-    p_janela_segundos: 3600,
-  });
-  if (permitido !== true) return new Response("Muitas tentativas", { status: 429 });
-  const { data: existente } = await admin.from("push_inscricoes").select("id").eq("endpoint", endpoint).maybeSingle();
-  if (!existente) {
-    // teto por cliente: um cartão não precisa de mais que alguns aparelhos
-    const { count } = await admin.from("push_inscricoes").select("id", { count: "exact", head: true }).eq("cliente_id", c.clienteId);
-    if ((count ?? 0) >= MAX_INSCRICOES_POR_CLIENTE) return new Response("Aparelhos demais", { status: 409 });
-  }
-  const { error } = await admin.from("push_inscricoes").upsert({ cliente_id: c.clienteId, endpoint, p256dh, auth }, { onConflict: "endpoint" });
-  if (error) return new Response("Erro", { status: 500 });
-
-  if (!existente || new URL(req.url).searchParams.get("teste") === "1") {
-    after(() =>
-      enviarPush(c.clienteId, {
-        titulo: c.nome,
-        // no vocabulário do negócio: "do restaurante" → "da pousada" / "do bar"
-        corpo: traduzir("Pronto! Você vai receber os avisos do restaurante aqui. 🎉", c.termos),
-        url: `${SITE_URL}/${c.slug}/cartao/${token}`,
-        ...iconesPushDo(c.slug, SITE_URL),
-      }),
-    );
-  }
-  return new Response(null, { status: 204 });
+  const i = lerInscricao(await req.json().catch(() => null));
+  if (!i) return new Response("Inscrição inválida", { status: 400 });
+  const r = await guardarInscricao(c, i, new URL(req.url).searchParams.get("teste") === "1");
+  if (r === "ok") return new Response(null, { status: 204 });
+  const [texto, status] = FALHAS[r];
+  return new Response(texto, { status });
 }
 
 /** O cliente desligou as notificações neste aparelho. */

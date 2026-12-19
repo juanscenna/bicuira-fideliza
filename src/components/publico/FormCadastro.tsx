@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useState, useSyncExternalStore } from "react";
 import { Home, Luggage } from "lucide-react";
 import { mascararTelefone } from "@/lib/dominio/telefone";
 import { detectarAparelho } from "@/lib/aparelho";
+import { pedirAvisos, suportaAvisos } from "@/lib/push-navegador";
 import type { EstadoCadastro } from "@/app/[slug]/acoes";
 
 type Props = {
@@ -14,13 +15,25 @@ type Props = {
   textoConsentimento: string;
   /** Caixa opcional de novidades e promoções (null nas versões antigas do texto) */
   textoNovidades: string | null;
+  /** Chave pública do web push: com ela, o toque em "Criar meu cartão" já pede para ligar os avisos */
+  chavePush: string | null;
 };
+
+const semInscricao = () => () => {};
 
 const campo =
   "min-h-14 w-full rounded-xl border-2 border-neutral-300 bg-white px-4 text-lg text-neutral-900 focus:border-[var(--estab-primaria)] focus:outline-none aria-[invalid=true]:border-red-700";
 
-export function FormCadastro({ acao, slug, perguntarPlano, textoConsentimento, textoNovidades }: Props) {
-  const [estado, enviar, enviando] = useActionState(acao, {});
+export function FormCadastro({ acao, slug, perguntarPlano, textoConsentimento, textoNovidades, chavePush }: Props) {
+  const [estado, enviar, enviandoAcao] = useActionState(acao, {});
+  const [pedindoAvisos, setPedindoAvisos] = useState(false);
+  // este navegador pode receber os avisos do cartão (só se sabe no navegador; no servidor, não)
+  const avisos = useSyncExternalStore(
+    semInscricao,
+    () => Boolean(chavePush) && suportaAvisos() && Notification.permission !== "denied",
+    () => false,
+  );
+  const enviando = enviandoAcao || pedindoAvisos;
   const [telefone, setTelefone] = useState("");
   const [plano, setPlano] = useState("");
   const [aceito, setAceito] = useState(false);
@@ -45,10 +58,19 @@ export function FormCadastro({ acao, slug, perguntarPlano, textoConsentimento, t
   return (
     <form
       noValidate
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
         const dados = new FormData(e.currentTarget);
         if (detectarAparelho() === "android") dados.set("android", "1");
+        // Avisos no mesmo toque: o navegador pergunta se pode notificar e a inscrição vai junto com o cadastro.
+        // Só pede com os campos já preenchidos, para não perguntar de novo a cada erro de digitação.
+        const preenchido = String(dados.get("nome") ?? "").trim().length >= 2 && String(dados.get("telefone") ?? "").replace(/\D/g, "").length >= 10;
+        if (chavePush && avisos && preenchido && Notification.permission !== "denied") {
+          setPedindoAvisos(true);
+          const inscricao = await pedirAvisos(chavePush);
+          if (inscricao) dados.set("push", JSON.stringify(inscricao));
+          setPedindoAvisos(false);
+        }
         startTransition(() => enviar(dados));
       }}
       className="flex flex-col gap-6"
@@ -168,6 +190,10 @@ export function FormCadastro({ acao, slug, perguntarPlano, textoConsentimento, t
         {!aceito ? (
           <p id="ajuda-aceite" className="text-center text-sm text-neutral-700">
             Marque a caixa acima para criar o cartão.
+          </p>
+        ) : avisos ? (
+          <p className="text-center text-sm text-neutral-700">
+            Seu celular vai perguntar se pode mostrar os avisos do cartão. Toque em <strong>Permitir</strong>. Dá para desligar quando quiser.
           </p>
         ) : null}
       </div>

@@ -7,6 +7,10 @@ import { normalizarTelefone } from "@/lib/dominio/telefone";
 import { googleConfigurado, walletVisivel } from "@/lib/wallet/config";
 import { dadosPorToken } from "@/lib/wallet/dados";
 import { linkSalvarGoogle } from "@/lib/wallet/google";
+import { estabelecimentoPorSlug } from "@/lib/publico";
+import { pushConfigurado } from "@/lib/push";
+import { guardarInscricao, lerInscricao } from "@/lib/push-inscricao";
+import { termosDo } from "@/temas/vocabulario";
 
 export type EstadoCadastro = {
   erros?: Partial<Record<"nome" | "telefone" | "plano" | "consentimento", string>>;
@@ -65,6 +69,8 @@ export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: F
   }
 
   const r = data as { status: string; token?: string };
+  // o cliente aceitou as notificações no mesmo toque de "Criar meu cartão": já liga os avisos no cartão
+  if ((r.status === "criado" || r.status === "existente") && r.token) await ligarAvisos(slug, r.token, form.get("push"));
   if ((r.status === "criado" || r.status === "existente") && r.token && form.get("android") === "1") {
     const wallet = await linkDireto(slug, r.token, r.status === "criado" ? "novo" : "recuperado");
     if (wallet) return { wallet };
@@ -74,6 +80,27 @@ export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: F
   if (r.status === "inativo") return { mensagem: "O programa de fidelidade deste estabelecimento está pausado." };
   if (r.status === "plano_invalido") return { erros: { plano: "Escolha uma das opções." } };
   return { mensagem: "Estabelecimento não encontrado." };
+}
+
+/** Guarda a inscrição de notificações enviada junto com o cadastro. Falhar aqui nunca impede o cartão. */
+async function ligarAvisos(slug: string, token: string, push: FormDataEntryValue | null) {
+  if (typeof push !== "string" || !push || push.length > 4000 || !pushConfigurado()) return;
+  try {
+    const inscricao = lerInscricao(JSON.parse(push));
+    if (!inscricao) return;
+    const estab = await estabelecimentoPorSlug(slug);
+    if (!estab) return;
+    const { data: cliente } = await supabaseAdmin()
+      .from("clientes")
+      .select("id")
+      .eq("estabelecimento_id", estab.id)
+      .eq("token_cartao", token)
+      .maybeSingle();
+    if (!cliente) return;
+    await guardarInscricao({ clienteId: cliente.id as string, nome: estab.nome, slug, token, termos: termosDo(estab) }, inscricao);
+  } catch (erro) {
+    console.error("[push] no cadastro", erro);
+  }
 }
 
 /**

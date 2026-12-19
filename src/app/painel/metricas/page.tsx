@@ -113,20 +113,20 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
         {doisPlanos ? <Segmentado rotulo="Público" itens={PUBLICOS} atual={publico} href={(k) => link({ publico: k })} /> : null}
       </div>
 
-      <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {indicadores.map((i) => (
-          <div key={i.rotulo} className="flex flex-col gap-1 rounded-2xl bg-white p-5">
-            <dt className="font-semibold text-restinga">{i.rotulo}</dt>
-            <dd className="font-display text-4xl leading-tight text-carvao tabular-nums">{i.valor(m)}</dd>
-            <dd className="text-sm text-carvao/80">{i.explicacao}</dd>
+          <div key={i.rotulo} className="flex flex-col gap-1 rounded-2xl bg-white p-4 sm:p-5">
+            <dt className="text-sm leading-snug font-semibold text-restinga sm:text-base">{i.rotulo}</dt>
+            <dd className="order-first font-display text-2xl leading-tight text-carvao tabular-nums sm:text-4xl">{i.valor(m)}</dd>
+            <dd className="text-[13px] leading-snug text-carvao/80 sm:text-sm">{i.explicacao}</dd>
           </div>
         ))}
         {/* selos dados no período (todos os clientes; base da cobrança). Pontos: a base é o consumo, no bloco acima */}
         {pontos ? null : (
-          <div className="flex flex-col gap-1 rounded-2xl bg-white p-5">
-            <dt className="font-semibold text-restinga">Selos dados</dt>
-            <dd className="font-display text-4xl leading-tight text-carvao tabular-nums">{selosNoPeriodo}</dd>
-            <dd className="text-sm text-carvao/80">{t("Selos ganhos no período, já descontados os desfeitos e removidos. Base da cobrança.")}</dd>
+          <div className="flex flex-col gap-1 rounded-2xl bg-white p-4 sm:p-5">
+            <dt className="text-sm leading-snug font-semibold text-restinga sm:text-base">Selos dados</dt>
+            <dd className="order-first font-display text-2xl leading-tight text-carvao tabular-nums sm:text-4xl">{selosNoPeriodo}</dd>
+            <dd className="text-[13px] leading-snug text-carvao/80 sm:text-sm">{t("Selos ganhos no período, já descontados os desfeitos e removidos. Base da cobrança.")}</dd>
           </div>
         )}
       </dl>

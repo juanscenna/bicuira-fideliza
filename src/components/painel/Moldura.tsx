@@ -25,7 +25,7 @@ export function Moldura({
     <div className={`flex min-h-dvh flex-col ${tema?.classe ?? ""}`}>
       <header
         className={`relative isolate flex items-center justify-between gap-4 overflow-hidden bg-restinga px-4 py-3 text-areia md:px-6 ${
-          tema ? "!bg-[var(--painel-topo)] py-6 md:py-7" : ""
+          tema ? "!bg-[var(--painel-topo)] py-3 md:py-7" : ""
         }`}
       >
         {tema ? (
@@ -34,14 +34,15 @@ export function Moldura({
             <img src={tema.foto} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
             <div className="absolute inset-0 -z-10 bg-[image:var(--painel-topo-veu)]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={tema.logoUrl} alt="" className={tema.logoClasse ?? "size-16 shrink-0 rounded-full shadow-[0_0_0_4px_#E8115A,0_14px_40px_rgba(232,17,90,0.55)] md:size-20"} />
+            <img src={tema.logoUrl} alt="" className={tema.logoClasse ?? "size-12 shrink-0 rounded-full shadow-[0_0_0_4px_#E8115A,0_14px_40px_rgba(232,17,90,0.55)] md:size-20"} />
           </>
         ) : null}
         <div className="min-w-0 flex-1">
-          <p className={tema ? (tema.etiquetaClasse ?? "mb-1 inline-block -rotate-2 rounded-md bg-[#E8115A] px-2 py-1 text-[11px] font-black uppercase text-[#F3EEE5]") : "text-sm text-areia/80"}>
-            {subtitulo}
+          {/* no celular o topo fica numa linha só: a etiqueta sai e o nome não quebra */}
+          <p className={`hidden md:block ${tema ? "" : "text-sm text-areia/80"}`}>
+            <span className={tema ? (tema.etiquetaClasse ?? "mb-1 inline-block -rotate-2 rounded-md bg-[#E8115A] px-2 py-1 text-xs font-black uppercase text-[#F3EEE5]") : ""}>{subtitulo}</span>
           </p>
-          <p className={`truncate font-display text-2xl leading-tight ${tema ? "text-[var(--painel-texto-topo)]" : ""}`}>{titulo}</p>
+          <p className={`truncate font-display text-xl leading-tight md:text-2xl ${tema ? "text-[var(--painel-texto-topo)]" : ""}`}>{titulo}</p>
         </div>
         <form action={sair}>
           <button
@@ -49,7 +50,7 @@ export function Moldura({
             className={`flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold ${tema ? "text-[var(--painel-texto-topo)] hover:bg-white/10" : "text-areia hover:bg-areia/10"}`}
           >
             <LogOut aria-hidden className="size-5" />
-            Sair
+            <span className="sr-only md:not-sr-only">Sair</span>
           </button>
         </form>
       </header>
@@ -69,7 +70,7 @@ export function Moldura({
         <div className={`hidden md:flex ${tema ? "md:border-r md:border-[var(--painel-lateral-linha)] md:bg-[var(--painel-lateral)]" : "md:bg-restinga"}`}>
           <Navegacao itens={itens} raiz={raiz} />
         </div>
-        <main className="w-full flex-1 px-4 pt-6 pb-28 md:px-8 md:pb-10">
+        <main className="w-full flex-1 px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-10">
           <div className="mx-auto max-w-4xl">{children}</div>
         </main>
         <div className="md:hidden">

@@ -2,13 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Bell, BellOff, BellRing } from "lucide-react";
+import { base64ParaBytes } from "@/lib/push-navegador";
 
 type Estado = "carregando" | "sem_suporte" | "iphone_fora_da_tela_inicial" | "bloqueado" | "desligado" | "ligado" | "erro";
 
-function base64ParaBytes(base64: string) {
-  const b = (base64 + "=".repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
-  return Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
-}
 
 function ehIphone() {
   return /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);

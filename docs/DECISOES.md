@@ -137,6 +137,7 @@ Decisões que não estavam no documento original (`prompt-bicuira-fideliza.md`).
 
 88. **"Selos dados" por mês, no painel do dono (Métricas) e no admin (lista e página do estabelecimento):** base da cobrança mensal (valor fixo + valor por selo). Conta +1 por selo ganho (visita com selo, +1 manual, edição que passou a dar selo) e −1 por correção (desfazer/remover visita, −1 manual, edição que tirou o selo). Resgate e troca de plano não mudam a conta. Mês do calendário de Brasília; a correção conta no mês em que foi feita; o mês nunca fica negativo.
 89. **Registro próprio (`selos_dados`), sem ligação com o cliente:** apagar um cliente não muda selos já dados. Os clientes apagados antes desta mudança não entram (não estão mais no banco). O dono só lê o próprio estabelecimento; ninguém grava pelo painel (só o gatilho do banco).
+90. **Avisos ligados no próprio cadastro (substitui parte da 61):** o toque em "Criar meu cartão" já faz o navegador perguntar se pode notificar, e a inscrição vai junto com o cadastro (com a notificação de boas-vindas). Só pergunta com nome e celular preenchidos; quem recusa ou não responde em 15 s cria o cartão normalmente. iPhone continua só pela tela inicial ("Ativar avisos" no cartão, que segue existindo). No Android, esperar a resposta pode fazer o Google Wallet abrir na página do Google em vez do app: o cartão é salvo do mesmo jeito.
 
 ## Pontos (dez/2026)
 

@@ -25,7 +25,7 @@ export const PAINEIS: Partial<Record<IdTema, TemaPainel>> = {
   "sonhos-do-rosa": {
     classe: `${fonteSonhos.variable} tema-sonhos-do-rosa`,
     logoUrl: "/temas/sonhos-do-rosa/logo.png",
-    logoClasse: "h-14 w-auto shrink-0 drop-shadow-lg md:h-16",
+    logoClasse: "h-11 w-auto shrink-0 drop-shadow-lg md:h-16",
     etiquetaClasse: "mb-1 inline-block rounded-full bg-[#FDFAF4] px-3 py-1 text-xs font-semibold text-[#2F2115]",
     foto: "/temas/sonhos-do-rosa/salao-800.webp",
     faixa: ["Pousada Sonhos do Rosa", "Praia do Rosa", "Cartão fidelidade", "Junte selos"],
@@ -33,7 +33,7 @@ export const PAINEIS: Partial<Record<IdTema, TemaPainel>> = {
   "dom-cafe": {
     classe: `${FONTES_DOM} tema-dom-cafe`,
     logoUrl: "/temas/dom-cafe/logo.png",
-    logoClasse: "h-14 w-auto shrink-0 drop-shadow-lg md:h-16",
+    logoClasse: "h-11 w-auto shrink-0 drop-shadow-lg md:h-16",
     etiquetaClasse: "mb-1 inline-block rounded-full bg-[#F2EAD7] px-3 py-1 text-xs font-semibold text-[#3B2A1E]",
     foto: "/temas/dom-cafe/fachada-800.webp",
     faixa: ["Dom", "Casa da arte e café", "Cartão de pontos", "Praia do Rosa"],
