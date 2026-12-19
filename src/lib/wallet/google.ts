@@ -73,7 +73,7 @@ export function montarClasse(d: DadosPass, issuer = emissor()) {
     // o Google mostra os dois no topo: nome do estabelecimento + tipo de cartão (curto, para não ser cortado e
     // não repetir o nome duas vezes)
     issuerName: d.estabelecimento,
-    programName: d.modelo === "pontos" ? "Cartão de pontos" : "Cartão fidelidade",
+    programName: d.tituloWallet ?? (d.modelo === "pontos" ? "Cartão de pontos" : "Cartão fidelidade"),
     programLogo: { sourceUri: { uri: logo }, contentDescription: { defaultValue: { language: "pt-BR", value: d.estabelecimento } } },
     hexBackgroundColor: d.corPrimaria,
     reviewStatus: "UNDER_REVIEW",

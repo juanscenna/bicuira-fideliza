@@ -165,6 +165,7 @@ describe("Wallet no modelo de pontos", () => {
     const premios = o.textModulesData.filter((t) => t.id.startsWith("premio_")).map((t) => [t.header, t.body]);
     expect(premios).toEqual([["100 pontos", "Refri"], ["200 pontos", "Sobremesa"], ["1.000 pontos", "Prato"]]);
     expect(montarClasse(pontos, "1").programName).toBe("Cartão de pontos");
+    expect(montarClasse({ ...pontos, tituloWallet: "Dom Café" }, "1").programName).toBe("Dom Café");
   });
 
   it("Google: escada longa não passa de 10 blocos (o resto vai junto no último)", async () => {
