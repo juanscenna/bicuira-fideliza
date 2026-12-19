@@ -148,6 +148,12 @@ async function garantirClasse(d: DadosPass) {
   } else throw new Error(`Google Wallet: classe ${r.status}`);
 }
 
+/** Atualiza o nome, a logo, a cor e o título do cartão (classe) de um estabelecimento no Google Wallet. */
+export async function atualizarClasseGoogle(d: DadosPass) {
+  if (!googleConfigurado()) return;
+  await garantirClasse(d);
+}
+
 function base64url(dados: string | Buffer) {
   return Buffer.from(dados).toString("base64url");
 }

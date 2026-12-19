@@ -2,7 +2,7 @@ import "server-only";
 import { avisarAparelhosApple } from "./apple";
 import { walletVisivel } from "./config";
 import { dadosPorCliente } from "./dados";
-import { atualizarObjetoGoogle } from "./google";
+import { atualizarClasseGoogle, atualizarObjetoGoogle } from "./google";
 
 /**
  * Atualiza o cartão do cliente no Apple Wallet (push → o iPhone busca a versão nova)
@@ -19,5 +19,10 @@ export async function atualizarWallet(clienteId: string) {
 
 /** Atualiza todos os cartões de um estabelecimento (ex.: mudou logo, cor ou regras). */
 export async function atualizarWalletDoEstabelecimento(clienteIds: string[]) {
+  if (!walletVisivel() || !clienteIds.length) return;
+  // a classe (nome, logo, cor e título no topo) é uma só por estabelecimento: sem isso, só mudaria quando
+  // alguém tocasse de novo em "Salvar no Google Wallet"
+  const d = await dadosPorCliente(clienteIds[0]);
+  if (d) await atualizarClasseGoogle(d).catch((erro) => console.error("[wallet:google] classe", erro));
   for (const id of clienteIds) await atualizarWallet(id);
 }
