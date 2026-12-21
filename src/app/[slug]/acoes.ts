@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { origemDaRequisicao } from "@/lib/auditoria";
 import { normalizarTelefone } from "@/lib/dominio/telefone";
+import { mesmoPrimeiroNome } from "@/lib/dominio/nome";
 import { googleConfigurado, walletVisivel } from "@/lib/wallet/config";
 import { dadosPorToken } from "@/lib/wallet/dados";
 import { linkSalvarGoogle } from "@/lib/wallet/google";
@@ -23,6 +24,20 @@ export type EstadoCadastro = {
 const LIMITE_POR_IP = 30;
 const LIMITE_POR_TELEFONE = 10;
 const JANELA_SEGUNDOS = 10 * 60;
+// Recuperar um cartão que já existe (celular + primeiro nome): poucas tentativas por celular, para ninguém chutar nomes.
+const LIMITE_RECUPERAR_POR_TELEFONE = 5;
+const JANELA_RECUPERAR_SEGUNDOS = 60 * 60;
+const MSG_MUITAS_TENTATIVAS = "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.";
+
+/** Conta uma tentativa de abrir o cartão de um celular que já existe. false = passou do limite. */
+async function podeRecuperar(slug: string, telefone: string) {
+  const { data } = await supabaseAdmin().rpc("consumir_limite", {
+    p_chave: `recuperar-tel:${slug}:${telefone}`,
+    p_maximo: LIMITE_RECUPERAR_POR_TELEFONE,
+    p_janela_segundos: JANELA_RECUPERAR_SEGUNDOS,
+  });
+  return data === true;
+}
 
 export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: FormData): Promise<EstadoCadastro> {
   // honeypot: campo invisível que só robôs preenchem
@@ -39,6 +54,7 @@ export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: F
   if (precisaPlano && plano !== "morador" && plano !== "turista") erros.plano = "Escolha uma das opções.";
   if (form.get("consentimento") !== "on") erros.consentimento = "Para criar o cartão, é preciso concordar.";
   if (Object.keys(erros).length) return { erros };
+  if (!telefone) return { erros };
 
   const { ipHash } = await origemDaRequisicao();
   const admin = supabaseAdmin();
@@ -69,6 +85,19 @@ export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: F
   }
 
   const r = data as { status: string; token?: string };
+
+  // Celular já tem cartão: só devolve o cartão se o primeiro nome bater com o do cadastro.
+  // Sem isso, bastaria saber o celular de alguém para abrir (e apagar) o cartão dessa pessoa.
+  if (r.status === "existente" && r.token) {
+    if (!(await podeRecuperar(slug, telefone))) return { mensagem: MSG_MUITAS_TENTATIVAS };
+    const { data: existente } = await admin.from("clientes").select("nome").eq("token_cartao", r.token).maybeSingle();
+    if (!existente || !mesmoPrimeiroNome(nome, existente.nome as string)) {
+      return {
+        mensagem:
+          "Este celular já tem um cartão. Para abrir, toque em “Já tenho cartão” e use o mesmo primeiro nome do cadastro. Se não lembrar, peça ajuda no caixa.",
+      };
+    }
+  }
   // o cliente aceitou as notificações no mesmo toque de "Criar meu cartão": já liga os avisos no cartão
   if ((r.status === "criado" || r.status === "existente") && r.token) await ligarAvisos(slug, r.token, form.get("push"));
   if ((r.status === "criado" || r.status === "existente") && r.token && form.get("android") === "1") {
@@ -122,10 +151,15 @@ async function linkDireto(slug: string, token: string, status: "novo" | "recuper
 
 export type EstadoAbrir = { erro?: string };
 
-/** "Já tenho cartão": abre o cartão pelo celular (mesma regra do cadastro com telefone já usado). */
+/**
+ * "Já tenho cartão": abre o cartão pelo celular + primeiro nome do cadastro (mesma regra do cadastro com celular já usado).
+ * A resposta é a mesma quando o celular não existe e quando o nome não bate: ninguém descobre quem é cliente testando números.
+ */
 export async function abrirCartao(slug: string, _anterior: EstadoAbrir, form: FormData): Promise<EstadoAbrir> {
   const telefone = normalizarTelefone(String(form.get("telefone") ?? ""));
+  const nome = String(form.get("nome") ?? "").trim();
   if (!telefone) return { erro: "Confira o número: DDD + celular com 9 dígitos." };
+  if (nome.length < 2) return { erro: "Digite seu primeiro nome, como no cadastro." };
 
   const { ipHash } = await origemDaRequisicao();
   const admin = supabaseAdmin();
@@ -140,17 +174,22 @@ export async function abrirCartao(slug: string, _anterior: EstadoAbrir, form: Fo
     p_maximo: LIMITE_POR_TELEFONE,
     p_janela_segundos: JANELA_SEGUNDOS,
   });
-  if (permitidoTel !== true) return { erro: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
+  if (permitidoTel !== true) return { erro: MSG_MUITAS_TENTATIVAS };
+  if (!(await podeRecuperar(slug, telefone))) return { erro: MSG_MUITAS_TENTATIVAS };
 
   const { data: estab } = await admin.from("estabelecimentos").select("id").eq("slug", slug).eq("ativo", true).maybeSingle();
   if (!estab) return { erro: "Estabelecimento não encontrado." };
   const { data: cliente } = await admin
     .from("clientes")
-    .select("token_cartao")
+    .select("token_cartao, nome")
     .eq("estabelecimento_id", estab.id)
     .eq("telefone", telefone)
     .is("anonimizado_em", null)
     .maybeSingle();
-  if (!cliente) return { erro: "Não achamos um cartão com esse celular. Crie o seu logo abaixo — leva 30 segundos." };
+  if (!cliente || !mesmoPrimeiroNome(nome, cliente.nome as string)) {
+    return {
+      erro: "Não achamos um cartão com esse celular e esse nome. Confira o primeiro nome usado no cadastro, ou crie seu cartão logo abaixo.",
+    };
+  }
   redirect(`/${slug}/cartao/${cliente.token_cartao}?recuperado=1`);
 }

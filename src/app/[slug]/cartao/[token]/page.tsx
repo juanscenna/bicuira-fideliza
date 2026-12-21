@@ -210,7 +210,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
             </ul>
           )}
           <p className="mt-2 text-sm text-neutral-600">
-            Guarde este link: é o seu cartão. Trocou de celular? Cadastre de novo com o mesmo telefone.
+            Guarde este link: é o seu cartão. Trocou de celular? Abra de novo com o mesmo celular e o seu primeiro nome.
           </p>
           <Link href={`/${slug}/privacidade`} className="mt-2 self-start text-sm font-semibold underline underline-offset-2">
             Política de privacidade

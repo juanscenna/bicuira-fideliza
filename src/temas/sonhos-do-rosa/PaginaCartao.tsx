@@ -124,7 +124,7 @@ export function PaginaCartaoSonhosDoRosa({ estab, primeiroNome, status, wallet, 
           </h2>
           <p className="text-[#2F2115]/80">Este link é o seu cartão. Salve para abrir com um toque.</p>
           <div className="text-white">{guardar}</div>
-          <p className="text-sm text-[#756657]">Trocou de celular? Cadastre de novo com o mesmo telefone e o cartão volta.</p>
+          <p className="text-sm text-[#756657]">Trocou de celular? Abra de novo com o mesmo celular e o seu primeiro nome, e o cartão volta.</p>
         </section>
       </main>
 
