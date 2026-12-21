@@ -20,20 +20,24 @@
 ## Cobrança
 - 1,5% do consumo registrado no cartão (padrão do admin)
 - Mensalidade: R$ 39,90 + 1,5% do consumo registrado no cartão (Juan, 19/12/2026)
-- Implantação: a definir
+- Implantação: sem implantação (Juan, 21/12/2026)
 
 ## Divulgação
-- Público, lista de envio, frase da placa, case no site: a definir
+- Case no site da Bicuíra Digital: sim (Juan, 21/12/2026)
+- Vídeo de divulgação: sim, a fazer (Juan, 21/12/2026)
+- Placa 10x15: `docs/arte/placa-dom-cafe-10x15.pdf` (fonte em `docs/arte/fonte-dom-cafe/`). Frase: "Seu café vira ponto." (a mesma do site). QR aponta para `https://bicuira-fideliza.vercel.app/domcafe` (lido e conferido em 21/12/2026)
+- Público e lista de envio: a definir
 
 ## Status
 - [x] Estabelecimento criado (/admin)
 - [x] Prêmios e percentual de pousada no admin
 - [x] Login do caixa criado
-- [ ] QR testado no celular
+- [x] QR testado no celular
 - [x] Tema próprio (prints aprovados)
-- [ ] Conferir a faixa do Google Wallet (`/api/wallet/pontos/domcafe/74.png`)
+- [x] Faixa do Google Wallet conferida em 21/12/2026 (0, 74, 120 e 1000 pontos: contas, cores e escada iguais ao cartão web; logo cabe no círculo)
 - [x] No admin: prêmios de 300 e 1000 pontos e grafia "Cappuccino"
 - [x] No admin: nome com acento ("Dom - Casa da arte e café"), conferido no cadastro em 19/12/2026
 - [ ] Conferência final
+- [x] Placa 10x15 criada
 - [ ] Placa 10x15 impressa
 - [ ] Mensagem de WhatsApp enviada
