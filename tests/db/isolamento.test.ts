@@ -105,8 +105,18 @@ describe("dono só enxerga o próprio estabelecimento", () => {
 
   it("não encontra cliente de outro estabelecimento nem buscando pelo id", async () => {
     await comoUsuario(db, DONO_A);
-    const r = await db.query("select * from clientes where id = $1", [CLIENTE_B]);
+    const r = await db.query("select id, nome, telefone, codigo from clientes where id = $1", [CLIENTE_B]);
     expect(r.rowCount).toBe(0);
+  });
+
+  it("não lê o link secreto do cartão nem o token do Apple Wallet, nem dos próprios clientes", async () => {
+    await comoUsuario(db, DONO_A);
+    expect(await deveFalhar(db, "select token_cartao from clientes")).toMatch(/permission denied/);
+    expect(await deveFalhar(db, "select * from clientes")).toMatch(/permission denied/);
+    expect(await deveFalhar(db, "select apple_auth_token from passes")).toMatch(/permission denied/);
+    // o resto da ficha continua legível
+    const r = await db.query("select id from clientes where id = $1", [CLIENTE_A]);
+    expect(r.rowCount).toBe(1);
   });
 
   it("não vê perfis de outros logins", async () => {
