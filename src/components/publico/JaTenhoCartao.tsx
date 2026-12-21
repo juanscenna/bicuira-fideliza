@@ -4,7 +4,7 @@ import { startTransition, useActionState, useState } from "react";
 import { mascararTelefone } from "@/lib/dominio/telefone";
 import type { EstadoAbrir } from "@/app/[slug]/acoes";
 
-/** "Já tenho cartão": abre o cartão digitando só o celular (para quem trocou de celular ou limpou o navegador). */
+/** "Já tenho cartão": abre o cartão com o celular + primeiro nome do cadastro (para quem trocou de celular ou limpou o navegador). */
 export function JaTenhoCartao({
   acao,
   classes,
@@ -33,6 +33,22 @@ export function JaTenhoCartao({
       }}
       className="flex w-full min-w-0 flex-col gap-2"
     >
+      <label htmlFor="ja-tenho-nome" className="font-bold">
+        Seu primeiro nome (como no cadastro)
+      </label>
+      <input
+        id="ja-tenho-nome"
+        name="nome"
+        type="text"
+        autoComplete="given-name"
+        autoCapitalize="words"
+        autoFocus
+        maxLength={60}
+        placeholder="Ex.: Maria"
+        aria-invalid={Boolean(estado.erro)}
+        aria-describedby={estado.erro ? "ja-tenho-erro" : undefined}
+        className={`min-h-14 w-full min-w-0 rounded-xl border-2 px-4 text-lg ${classes?.campo ?? "border-neutral-300 bg-white text-neutral-900"}`}
+      />
       <label htmlFor="ja-tenho-telefone" className="font-bold">
         Seu celular (o mesmo do cadastro)
       </label>
@@ -43,7 +59,6 @@ export function JaTenhoCartao({
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          autoFocus
           size={1}
           placeholder="(48) 99999-0001"
           value={telefone}

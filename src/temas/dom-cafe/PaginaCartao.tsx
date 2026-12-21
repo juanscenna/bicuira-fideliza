@@ -117,7 +117,7 @@ export function PaginaCartaoDom({ estab, primeiroNome, status, wallet, cartao, a
           </h2>
           <p className="relative">Este link é o seu cartão. Salve para abrir com um toque.</p>
           <div className="relative">{guardar}</div>
-          <p className="relative text-sm">Trocou de celular? Cadastre de novo com o mesmo telefone e o cartão volta.</p>
+          <p className="relative text-sm">Trocou de celular? Abra de novo com o mesmo celular e o seu primeiro nome, e o cartão volta.</p>
         </section>
       </main>
 

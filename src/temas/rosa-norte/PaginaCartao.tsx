@@ -127,7 +127,7 @@ export function PaginaCartaoRosaNorte({ estab, primeiroNome, status, wallet, car
           </h2>
           <p className="font-semibold text-[#0A0A0A]/75">Este link é o seu cartão. Salve para abrir com um toque.</p>
           <div className="text-[#F3EEE5]">{guardar}</div>
-          <p className="text-sm text-[#0A0A0A]/70">Trocou de celular? Cadastre de novo com o mesmo telefone e o cartão volta.</p>
+          <p className="text-sm text-[#0A0A0A]/70">Trocou de celular? Abra de novo com o mesmo celular e o seu primeiro nome, e o cartão volta.</p>
         </section>
       </main>
 
