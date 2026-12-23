@@ -44,11 +44,18 @@ export function Cabecalho({ segmento }: { segmento?: Segmento }) {
       </a>
       <header className="sticky top-0 z-10 bg-areia">
         <div className={`${LARGURA} flex min-h-16 items-center gap-2 sm:gap-5`}>
-          <Link href="/" className="mr-auto inline-flex min-h-11 items-center gap-2.5 text-restinga">
-            <Image src="/bicuira/simbolo.png" alt="" width={206} height={113} className="h-6 w-auto" priority />
-            <span className="font-display text-lg leading-none sm:text-xl">Bicuíra Fideliza</span>
+          <Link href="/" className="mr-auto inline-flex min-h-11 min-w-0 items-center">
+            <Image
+              src="/bicuira/logo-digital.png"
+              alt="Bicuíra Digital: página inicial do Fideliza"
+              width={1914}
+              height={462}
+              sizes="200px"
+              className="h-auto w-[9.25rem] sm:w-48"
+              priority
+            />
           </Link>
-          <nav aria-label="Principal" className="hidden gap-6 text-sm font-semibold text-restinga md:flex">
+          <nav aria-label="Principal" className="hidden gap-6 text-sm font-semibold text-restinga lg:flex">
             <Link href="/#como-funciona" className={LINK}>
               Como funciona
             </Link>
