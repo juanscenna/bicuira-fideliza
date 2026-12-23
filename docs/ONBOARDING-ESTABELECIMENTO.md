@@ -120,7 +120,7 @@ Ordem recomendada: site, placa, depois a mensagem para os clientes.
 ### 6b. Placa 10x15 cm com QR (repositório `bicuira-fideliza`, pasta `docs/arte/fonte/`)
 
 1. Copie `placa.html` e `gerar.mjs` para uma pasta nova, por estabelecimento (ex.: `docs/arte/fonte-<id>/`).
-2. No `gerar.mjs`, troque a constante `URL` pelo link de criação do cartão (`https://bicuira-fideliza.vercel.app/<slug>`) e o caminho `pub` pela pasta de imagens do novo tema (`public/temas/<id>/`).
+2. No `gerar.mjs`, troque a constante `URL` pelo link de criação do cartão (`https://bicuirafideliza.com.br/<slug>`) e o caminho `pub` pela pasta de imagens do novo tema (`public/temas/<id>/`).
 3. No `placa.html`, troque nome, textos e cores pelos do estabelecimento. Hoje o arquivo está escrito para a Pousada Sonhos do Rosa.
 4. Rode `node gerar.mjs` (precisa de `playwright-core` e `qrcode`; o Chromium do ambiente é `/opt/pw-browsers/chromium`). Gera o PDF vetorial e o PNG.
 5. Antes de imprimir, escaneie o QR gerado com o celular e confirme que abre o cadastro certo.

@@ -6,8 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require('playwright-core')); } catch { ({ chromium } = require('playwright')); }
-// Trocar pelo domínio definitivo (fideliza.bicuira.com.br) quando ele estiver na Vercel, ANTES de imprimir de novo.
-const URL = 'https://bicuira-fideliza.vercel.app/domcafe';
+const URL = 'https://bicuirafideliza.com.br/domcafe';
 const pub = '../../../public/temas/dom-cafe/';
 const img = f => 'data:image/png;base64,' + readFileSync(pub + f).toString('base64');
 const qr = await QRCode.toString(URL, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#3B2A1E', light: '#FFFFFF' } });
