@@ -434,3 +434,79 @@ export const PERGUNTAS: Pergunta[] = [
       "Que não queremos atender várias casas do mesmo tipo, uma ao lado da outra. A área de cada uma é combinada na conversa.",
   },
 ];
+
+// ---- /funcionalidades ----
+
+export const FUNCIONALIDADES: { id: string; titulo: string; texto: string; itens: string[] }[] = [
+  {
+    id: "cadastro",
+    titulo: "Cadastro por QR Code",
+    texto:
+      "Um QR Code serve para todo mundo. Quem é novo cria o cartão com nome e celular. Quem já tem abre o cartão que está guardado no aparelho.",
+    itens: ["Sem aplicativo e sem senha", "Cartão recuperado pelo celular e primeiro nome", "Página com a sua logo e as suas cores"],
+  },
+  {
+    id: "selos",
+    titulo: "Cartão de selos",
+    texto: "O cliente completa a cartela e ganha um prêmio. Você define quantos selos, qual prêmio e o gasto mínimo de cada visita.",
+    itens: ["Bom para café, corte e almoço de preço parecido", "Regras diferentes para morador e turista, se quiser", "Pousadas podem contar um selo por hospedagem"],
+  },
+  {
+    id: "pontos",
+    titulo: "Programa de pontos",
+    texto: "O valor da conta vira pontos, e o cliente escolhe entre vários prêmios. Quando ele troca, o resto do saldo continua no cartão.",
+    itens: ["Você escolhe quantos pontos vale cada real", "Lista de prêmios do pequeno ao grande", "O cartão mostra quanto falta para o próximo"],
+  },
+  {
+    id: "caixa",
+    titulo: "Registro no caixa",
+    texto: "Quem atende lê o QR Code do cartão ou digita o código, confere o nome e registra a visita. Funciona no celular, no tablet e no computador.",
+    itens: ["Confirmação extra para valor muito alto", "Correção de visita registrada errado", "Histórico do que foi feito em cada cartão"],
+  },
+  {
+    id: "avisos",
+    titulo: "Avisos no cartão e no celular",
+    texto:
+      "O cartão avisa quando o prêmio libera. Você também pode escrever mensagens para os clientes que aceitaram receber novidades.",
+    itens: ["Mensagem na hora ou agendada", "Lembrete para quem está há dias sem voltar", "Limite por semana, para não cansar o cliente"],
+  },
+  {
+    id: "metricas",
+    titulo: "Métricas de retorno",
+    texto: "O painel mostra quantos clientes se cadastraram, quantos voltaram e quantos estão sumidos. Os números vêm das visitas que você registra.",
+    itens: ["Clientes que retornaram e taxa de retorno", "Valor gasto e ticket médio de quem voltou", "Prêmios entregues no período"],
+  },
+];
+
+export const PERGUNTAS_FUNCIONALIDADES: Pergunta[] = [
+  {
+    pergunta: "Preciso comprar algum equipamento?",
+    resposta: "Não. O painel abre no navegador do celular, tablet ou computador que você já usa. O QR Code é impresso.",
+  },
+  {
+    pergunta: "Funciona junto com o meu sistema de caixa?",
+    resposta:
+      "Funciona ao lado dele, sem integração. Você fecha a conta como sempre e registra a visita no painel do Fideliza.",
+  },
+  {
+    pergunta: "O que acontece se eu registrar uma visita errada?",
+    resposta: "Você corrige o valor ou remove a visita pela ficha do cliente. O histórico guarda a mudança.",
+  },
+  {
+    pergunta: "O cliente consegue se dar selos sozinho?",
+    resposta: "Não. Ler o QR Code só cria ou abre o cartão. Selos e pontos entram quando alguém com acesso ao painel registra.",
+  },
+  {
+    pergunta: "E se o cliente trocar de celular?",
+    resposta: "Ele lê o QR Code de novo, informa o celular e o primeiro nome do cadastro, e o cartão volta com tudo o que já juntou.",
+  },
+  {
+    pergunta: "Posso usar selos e pontos ao mesmo tempo?",
+    resposta: "Cada casa usa um modelo. Assim o cliente entende a regra, e a mesma conta não gera dois prêmios.",
+  },
+  {
+    pergunta: "Qual a diferença entre cartão fidelidade e programa de fidelidade?",
+    resposta:
+      "O cartão é a parte que o cliente vê. O programa é o conjunto: a regra para juntar, os prêmios, os avisos e o acompanhamento de quem volta. O Bicuíra Fideliza reúne os dois.",
+  },
+];

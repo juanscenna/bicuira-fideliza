@@ -122,6 +122,13 @@ export default function Inicio() {
               );
             })}
           </ul>
+          <Link
+            href="/funcionalidades"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-restinga underline underline-offset-4"
+          >
+            Ver todas as funcionalidades do cartão fidelidade
+            <ArrowRight aria-hidden className="size-5" />
+          </Link>
         </section>
 
         <MesGratis />

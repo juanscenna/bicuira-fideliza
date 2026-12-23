@@ -52,6 +52,9 @@ export function Cabecalho({ segmento }: { segmento?: Segmento }) {
             <Link href="/#como-funciona" className={LINK}>
               Como funciona
             </Link>
+            <Link href="/funcionalidades" className={LINK}>
+              Funcionalidades
+            </Link>
             <Link href="/#para-quem" className={LINK}>
               Para quem
             </Link>
@@ -208,7 +211,7 @@ export function Rodape() {
             </ul>
           </nav>
           <div>
-            <p className="font-semibold">Contato</p>
+            <p className="font-semibold">Fideliza</p>
             <ul className="mt-1 text-sm">
               <li>
                 <a href={linkWhatsApp()} target="_blank" rel="noopener" className={LINK}>
@@ -219,6 +222,11 @@ export function Rodape() {
                 <a href={INSTAGRAM.url} target="_blank" rel="noopener" className={LINK}>
                   Instagram {INSTAGRAM.nome}
                 </a>
+              </li>
+              <li>
+                <Link href="/funcionalidades" className={LINK}>
+                  Funcionalidades
+                </Link>
               </li>
               <li>
                 <Link href="/entrar" className={LINK}>
