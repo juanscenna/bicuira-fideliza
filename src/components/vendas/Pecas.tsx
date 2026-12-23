@@ -8,7 +8,7 @@ import { DIGITAL, enderecoDo, INSTAGRAM, linkWhatsApp, PAPEL, SEGMENTOS, type Pe
 // Peças das páginas de vendas (/ e /cartao-fidelidade/<tipo>).
 
 export const LARGURA = "mx-auto w-full max-w-6xl px-5 sm:px-8";
-export const TITULO = "font-display text-4xl leading-[1.05] text-balance sm:text-5xl";
+export const TITULO = "font-titulo text-[1.9rem] leading-[1.1] text-balance sm:text-[2.6rem]";
 const LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export function BotaoWhatsApp({
@@ -110,7 +110,7 @@ export function Comparacao() {
             </ul>
           </div>
           <div className="rounded-3xl bg-lima p-6 text-carvao sm:p-8">
-            <h3 className="font-display text-2xl text-restinga">Bicuíra Fideliza</h3>
+            <h3 className="font-titulo text-xl text-restinga">Bicuíra Fideliza</h3>
             <ul className="mt-4 font-semibold">
               {DIGITAL.map((t) => (
                 <li key={t} className="flex gap-3 border-t border-restinga/30 py-3.5">

@@ -23,7 +23,7 @@ export function CartaoExemplo({ segmento, valor }: { segmento: Segmento; valor: 
       style={{ background: cores.fundo, color: cores.texto }}
     >
       <p className="text-sm">Cartão fidelidade</p>
-      <p className="font-display text-3xl leading-tight">{segmento.casa}</p>
+      <p className="font-titulo text-2xl leading-tight">{segmento.casa}</p>
 
       {cartao.modelo === "selos" ? (
         <>
@@ -57,7 +57,7 @@ export function CartaoExemplo({ segmento, valor }: { segmento: Segmento; valor: 
                   ? "Falta 1 selo para ganhar"
                   : `Faltam ${cartao.total - valor} selos para ganhar`}
             </p>
-            <p className="font-display text-3xl leading-tight" style={{ color: cores.destaque }}>
+            <p className="font-titulo text-2xl leading-tight" style={{ color: cores.destaque }}>
               {cartao.premio}
             </p>
           </div>
@@ -66,7 +66,7 @@ export function CartaoExemplo({ segmento, valor }: { segmento: Segmento; valor: 
         <>
           <p className="mt-5 flex items-baseline gap-2">
             <span
-              className="venda-saldo font-display text-7xl leading-none tabular-nums"
+              className="venda-saldo font-titulo text-6xl leading-none tabular-nums"
               style={{ color: cores.destaque, "--venda-n": valor } as CSSProperties}
             />
             <span className="font-semibold">pontos</span>

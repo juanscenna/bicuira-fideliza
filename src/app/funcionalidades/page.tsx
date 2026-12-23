@@ -42,7 +42,7 @@ export default function Funcionalidades() {
         <section className="bg-lima text-carvao">
           <div className={`${LARGURA} grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16`}>
             <div>
-              <h1 className="font-display text-[clamp(2.4rem,9.5vw,4.25rem)] leading-[0.98] tracking-tight text-balance text-restinga">
+              <h1 className="font-titulo text-[clamp(2.1rem,8.8vw,3.7rem)] leading-[1.03] text-balance text-restinga">
                 Tudo o que o seu programa de fidelidade faz
               </h1>
               <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
@@ -58,7 +58,7 @@ export default function Funcionalidades() {
                       href={`#${f.id}`}
                       className="flex min-h-12 items-center gap-4 font-semibold text-restinga underline-offset-4 hover:underline"
                     >
-                      <span className="w-6 font-display text-2xl leading-none">{i + 1}</span>
+                      <span className="w-6 font-titulo text-2xl leading-none">{i + 1}</span>
                       {f.titulo}
                     </a>
                   </li>
@@ -75,11 +75,11 @@ export default function Funcionalidades() {
               id={f.id}
               className="grid scroll-mt-16 gap-5 border-b border-restinga/30 py-10 sm:py-14 lg:grid-cols-[4rem_1.1fr_1fr] lg:gap-10"
             >
-              <span aria-hidden className="font-display text-6xl leading-none text-sol">
+              <span aria-hidden className="font-titulo text-6xl leading-none text-sol">
                 {i + 1}
               </span>
               <div>
-                <h2 className="font-display text-3xl leading-tight text-restinga sm:text-4xl">{f.titulo}</h2>
+                <h2 className="font-titulo text-2xl leading-tight text-restinga sm:text-3xl">{f.titulo}</h2>
                 <p className="mt-3 max-w-prose text-lg leading-relaxed">{f.texto}</p>
               </div>
               <ul className="space-y-3 font-semibold lg:pt-2">

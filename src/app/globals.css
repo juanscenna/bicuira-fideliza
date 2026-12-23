@@ -307,6 +307,13 @@ body {
   line-height: 1.05;
 }
 
+/* Títulos das páginas de vendas: Sora no peso máximo (800), mais fechada nos tamanhos grandes */
+@utility font-titulo {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: calc(0.5px - 0.045em); /* 20px: -0,02em · 64px: -0,037em */
+}
+
 /* ---- Páginas de vendas: o cartão de exemplo se preenche uma vez e fica parado ---- */
 @property --venda-n {
   syntax: "<integer>";

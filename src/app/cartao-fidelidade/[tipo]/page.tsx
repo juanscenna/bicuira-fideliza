@@ -76,7 +76,7 @@ export default async function PaginaDoSegmento({ params }: PageProps<"/cartao-fi
           </div>
           <div className={`${LARGURA} grid gap-10 pt-4 pb-10 sm:pb-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16`}>
             <div>
-              <h1 className="font-display text-[clamp(2.6rem,10.5vw,4.5rem)] leading-[0.97] tracking-tight text-balance text-restinga">
+              <h1 className="font-titulo text-[clamp(2.2rem,9.2vw,3.9rem)] leading-[1.03] text-balance text-restinga">
                 {s.h1}
               </h1>
               <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">{s.abertura}</p>
@@ -92,13 +92,13 @@ export default async function PaginaDoSegmento({ params }: PageProps<"/cartao-fi
           <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
             {s.usos.map((u) => (
               <li key={u.titulo} className="border-t-4 border-restinga pt-4">
-                <h3 className="font-display text-2xl leading-tight text-restinga">{u.titulo}</h3>
+                <h3 className="font-titulo text-2xl leading-tight text-restinga">{u.titulo}</h3>
                 <p className="mt-2 leading-relaxed">{u.texto}</p>
               </li>
             ))}
           </ul>
           <div className="mt-14 grid gap-3 border-l-4 border-sol pl-5 sm:pl-8 lg:grid-cols-[1fr_2fr] lg:gap-10">
-            <h2 className="font-display text-3xl leading-tight text-restinga">{s.regra.titulo}</h2>
+            <h2 className="font-titulo text-2xl leading-tight text-restinga">{s.regra.titulo}</h2>
             <p className="text-lg leading-relaxed">{s.regra.texto}</p>
           </div>
         </section>
@@ -110,7 +110,7 @@ export default async function PaginaDoSegmento({ params }: PageProps<"/cartao-fi
           <ol className="mt-8 grid gap-x-12 md:grid-cols-2">
             {PASSOS.map((p, i) => (
               <li key={p.titulo} className="flex gap-5 border-t border-restinga/30 py-5">
-                <span className="font-display text-4xl leading-none text-sol">{i + 1}</span>
+                <span className="font-titulo text-4xl leading-none text-sol">{i + 1}</span>
                 <div>
                   <h3 className="text-xl font-semibold text-restinga">{p.titulo}</h3>
                   <p className="mt-1 leading-relaxed">{p.texto}</p>

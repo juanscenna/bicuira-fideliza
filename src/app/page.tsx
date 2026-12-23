@@ -51,7 +51,7 @@ export default function Inicio() {
         <section className="bg-lima text-carvao">
           <div className={`${LARGURA} grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16`}>
             <div>
-              <h1 className="font-display text-[clamp(2.6rem,10.5vw,4.75rem)] leading-[0.97] tracking-tight text-balance text-restinga">
+              <h1 className="font-titulo text-[clamp(2.2rem,9.2vw,4rem)] leading-[1.03] text-balance text-restinga">
                 Cartão fidelidade digital que não fica esquecido em casa
               </h1>
               <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
@@ -72,8 +72,8 @@ export default function Inicio() {
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {PASSOS.map((p, i) => (
               <li key={p.titulo} className="border-t-4 border-restinga pt-4">
-                <span className="font-display text-5xl leading-none text-sol">{i + 1}</span>
-                <h3 className="mt-2 font-display text-2xl text-restinga">{p.titulo}</h3>
+                <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
+                <h3 className="mt-2 font-titulo text-xl text-restinga">{p.titulo}</h3>
                 <p className="mt-1 leading-relaxed">{p.texto}</p>
               </li>
             ))}
@@ -91,7 +91,7 @@ export default function Inicio() {
               <li key={s.id} className="border-b border-restinga/30">
                 <Link href={enderecoDo(s)} className="group flex h-full items-start gap-4 py-6">
                   <span className="flex-1">
-                    <span className="block font-display text-2xl text-restinga underline-offset-4 group-hover:underline">
+                    <span className="block font-titulo text-xl text-restinga underline-offset-4 group-hover:underline">
                       {s.rotulo}
                     </span>
                     <span className="mt-1 block leading-relaxed">{s.resumo}</span>
