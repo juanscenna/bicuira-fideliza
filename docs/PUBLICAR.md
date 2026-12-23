@@ -23,6 +23,8 @@ Rode só uma vez. Se rodar de novo, vai dar erro de "already exists" (não estra
 - desligue **Allow new users to sign up**;
 - deixe o provedor **Email** ligado.
 
+**Authentication → Rate Limits**: confira se há limite para tentativas de login (sign in). O site tem o próprio limite, mas alguém pode tentar senhas direto no Supabase; só esse limite segura.
+
 ### 1.3 Criar o seu login de administrador
 
 1. **Authentication → Users → Add user → Create new user**.
