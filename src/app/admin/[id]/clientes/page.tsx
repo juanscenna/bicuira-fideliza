@@ -48,9 +48,9 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
   const estab = await carregarEstabelecimento(id);
   if (!estab) notFound();
 
-  const periodo: Periodo = typeof sp.periodo === "string" && sp.periodo in PERIODOS ? (sp.periodo as Periodo) : "tudo";
+  const periodo: Periodo = typeof sp.periodo === "string" && Object.hasOwn(PERIODOS, sp.periodo) ? (sp.periodo as Periodo) : "tudo";
   const t = (texto: string) => traduzir(texto, termosDo(estab));
-  const ordem: Ordem = typeof sp.ordem === "string" && sp.ordem in ORDENS ? (sp.ordem as Ordem) : "gasto";
+  const ordem: Ordem = typeof sp.ordem === "string" && Object.hasOwn(ORDENS, sp.ordem) ? (sp.ordem as Ordem) : "gasto";
   const link = (mudar: Record<string, string>) => `/admin/${id}/clientes?${new URLSearchParams({ periodo, ordem, ...mudar })}`;
 
   const supabase = await supabaseServidor();

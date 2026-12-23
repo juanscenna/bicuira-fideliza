@@ -8,8 +8,8 @@ const TAMANHOS = new Set([180, 192, 512]);
 export async function GET(_req: Request, { params }: RouteContext<"/[slug]/icone/[tamanho]">) {
   const { slug, tamanho } = await params;
   const lado = Number(tamanho);
-  const estab = await estabelecimentoPorSlug(slug);
-  if (!estab || !TAMANHOS.has(lado)) return new Response("Não encontrado", { status: 404 });
+  const estab = TAMANHOS.has(lado) ? await estabelecimentoPorSlug(slug) : null;
+  if (!estab) return new Response("Não encontrado", { status: 404 });
 
   return new ImageResponse(
     (

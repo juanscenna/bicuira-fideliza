@@ -61,14 +61,23 @@ describe("cadastro de cliente", () => {
     ]);
   });
 
-  it("telefone já cadastrado: marcar novidades liga; desmarcar não desliga", async () => {
+  it("telefone já cadastrado: o banco nunca muda as novidades (o site só liga depois de conferir o nome)", async () => {
     await cadastrar("Ana", "+5548999990001");
-    await cadastrar("Ana", "+5548999990001", "morador", "cadastro-teste", true);
-    const aceita = async () =>
-      (await db.query("select novidades_aceitas_em is not null as a from clientes where estabelecimento_id = $1", [ESTAB])).rows[0].a;
-    expect(await aceita()).toBe(true);
-    await cadastrar("Ana", "+5548999990001", "morador", "cadastro-teste", false);
-    expect(await aceita()).toBe(true);
+    await cadastrar("Qualquer Pessoa", "+5548999990001", "morador", "cadastro-teste", true);
+    const r = await db.query(
+      `select (select novidades_aceitas_em is null from clientes where estabelecimento_id = $1) as desligadas,
+              (select count(*)::int from auditoria where estabelecimento_id = $1 and acao = 'cliente.novidades') as registros`,
+      [ESTAB],
+    );
+    expect(r.rows[0]).toEqual({ desligadas: true, registros: 0 });
+  });
+
+  it("plano inválido responde igual para quem é e para quem não é cliente", async () => {
+    await cadastrar("Ana", "+5548999990001");
+    const cliente = await cadastrar("Sonda", "+5548999990001", "x");
+    const estranho = await cadastrar("Sonda", "+5548999990002", "x");
+    expect(cliente).toEqual({ status: "plano_invalido" });
+    expect(cliente).toEqual(estranho);
   });
 
   it("telefone já cadastrado devolve o mesmo cartão, sem duplicar e sem mudar o nome", async () => {

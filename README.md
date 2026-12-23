@@ -100,7 +100,7 @@ select cron.schedule(
 );
 ```
 
-> O segredo fica só no banco do Supabase e na Vercel, nunca no repositório.
+> O segredo fica só no banco do Supabase e na Vercel, nunca no repositório. Quem abre o SQL Editor consegue lê-lo em `cron.job`; se alguém sair da equipe, troque o `CRON_SECRET` nos dois lugares.
 
 > A chave secreta (`SUPABASE_SECRET_KEY`) só vai nas variáveis da Vercel. Nunca no código nem em mensagens.
 

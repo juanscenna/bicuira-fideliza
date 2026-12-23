@@ -42,7 +42,7 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 60) : "";
   const apagado = typeof sp.apagado === "string" && /^[A-Z0-9]{1,8}$/.test(sp.apagado) ? sp.apagado : null;
   const filtro: Filtro = typeof sp.filtro === "string" && sp.filtro in filtros ? (sp.filtro as Filtro) : "todos";
-  const ordem: Ordem = typeof sp.ordem === "string" && sp.ordem in ORDENS ? (sp.ordem as Ordem) : "ultima";
+  const ordem: Ordem = typeof sp.ordem === "string" && Object.hasOwn(ORDENS, sp.ordem) ? (sp.ordem as Ordem) : "ultima";
 
   const supabase = await supabaseServidor();
   let consulta = supabase

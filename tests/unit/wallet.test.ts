@@ -109,7 +109,7 @@ describe("Google Wallet", () => {
     expect(c.issuerName).toBe("Restaurante Teste");
     expect(c.programName).toBe("Cartão fidelidade");
     expect(o.textModulesData.find((t) => t.id === "recompensa")!.body).toBe("Faltam 3 para 1 prato");
-    expect(o.heroImage.sourceUri.uri).toMatch(/\/api\/wallet\/selos\/restaurante-teste\/7-10-morador\.png\?v=\d+$/);
+    expect(o.heroImage.sourceUri.uri).toMatch(/\/api\/wallet\/selos\/restaurante-teste\/7-10-morador\.png\?v=\d+-[0-9a-z]+$/);
   });
 
   it("tema próprio: logo quadrada para o círculo do Google e Instagram", async () => {

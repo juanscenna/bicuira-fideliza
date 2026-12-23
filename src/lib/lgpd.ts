@@ -24,7 +24,8 @@ export async function apagarClientePorId(clienteId: string): Promise<{ ok: true;
 
 /**
  * LGPD art. 18, II: cópia dos dados do próprio cliente, em formato legível (JSON).
- * Só dados dele: nada de outros clientes nem de quem registrou a visita.
+ * Só dados dele: nada de outros clientes nem de quem registrou a visita. O celular sai mascarado; quem quiser a
+ * cópia completa pede ao contato de privacidade do estabelecimento.
  */
 export async function dadosDoCliente(clienteId: string) {
   const admin = supabaseAdmin();
@@ -46,7 +47,8 @@ export async function dadosDoCliente(clienteId: string) {
   return {
     cadastro: {
       nome: c.nome,
-      celular: c.telefone,
+      // só o final: o celular completo confirma a exclusão, então não pode sair só com o link do cartão
+      celular: c.telefone ? `(**) *****-**${String(c.telefone).slice(-2)}` : null,
       codigo_do_cartao: c.codigo,
       perfil: c.plano_tipo === "turista" ? "visitante" : "morador",
       criado_em: c.criado_em,

@@ -47,6 +47,8 @@ next-env.d.ts
 *.cer
 *.key
 wallet-credenciais/
+*service-account*.json
+*credentials*.json
 
 # supabase local
 supabase/.branches

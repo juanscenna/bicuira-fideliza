@@ -15,17 +15,24 @@ const BARRA = 10;
 export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/selos/[slug]/[arquivo]">) {
   const { slug, arquivo } = await params;
   const m = /^(\d{1,2})-(\d{1,2})(?:-(morador|turista))?\.png$/.exec(arquivo);
-  if (!m) return new Response("Não encontrado", { status: 404 });
+  if (!m || !/^[a-z0-9-]{3,60}$/.test(slug)) return new Response("Não encontrado", { status: 404 });
   const meta = Math.min(Math.max(Number(m[2]), 1), 20);
   const feitos = Math.min(Number(m[1]), meta);
 
   const tema = TEMAS[temaDo(slug)];
   const f = tema.faixa;
-  const recompensa = m[3] ? await recompensaDo(slug, m[3]) : null;
-  // as imagens vão embutidas (data URI): o gerador não busca endereços do próprio servidor
-  const [imgFeito, imgVazio] = tema.selos ? await Promise.all([embutir(tema.selos.feito), embutir(tema.selos.vazio)]) : [null, null];
-  // fonte pesada (Montserrat 900, licença OFL), a mesma família dos cartões web
-  const fonte = await fetch(`${SITE_URL}/temas/rosa-norte/montserrat-900.woff`).then((r) => r.arrayBuffer());
+  let recompensa: string | null, imgFeito: string | null, imgVazio: string | null, fonte: ArrayBuffer;
+  try {
+    recompensa = m[3] ? await recompensaDo(slug, m[3]) : null;
+    // as imagens vão embutidas (data URI): o gerador não busca endereços do próprio servidor
+    [imgFeito, imgVazio] = tema.selos ? await Promise.all([embutir(tema.selos.feito), embutir(tema.selos.vazio)]) : [null, null];
+    // fonte pesada (Montserrat 900, licença OFL), a mesma família dos cartões web
+    fonte = await buscar("/temas/rosa-norte/montserrat-900.woff");
+  } catch (erro) {
+    // imagem incompleta não pode sair: ficaria em cache por 1 ano
+    console.error("[wallet:selos]", erro);
+    return new Response("Imagem indisponível", { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
   const porLinha = meta <= 5 ? meta : Math.ceil(meta / 2);
   const linhas = Math.ceil(meta / porLinha);
   // no celular a faixa aparece a ~1/3 do tamanho: textos com 30 px ou mais aqui para continuarem legíveis
@@ -125,12 +132,13 @@ function Presente({ cor, lado }: { cor: string; lado: number }) {
 
 /** Texto da recompensa do plano (o mesmo do cartão web). Curto o bastante para 2 linhas. */
 async function recompensaDo(slug: string, plano: string) {
-  const { data } = await supabaseAdmin()
+  const { data, error } = await supabaseAdmin()
     .from("planos")
     .select("recompensa_texto, estabelecimentos!inner(slug)")
     .eq("estabelecimentos.slug", slug)
     .eq("tipo", plano)
     .maybeSingle();
+  if (error) throw new Error(error.message);
   const texto = (data?.recompensa_texto as string | undefined)?.trim();
   if (!texto) return null;
   if (texto.length <= 45) return texto;
@@ -140,6 +148,12 @@ async function recompensaDo(slug: string, plano: string) {
 }
 
 async function embutir(caminho: string) {
+  return `data:image/png;base64,${Buffer.from(await buscar(caminho)).toString("base64")}`;
+}
+
+/** Arquivo público do próprio site (falha em vez de devolver uma página de erro como se fosse o arquivo). */
+async function buscar(caminho: string) {
   const r = await fetch(`${SITE_URL}${caminho}`);
-  return `data:image/png;base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}`;
+  if (!r.ok) throw new Error(`${caminho}: ${r.status}`);
+  return r.arrayBuffer();
 }

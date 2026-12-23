@@ -12,8 +12,11 @@ import { processarCampanha } from "@/lib/notificacoes/campanhas";
 import { PUBLICOS, type TipoAutomatica, type TipoPublico } from "@/lib/notificacoes/regras";
 
 function publicoValido(p: Publico): Publico | null {
-  if (!(p?.tipo in PUBLICOS)) return null;
-  return p.tipo === "selecao" ? { tipo: "selecao", clientes: (p.clientes ?? []).slice(0, 2000) } : { tipo: p.tipo as TipoPublico };
+  // vem do navegador: o formato é conferido aqui, não só o tipo do TypeScript
+  if (typeof p?.tipo !== "string" || !Object.hasOwn(PUBLICOS, p.tipo)) return null;
+  if (p.tipo !== "selecao") return { tipo: p.tipo as TipoPublico };
+  if (!Array.isArray(p.clientes)) return null;
+  return { tipo: "selecao", clientes: p.clientes.filter((id) => typeof id === "string" && /^[0-9a-f-]{36}$/.test(id)).slice(0, 2000) };
 }
 
 export async function preverPublico(publico: Publico) {
@@ -30,6 +33,7 @@ export type ResultadoCampanha = { ok: true; agendada: boolean; resumo?: Resumo; 
 export async function criarCampanha(texto: string, publico: Publico, agendarPara: string | null): Promise<ResultadoCampanha> {
   const sessao = await exigirDono();
   if (!sessao.estabelecimento.ativo) return { ok: false, erro: "Estabelecimento desativado. Fale com a Bicuíra." };
+  if (typeof texto !== "string") return { ok: false, erro: "Escreva a mensagem." };
   const limpo = texto.replace(/\s+/g, " ").trim();
   if (limpo.length < 3) return { ok: false, erro: "Escreva a mensagem." };
   if (limpo.length > LIMITE_MENSAGEM) return { ok: false, erro: `A mensagem pode ter até ${LIMITE_MENSAGEM} caracteres.` };

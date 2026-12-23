@@ -27,7 +27,7 @@ export default async function Avisos({ searchParams }: PageProps<"/painel/avisos
       .map(([k, v]) => [k, traduzir(pontos && k === "recompensa" ? "Com pontos para trocar" : v, termos)]),
   ) as typeof PUBLICOS;
   const sp = await searchParams;
-  const aba: Aba = typeof sp.aba === "string" && sp.aba in ABAS ? (sp.aba as Aba) : "nova";
+  const aba: Aba = typeof sp.aba === "string" && Object.hasOwn(ABAS, sp.aba) ? (sp.aba as Aba) : "nova";
   const supabase = await supabaseServidor();
 
   return (

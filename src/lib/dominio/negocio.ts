@@ -11,7 +11,7 @@ export const TIPOS_NEGOCIO: Record<TipoNegocio, string> = {
   pousada: "Pousada",
 };
 
-export const ehTipoNegocio = (v: unknown): v is TipoNegocio => typeof v === "string" && v in TIPOS_NEGOCIO;
+export const ehTipoNegocio = (v: unknown): v is TipoNegocio => typeof v === "string" && Object.hasOwn(TIPOS_NEGOCIO, v);
 
 /** Pousada: 1 selo por estadia, sem gasto mínimo (o valor é opcional, só para métricas). */
 export const selaPorEstadia = (tipo: TipoNegocio) => tipo === "pousada";

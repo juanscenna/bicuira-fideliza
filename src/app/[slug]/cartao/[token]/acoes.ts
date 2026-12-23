@@ -59,6 +59,8 @@ export async function apagarMeusDados(slug: string, token: string, telefoneDigit
     .is("anonimizado_em", null)
     .maybeSingle();
   if (!cliente) return { ok: false };
+  const { data: permitido } = await supabaseAdmin().rpc("consumir_limite", { p_chave: `apagar:${cliente.id}`, p_maximo: 5, p_janela_segundos: 3600 });
+  if (permitido !== true) return { ok: false, erro: "Muitas tentativas seguidas. Espere uma hora e tente de novo." };
   const telefone = normalizarTelefone(telefoneDigitado);
   if (!telefone || telefone !== cliente.telefone) {
     return { ok: false, erro: "O celular não confere com o do cadastro deste cartão." };
