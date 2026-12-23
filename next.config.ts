@@ -30,8 +30,25 @@ const cabecalhosSeguranca = [
   { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
+// O endereço antigo está em QR Codes já impressos: as páginas de entrada levam ao domínio novo.
+// Ficam de fora (continuam respondendo no antigo) os cartões já criados, por causa das notificações e do
+// ícone na tela inicial, e a /api, que os cartões salvos no Wallet consultam. Temporário (307) para o
+// navegador não gravar o destino: se o domínio mudar, a mesma placa continua servindo.
+const ENDERECO_ANTIGO = "bicuira-fideliza.vercel.app";
+const DOMINIO = "https://bicuirafideliza.com.br";
+// "[^/.]+" = nome de página, sem pegar arquivos como /sw.js
+const PAGINAS_DE_ENTRADA = ["/", "/:pagina([^/.]+)", "/:slug([^/.]+)/privacidade", "/painel/:resto*", "/admin/:resto*"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return PAGINAS_DE_ENTRADA.map((source) => ({
+      source,
+      has: [{ type: "host" as const, value: ENDERECO_ANTIGO }],
+      destination: DOMINIO + source.replace(/\(.*?\)/g, ""),
+      permanent: false,
+    }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: cabecalhosSeguranca }];
   },
