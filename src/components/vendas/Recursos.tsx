@@ -1,33 +1,44 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
 import { RECURSOS } from "./conteudo";
 
-// Quadros de recursos da página inicial. Os desenhos são ilustração, com nomes e valores inventados.
-
-const CLIENTES = [
-  { nome: "Ana", visitas: "6 visitas", situacao: "Voltou hoje", sumiu: false },
-  { nome: "Carlos", visitas: "3 visitas", situacao: "Voltou ontem", sumiu: false },
-  { nome: "Júlia", visitas: "4 visitas", situacao: "Há 45 dias", sumiu: true },
+// Os nomes dos números são os mesmos de /painel/metricas; os valores são inventados (38 de 90 clientes = 42%).
+const NUMEROS = [
+  { rotulo: "Clientes que retornaram", valor: "38" },
+  { rotulo: "Ticket médio (retorno)", valor: "R$\u00a074" },
 ];
 
-// Um desenho só (a lista de clientes) e os quatro recursos em texto simples.
+// Um desenho só (o painel de métricas com o convite para chamar quem sumiu) e os recursos em texto simples.
 export function Recursos() {
   return (
     <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
       <div>
-        <div aria-hidden className="rounded-3xl bg-restinga p-5 sm:p-8">
-          <div className="rounded-2xl bg-areia px-5 text-carvao">
-            {CLIENTES.map((c) => (
-              <div key={c.nome} className="flex items-center gap-3 border-b border-restinga/20 py-3.5 last:border-0">
-                <span className="flex-1 leading-tight">
-                  <span className="block font-semibold">{c.nome}</span>
-                  <span className="text-sm">{c.visitas}</span>
-                </span>
-                <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${c.sumiu ? "border-2 border-carvao/50" : "bg-lima"}`}>
-                  {c.situacao}
-                </span>
+        <div aria-hidden className="rounded-3xl bg-restinga p-6 text-areia sm:p-8">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="font-semibold">Taxa de retorno</span>
+            <span className="text-sm">30 dias</span>
+          </div>
+          <p className="mt-1 font-titulo text-6xl leading-none text-lima">42%</p>
+          <div className="mt-4 h-2.5 rounded-full bg-areia/20">
+            <div className="h-full w-[42%] rounded-full bg-lima" />
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-5 border-t border-areia/25 pt-4">
+            {NUMEROS.map((n) => (
+              <div key={n.rotulo} className="flex flex-col justify-between gap-1">
+                <span className="text-sm leading-snug">{n.rotulo}</span>
+                <span className="font-titulo text-2xl">{n.valor}</span>
               </div>
             ))}
+          </div>
+          <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-areia p-4 text-carvao">
+            <span className="leading-tight">
+              <span className="block font-semibold">12 clientes sumidos</span>
+              <span className="text-sm">Há 30 dias sem vir</span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-lima px-3 py-2.5 text-sm font-semibold">
+              <Send className="size-4" />
+              Chamar de volta
+            </span>
           </div>
         </div>
         <p className="mt-3 text-sm">Ilustração com dados de exemplo.</p>

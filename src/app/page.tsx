@@ -78,7 +78,7 @@ export default function Inicio() {
 
         <section className="bg-restinga/10">
           <div className={`${LARGURA} py-16 sm:py-24 lg:py-20`}>
-            <h2 className={`${TITULO} max-w-md text-restinga lg:max-w-none`}>Você cuida da casa. O painel lembra dos clientes.</h2>
+            <h2 className={`${TITULO} max-w-2xl text-restinga`}>Veja quantos clientes voltam e chame de volta quem sumiu</h2>
             <Recursos />
           </div>
         </section>
