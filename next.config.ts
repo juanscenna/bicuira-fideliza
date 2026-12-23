@@ -42,12 +42,14 @@ const PAGINAS_DE_ENTRADA = ["/", "/:pagina([^/.]+)", "/:slug([^/.]+)/privacidade
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return PAGINAS_DE_ENTRADA.map((source) => ({
+    const entrada = PAGINAS_DE_ENTRADA.map((source) => ({
       source,
       has: [{ type: "host" as const, value: ENDERECO_ANTIGO }],
       destination: DOMINIO + source.replace(/\(.*?\)/g, ""),
       permanent: false,
     }));
+    // As páginas por tipo de negócio ficaram pouco tempo no ar e viraram uma só (docs/DECISOES.md, 102).
+    return [...entrada, { source: "/cartao-fidelidade/:tipo*", destination: "/", permanent: true }];
   },
   async headers() {
     return [

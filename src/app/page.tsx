@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Palette, Undo2, Users } from "lucide-react";
-import { DEFINICAO, enderecoDo, PASSOS, PERGUNTAS, RECURSOS, SEGMENTOS } from "@/components/vendas/conteudo";
+import { ArrowRight } from "lucide-react";
+import { DEFINICAO, linkWhatsApp, PASSOS, PERGUNTAS, SEGMENTOS } from "@/components/vendas/conteudo";
+import { ICONES } from "@/components/vendas/icones";
 import {
+  AvisoWhatsApp,
   BotaoWhatsApp,
   Cabecalho,
   ChamadaFinal,
@@ -11,21 +13,28 @@ import {
   LARGURA,
   MesGratis,
   ORGANIZACAO,
+  Passos,
   Perguntas,
   perguntasEstruturadas,
   Rodape,
   TITULO,
 } from "@/components/vendas/Pecas";
+import { Recursos } from "@/components/vendas/Recursos";
 import { metadadosDeVenda } from "@/components/vendas/seo";
 import { Simulador } from "@/components/vendas/Simulador";
+import { TituloDigitado } from "@/components/vendas/TituloDigitado";
 import { SITE_URL } from "@/lib/env";
 
 const DESCRICAO =
-  "Cartão fidelidade digital com selos ou pontos no celular do cliente, sem aplicativo e com a cara da sua casa. Primeiro mês grátis. Veja como funciona.";
+  "Cartão fidelidade digital para restaurante, bar, cafeteria, pousada, barbearia e salão. Pontos ou selos no celular, sem aplicativo. Primeiro mês grátis.";
 
 export const metadata = metadadosDeVenda("Cartão fidelidade digital sem aplicativo | Bicuíra Fideliza", DESCRICAO, "/");
 
-const ICONES = { cartao: Palette, clientes: Users, avisos: MessageCircle, desfazer: Undo2 };
+const CLARO = "bg-restinga/10 text-restinga";
+const LIMA = "bg-lima text-restinga";
+const ESCURO = "bg-carvao text-areia";
+/** cor de cada quadro, na ordem de SEGMENTOS */
+const CORES = [LIMA, ESCURO, CLARO, CLARO, LIMA, ESCURO];
 
 // Página de vendas: quem chega dos vídeos e do Google cai aqui. Textos em components/vendas/conteudo.ts.
 export default function Inicio() {
@@ -46,21 +55,21 @@ export default function Inicio() {
           perguntasEstruturadas(PERGUNTAS),
         ]}
       />
-      <Cabecalho />
+      <Cabecalho atual="/" />
       <main id="conteudo">
         <section className="bg-lima text-carvao">
-          <div className={`${LARGURA} grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16`}>
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-8 sm:px-8 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
             <div>
-              <h1 className="font-titulo text-[clamp(2.2rem,9.2vw,4rem)] leading-[1.03] text-balance text-restinga">
-                Cartão fidelidade digital que não fica esquecido em casa
-              </h1>
-              <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
-                Ele mora no celular do seu cliente. A cada visita, junta selos ou pontos, e você descobre quem volta.
-              </p>
-              <BotaoWhatsApp>Quero ver na minha casa</BotaoWhatsApp>
-              <Garantias />
+              <TituloDigitado />
+            <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
+              Ele mora no celular do seu cliente e não fica esquecido em casa. A cada visita, junta pontos ou selos, e
+              você descobre quem volta.
+            </p>
+            <BotaoWhatsApp>Quero ver no meu negócio</BotaoWhatsApp>
+            <AvisoWhatsApp />
+            <Garantias />
             </div>
-            <Simulador segmento="restaurante" comEscolha />
+            <Simulador />
           </div>
         </section>
 
@@ -69,40 +78,61 @@ export default function Inicio() {
             <h2 className={`${TITULO} text-restinga`}>O que é o Bicuíra Fideliza</h2>
             <p className="text-lg leading-relaxed">{DEFINICAO}</p>
           </div>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {PASSOS.map((p, i) => (
-              <li key={p.titulo} className="border-t-4 border-restinga pt-4">
-                <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
-                <h3 className="mt-2 font-titulo text-xl text-restinga">{p.titulo}</h3>
-                <p className="mt-1 leading-relaxed">{p.texto}</p>
-              </li>
-            ))}
-          </ol>
+          <Passos itens={PASSOS} />
+          <Link
+            href="/como-funciona"
+            className="mt-6 inline-block min-h-11 py-2 font-semibold text-restinga underline underline-offset-4"
+          >
+            Ver como funciona para você e para o cliente{" "}
+            <ArrowRight aria-hidden className="inline size-5" />
+          </Link>
         </section>
 
         <section id="para-quem" className={`${LARGURA} scroll-mt-16 pb-16 sm:pb-24`}>
-          <h2 className={`${TITULO} max-w-3xl text-restinga`}>Um programa de fidelidade para cada tipo de casa</h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed">
-            Quem toma café todo dia e quem se hospeda uma vez por ano não juntam prêmio do mesmo jeito. A regra do cartão
-            muda com o seu negócio.
-          </p>
-          <ul className="mt-10 grid border-t-2 border-restinga md:grid-cols-2 md:gap-x-12">
-            {SEGMENTOS.map((s) => (
-              <li key={s.id} className="border-b border-restinga/30">
-                <Link href={enderecoDo(s)} className="group flex h-full items-start gap-4 py-6">
-                  <span className="flex-1">
-                    <span className="block font-titulo text-xl text-restinga underline-offset-4 group-hover:underline">
-                      {s.rotulo}
-                    </span>
-                    <span className="mt-1 block leading-relaxed">{s.resumo}</span>
-                  </span>
-                  <ArrowRight
-                    aria-hidden
-                    className="mt-1.5 size-6 shrink-0 text-restinga transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </Link>
-              </li>
-            ))}
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li className="flex flex-col justify-between gap-4 rounded-3xl bg-restinga p-6 text-areia sm:col-span-2 sm:gap-10 sm:p-8 lg:col-span-1 lg:row-span-2">
+              <h2 className="font-titulo text-3xl leading-[1.1] text-balance">
+                Um programa de fidelidade para cada tipo de casa
+              </h2>
+              <div>
+                <p className="mb-5 leading-relaxed">
+                  Pontos ou selos, você escolhe. Os prêmios destes quadros são exemplos: os seus saem do seu cardápio ou da sua tabela.
+                </p>
+                <a
+                  href={linkWhatsApp("Olá! Quero ajuda para montar os prêmios do cartão fidelidade do meu negócio.")}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-12 items-center rounded-xl bg-lima px-4 py-2 text-center leading-tight font-semibold text-carvao transition-colors hover:bg-areia"
+                >
+                  Montar meus prêmios
+                </a>
+              </div>
+            </li>
+            {SEGMENTOS.map((s, i) => {
+              const Icone = ICONES[s.id];
+              return (
+                <li key={s.id} className={`flex flex-col rounded-3xl p-5 sm:p-6 ${CORES[i]}`}>
+                  <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-8">
+                    <Icone aria-hidden className="size-9 shrink-0 sm:size-10" strokeWidth={1.75} />
+                    <h3 className="leading-tight">
+                      <span className="block text-sm">Cartão fidelidade para</span>
+                      <span className="block font-titulo text-xl">{s.rotulo}</span>
+                    </h3>
+                  </div>
+                  <p className="mt-3 mb-4 leading-relaxed">{s.resumo}</p>
+                  <dl className="mt-auto space-y-1 border-t border-current/30 pt-3 text-sm">
+                    <div className="flex justify-between gap-3">
+                      <dt>{s.pontos.premios[1].pontos} pontos</dt>
+                      <dd className="text-right font-semibold">{s.pontos.premios[1].nome}</dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt>{s.selos.total} selos</dt>
+                      <dd className="text-right font-semibold">{s.selos.premio}</dd>
+                    </div>
+                  </dl>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
@@ -110,24 +140,13 @@ export default function Inicio() {
 
         <section className={`${LARGURA} pt-16 sm:pt-24`}>
           <h2 className={`${TITULO} max-w-2xl text-restinga`}>Você cuida da casa. O painel lembra dos clientes.</h2>
-          <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-            {RECURSOS.map((r) => {
-              const Icone = ICONES[r.icone];
-              return (
-                <li key={r.titulo}>
-                  <Icone aria-hidden className="size-9 text-sol" strokeWidth={1.75} />
-                  <h3 className="mt-3 text-xl font-semibold text-restinga">{r.titulo}</h3>
-                  <p className="mt-1.5 leading-relaxed">{r.texto}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <Recursos />
           <Link
             href="/funcionalidades"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-restinga underline underline-offset-4"
+            className="mt-8 inline-block min-h-11 py-2 font-semibold text-restinga underline underline-offset-4"
           >
-            Ver todas as funcionalidades do cartão fidelidade
-            <ArrowRight aria-hidden className="size-5" />
+            Ver todas as funcionalidades do cartão fidelidade{" "}
+            <ArrowRight aria-hidden className="inline size-5" />
           </Link>
         </section>
 

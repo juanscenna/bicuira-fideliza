@@ -3,37 +3,45 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Plus, X } from "lucide-react";
 import { SITE_URL } from "@/lib/env";
-import { DIGITAL, enderecoDo, INSTAGRAM, linkWhatsApp, PAPEL, SEGMENTOS, type Pergunta, type Segmento } from "./conteudo";
+import { ABAS, DIGITAL, INSTAGRAM, linkWhatsApp, MES_GRATIS, PAPEL, type Pergunta } from "./conteudo";
+import { MenuCelular } from "./MenuCelular";
 
-// Peças das páginas de vendas (/ e /cartao-fidelidade/<tipo>).
+// Peças das páginas de vendas (/, /funcionalidades e /como-funciona).
 
 export const LARGURA = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 export const TITULO = "font-titulo text-[1.9rem] leading-[1.1] text-balance sm:text-[2.6rem]";
 const LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export function BotaoWhatsApp({
-  segmento,
   tom = "escuro",
+  mensagem,
   children,
 }: {
-  segmento?: Segmento;
   tom?: "escuro" | "lima";
+  /** o que já vem escrito na conversa */
+  mensagem?: string;
   children: ReactNode;
 }) {
   const cor = tom === "lima" ? "bg-lima text-carvao hover:bg-areia" : "bg-restinga text-areia hover:bg-carvao";
   return (
     <a
-      href={linkWhatsApp(segmento)}
+      href={linkWhatsApp(mensagem)}
       target="_blank"
       rel="noopener"
-      className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-7 text-center text-lg font-semibold transition-colors sm:w-auto ${cor}`}
+      className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 transition-colors sm:w-auto ${cor}`}
     >
       {children}
+      <ArrowRight aria-hidden className="size-5 shrink-0" />
     </a>
   );
 }
 
-export function Cabecalho({ segmento }: { segmento?: Segmento }) {
+/** Embaixo do botão principal: diz para onde ele leva. */
+export function AvisoWhatsApp() {
+  return <p className="mt-3 text-sm">A conversa abre no WhatsApp. Você vê os valores antes de começar.</p>;
+}
+
+export function Cabecalho({ atual }: { atual: string }) {
   return (
     <>
       <a
@@ -51,35 +59,35 @@ export function Cabecalho({ segmento }: { segmento?: Segmento }) {
               width={1914}
               height={462}
               sizes="200px"
-              className="h-auto w-[9.25rem] sm:w-48"
+              className="h-auto w-[9.25rem] max-[359px]:w-[7rem] sm:w-48"
               priority
             />
           </Link>
           <nav aria-label="Principal" className="hidden gap-6 text-sm font-semibold text-restinga lg:flex">
-            <Link href="/#como-funciona" className={LINK}>
-              Como funciona
-            </Link>
-            <Link href="/funcionalidades" className={LINK}>
-              Funcionalidades
-            </Link>
-            <Link href="/#para-quem" className={LINK}>
-              Para quem
-            </Link>
-            <a href="#perguntas" className={LINK}>
-              Perguntas
-            </a>
+            {ABAS.map((a) => (
+              <Link
+                key={a.href}
+                href={a.href}
+                aria-current={a.href === atual ? "page" : undefined}
+                className={`${LINK} decoration-2 aria-[current]:underline`}
+              >
+                {a.nome}
+              </Link>
+            ))}
           </nav>
-          <Link href="/entrar" className={`${LINK} px-1.5 text-sm font-semibold text-restinga`}>
+          <Link href="/entrar" className={`${LINK} px-1.5 text-sm font-semibold text-restinga max-lg:hidden`}>
             Entrar
           </Link>
           <a
-            href={linkWhatsApp(segmento)}
+            href={linkWhatsApp()}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-11 items-center rounded-xl bg-restinga px-4 text-sm font-semibold text-areia transition-colors hover:bg-carvao"
+            className="inline-flex min-h-11 items-center rounded-xl bg-restinga px-3.5 text-sm font-semibold whitespace-nowrap text-areia transition-colors hover:bg-carvao sm:px-4"
           >
-            WhatsApp
+            <span className="sm:hidden">Testar grátis</span>
+            <span className="hidden sm:inline">Ver no meu negócio</span>
           </a>
+          <MenuCelular atual={atual} />
         </div>
       </header>
     </>
@@ -128,12 +136,34 @@ export function Comparacao() {
             </ul>
           </div>
         </div>
+        <div className="mt-10">
+          <BotaoWhatsApp tom="lima" mensagem="Olá! Quero trocar o cartão de papel do meu negócio pelo digital.">
+            Trocar o papel pelo digital
+          </BotaoWhatsApp>
+        </div>
       </div>
     </section>
   );
 }
 
-export function MesGratis({ segmento }: { segmento?: Segmento }) {
+/** Lista numerada: "como funciona" para o cliente e para o dono */
+export function Passos({ itens }: { itens: { titulo: string; texto: string }[] }) {
+  return (
+    <ol className="mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+      {itens.map((p, i) => (
+        <li key={p.titulo} className="grid grid-cols-[3rem_1fr] border-t-4 border-restinga pt-4 sm:block">
+          <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
+          <div className="sm:mt-2">
+            <h3 className="font-titulo text-xl text-restinga">{p.titulo}</h3>
+            <p className="mt-1 leading-relaxed">{p.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function MesGratis() {
   return (
     <section className={`${LARGURA} grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16`}>
       <div>
@@ -142,12 +172,18 @@ export function MesGratis({ segmento }: { segmento?: Segmento }) {
           Você manda a logo, as cores e os prêmios. A Bicuíra prepara o cartão, o QR Code para imprimir e o acesso ao
           painel, e mostra para a sua equipe como usar.
         </p>
-        <BotaoWhatsApp segmento={segmento}>Começar meu mês grátis</BotaoWhatsApp>
+        <BotaoWhatsApp mensagem="Olá! Quero começar o primeiro mês grátis do Bicuíra Fideliza.">
+          Começar meu mês grátis
+        </BotaoWhatsApp>
       </div>
-      <p className="self-end border-t-4 border-sol pt-5 text-lg leading-relaxed">
-        Depois do primeiro mês, o serviço é pago. Você recebe todos os valores no WhatsApp{" "}
-        <strong>antes de começar</strong>, para decidir sem surpresa.
-      </p>
+      <dl className="self-center rounded-3xl bg-restinga/10 px-6 sm:px-8">
+        {MES_GRATIS.map((m) => (
+          <div key={m.quando} className="border-b border-restinga/25 py-5 last:border-0">
+            <dt className="font-titulo text-xl text-restinga">{m.quando}</dt>
+            <dd className="mt-1 leading-relaxed">{m.texto}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -177,15 +213,17 @@ export function Perguntas({ titulo, perguntas }: { titulo: string; perguntas: Pe
   );
 }
 
-export function ChamadaFinal({ segmento }: { segmento?: Segmento }) {
+export function ChamadaFinal() {
   return (
-    <section className="bg-carvao text-areia">
+    <section className="bg-lima text-restinga">
       <div className={`${LARGURA} grid gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-end`}>
-        <h2 className={`${TITULO} max-w-2xl`}>Me conta da sua casa e eu te mostro o cartão dela</h2>
-        <BotaoWhatsApp segmento={segmento} tom="lima">
-          Chamar no WhatsApp
-          <ArrowRight aria-hidden className="size-5" />
-        </BotaoWhatsApp>
+        <h2 className={`${TITULO} max-w-2xl`}>Veja o cartão com a sua marca antes de decidir</h2>
+        <div>
+          <BotaoWhatsApp mensagem="Olá! Quero ver como fica o cartão fidelidade com a minha marca.">
+            Quero ver com a minha marca
+          </BotaoWhatsApp>
+          <AvisoWhatsApp />
+        </div>
       </div>
     </section>
   );
@@ -193,9 +231,9 @@ export function ChamadaFinal({ segmento }: { segmento?: Segmento }) {
 
 export function Rodape() {
   return (
-    <footer className="bg-carvao pb-10 text-areia">
+    <footer className="bg-carvao pt-12 pb-10 text-areia">
       <div className={LARGURA}>
-        <div className="grid gap-8 border-t border-areia/30 pt-10 sm:grid-cols-[1.2fr_1.4fr_1fr]">
+        <div className="grid gap-8 sm:grid-cols-[1.2fr_1.4fr_1fr]">
           <div>
             <Image src="/bicuira/simbolo-areia.png" alt="" width={411} height={215} className="h-9 w-auto" />
             <p className="mt-3 font-display text-xl">Bicuíra Fideliza</p>
@@ -205,13 +243,17 @@ export function Rodape() {
               Garopaba, Praia do Rosa e região, SC.
             </p>
           </div>
-          <nav aria-label="Cartão fidelidade por tipo de negócio">
-            <p className="font-semibold">Cartão fidelidade para</p>
+          <nav aria-label="Rodapé">
+            <p className="font-semibold">Conheça</p>
             <ul className="mt-1 grid grid-cols-2 gap-x-4 text-sm">
-              {SEGMENTOS.map((s) => (
-                <li key={s.id}>
-                  <Link href={enderecoDo(s)} className={LINK}>
-                    {s.rotulo}
+              {[
+                ...ABAS,
+                { nome: "Para quem", href: "/#para-quem" },
+                { nome: "Perguntas", href: "/#perguntas" },
+              ].map(({ nome, href }) => (
+                <li key={href}>
+                  <Link href={href} className={LINK}>
+                    {nome}
                   </Link>
                 </li>
               ))}
@@ -229,11 +271,6 @@ export function Rodape() {
                 <a href={INSTAGRAM.url} target="_blank" rel="noopener" className={LINK}>
                   Instagram {INSTAGRAM.nome}
                 </a>
-              </li>
-              <li>
-                <Link href="/funcionalidades" className={LINK}>
-                  Funcionalidades
-                </Link>
               </li>
               <li>
                 <Link href="/entrar" className={LINK}>
@@ -262,6 +299,15 @@ export const ORGANIZACAO = {
   logo: `${SITE_URL}/bicuira/icon-512.png`,
   sameAs: [INSTAGRAM.url],
 };
+
+/** caminho da página para o Google: Início > nome */
+export const trilha = (nome: string, caminho: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: nome, item: `${SITE_URL}${caminho}` },
+  ],
+});
 
 export const perguntasEstruturadas = (perguntas: Pergunta[]) => ({
   "@type": "FAQPage",

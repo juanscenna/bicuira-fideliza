@@ -1,110 +1,110 @@
 import type { CSSProperties } from "react";
 import { Check, Star } from "lucide-react";
-import type { Segmento } from "./conteudo";
+import type { Modelo, Segmento } from "./conteudo";
 
 // Cartão ilustrativo das páginas de vendas: preenche uma vez ao aparecer e fica parado.
 // Só CSS (classes venda-*, em globals.css): sem JavaScript ou com movimento reduzido, já aparece pronto.
 /** `valor`: selos ou pontos que o cartão mostra agora */
-export function CartaoExemplo({ segmento, valor }: { segmento: Segmento; valor: number }) {
-  const { cores, cartao } = segmento;
-  // o que já estava no cartão ao abrir entra em sequência; o que a pessoa acrescenta aparece na hora
-  const inicial = cartao.modelo === "selos" ? cartao.feitos : cartao.saldo;
-  const proximo = cartao.modelo === "pontos" ? cartao.premios.find((p) => p.pontos > valor) : undefined;
+export function CartaoExemplo({ segmento, modelo, valor }: { segmento: Segmento; modelo: Modelo; valor: number }) {
+  const { cores, casa, pontos, selos } = segmento;
   const resumo =
-    cartao.modelo === "selos"
-      ? `${valor} de ${cartao.total} selos; prêmio: ${cartao.premio}`
-      : `${valor} pontos; prêmios: ${cartao.premios.map((p) => `${p.nome} com ${p.pontos}`).join(", ")}`;
+    modelo === "selos"
+      ? `${valor} de ${selos.total} selos; prêmio: ${selos.premio}`
+      : `${valor} pontos; prêmios: ${pontos.premios.map((p) => `${p.nome} com ${p.pontos}`).join(", ")}`;
 
   return (
     <div
       role="img"
-      aria-label={`Exemplo de cartão: ${segmento.casa}, ${resumo}`}
-      className="flex min-h-[25rem] w-full flex-col rounded-[2rem] p-6 sm:p-7"
+      aria-label={`Exemplo de cartão: ${casa}, ${resumo}`}
+      className="flex min-h-[24rem] w-full flex-col rounded-[2rem] p-6 sm:p-7"
       style={{ background: cores.fundo, color: cores.texto }}
     >
-      <p className="text-sm">Cartão fidelidade</p>
-      <p className="font-titulo text-2xl leading-tight">{segmento.casa}</p>
-
-      {cartao.modelo === "selos" ? (
-        <>
-          <ul className="mt-7 grid grid-cols-5 gap-2.5">
-            {Array.from({ length: cartao.total }, (_, i) => (
-              <li
-                key={i}
-                className="relative aspect-square rounded-full border-2 border-dashed"
-                style={{ borderColor: `${cores.texto}66` }}
-              >
-                {i < valor && (
-                  <span
-                    className="venda-selo absolute -inset-0.5 grid place-items-center rounded-full"
-                    style={{
-                      background: cores.destaque,
-                      color: cores.sobreDestaque,
-                      animationDelay: i < inicial ? `${300 + i * 130}ms` : "0ms",
-                    }}
-                  >
-                    <Star className="size-1/2" fill="currentColor" />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto pt-6">
-            <p>
-              {valor === cartao.total
-                ? "Prêmio liberado"
-                : cartao.total - valor === 1
-                  ? "Falta 1 selo para ganhar"
-                  : `Faltam ${cartao.total - valor} selos para ganhar`}
-            </p>
-            <p className="font-titulo text-2xl leading-tight" style={{ color: cores.destaque }}>
-              {cartao.premio}
-            </p>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="mt-5 flex items-baseline gap-2">
-            <span
-              className="venda-saldo font-titulo text-6xl leading-none tabular-nums"
-              style={{ color: cores.destaque, "--venda-n": valor } as CSSProperties}
-            />
-            <span className="font-semibold">pontos</span>
-          </p>
-                        <div className="mt-4 h-3 overflow-hidden rounded-full" style={{ background: `${cores.texto}33` }}>
-                <div
-                  className="venda-barra h-full origin-left rounded-full"
-                  style={{ background: cores.destaque, transform: `scaleX(${proximo ? valor / proximo.pontos : 1})` }}
-                />
-              </div>
-              <p className="mt-2 text-sm">
-                {proximo ? `Faltam ${proximo.pontos - valor} para ${proximo.nome.toLowerCase()}` : "Todos os prêmios liberados"}
-              </p>
-          <ul className="mt-auto pt-5">
-            {cartao.premios.map((p) => {
-              const liberado = p.pontos <= valor;
-              return (
-                <li
-                  key={p.pontos}
-                  className="flex min-h-11 items-center gap-3 border-t"
-                  style={{ borderColor: `${cores.texto}33` }}
-                >
-                  <span className="w-12 font-semibold tabular-nums">{p.pontos}</span>
-                  <span className="flex-1">{p.nome}</span>
-                  {liberado && (
-                    <span
-                      className="venda-selo grid size-7 place-items-center rounded-full"
-                      style={{ background: cores.destaque, color: cores.sobreDestaque, animationDelay: p.pontos <= inicial ? "1300ms" : "0ms" }}
-                    >
-                      <Check className="size-4" strokeWidth={3} />
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
+      <p className="text-sm">Cartão fidelidade (exemplo)</p>
+      <p className="font-titulo text-2xl leading-tight">{casa}</p>
+      {modelo === "selos" ? <Selos segmento={segmento} valor={valor} /> : <Pontos segmento={segmento} valor={valor} />}
     </div>
+  );
+}
+
+function Selos({ segmento: { cores, selos }, valor }: { segmento: Segmento; valor: number }) {
+  const faltam = selos.total - valor;
+  return (
+    <>
+      <ul className={`my-auto grid gap-2.5 ${selos.total === 8 ? "grid-cols-4 px-6" : "grid-cols-5"}`}>
+        {Array.from({ length: selos.total }, (_, i) => (
+          <li
+            key={i}
+            className="relative aspect-square rounded-full border-2 border-dashed"
+            style={{ borderColor: `${cores.texto}66` }}
+          >
+            {i < valor && (
+              <span
+                className="venda-selo absolute -inset-0.5 grid place-items-center rounded-full"
+                style={{
+                  background: cores.destaque,
+                  color: cores.sobreDestaque,
+                  // o que já estava no cartão entra em sequência; o que a pessoa acrescenta aparece na hora
+                  animationDelay: i < selos.feitos ? `${150 + i * 70}ms` : "0ms",
+                }}
+              >
+                <Star className="size-1/2" fill="currentColor" />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div>
+        <p>
+          {faltam === 0 ? "Prêmio liberado" : faltam === 1 ? "Falta 1 selo para ganhar" : `Faltam ${faltam} selos para ganhar`}
+        </p>
+        <p className="font-titulo text-2xl leading-tight" style={{ color: cores.destaque }}>
+          {selos.premio}
+        </p>
+      </div>
+    </>
+  );
+}
+
+function Pontos({ segmento: { cores, pontos }, valor }: { segmento: Segmento; valor: number }) {
+  const proximo = pontos.premios.find((p) => p.pontos > valor);
+  return (
+    <>
+      <p className="mt-5 flex items-baseline gap-2">
+        <span
+          className="venda-saldo font-titulo text-6xl leading-none tabular-nums"
+          style={{ color: cores.destaque, "--venda-n": valor } as CSSProperties}
+        />
+        <span className="font-semibold">pontos</span>
+      </p>
+      <div className="mt-4 h-3 overflow-hidden rounded-full" style={{ background: `${cores.texto}33` }}>
+        <div
+          className="venda-barra h-full origin-left rounded-full"
+          style={{ background: cores.destaque, transform: `scaleX(${proximo ? valor / proximo.pontos : 1})` }}
+        />
+      </div>
+      <p className="mt-2 text-sm">
+        {proximo ? `Faltam ${proximo.pontos - valor} para ${proximo.nome.toLowerCase()}` : "Todos os prêmios liberados"}
+      </p>
+      <ul className="mt-auto pt-5">
+        {pontos.premios.map((p) => (
+          <li key={p.pontos} className="flex min-h-11 items-center gap-3 border-t" style={{ borderColor: `${cores.texto}33` }}>
+            <span className="w-12 font-semibold tabular-nums">{p.pontos}</span>
+            <span className="flex-1">{p.nome}</span>
+            {p.pontos <= valor && (
+              <span
+                className="venda-selo grid size-7 place-items-center rounded-full"
+                style={{
+                  background: cores.destaque,
+                  color: cores.sobreDestaque,
+                  animationDelay: p.pontos <= pontos.saldo ? "700ms" : "0ms",
+                }}
+              >
+                <Check className="size-4" strokeWidth={3} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
