@@ -106,7 +106,7 @@ export function FichaCliente({
       {/* Identificação */}
       <header className="flex flex-col gap-1">
         <h1 className="font-display text-4xl leading-tight text-restinga">{cliente.nome}</h1>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
           <span className="font-mono font-semibold tracking-wider">{cliente.codigo}</span>
           <span aria-hidden className="text-carvao/40">·</span>
           <span>{cliente.telefone}</span>
@@ -119,7 +119,7 @@ export function FichaCliente({
               }),
             )
           } />
-        </p>
+        </div>
         <p className="text-sm text-carvao/80">
           {cliente.totalVisitas} {cliente.totalVisitas === 1 ? t("visita") : t("visitas")} · {formatarReais(cliente.totalGasto)} registrados
         </p>
