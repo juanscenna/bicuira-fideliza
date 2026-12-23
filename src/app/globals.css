@@ -306,3 +306,33 @@ body {
   font-size: clamp(1.25rem, 5vw, 1.875rem);
   line-height: 1.05;
 }
+
+/* ---- Página de vendas (/): o cartão de exemplo se preenche uma vez e fica parado ---- */
+@property --venda-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes venda-contar {
+  from { --venda-n: 0; }
+}
+.venda-saldo {
+  counter-reset: venda var(--venda-n);
+  animation: venda-contar 1.3s 0.2s ease-out backwards;
+}
+.venda-saldo::after {
+  content: counter(venda);
+}
+.venda-barra {
+  animation: barra 1.3s 0.2s ease-out backwards;
+}
+.venda-selo {
+  animation: carimbo 0.4s ease-out backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .venda-saldo,
+  .venda-barra,
+  .venda-selo {
+    animation: none;
+  }
+}
