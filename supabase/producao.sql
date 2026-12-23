@@ -2697,7 +2697,11 @@ create or replace function public._auditar(
 ) returns void
 language sql security definer set search_path = '' as $$
   insert into public.auditoria (estabelecimento_id, user_id, acao, alvo_tipo, alvo_id, antes, depois, user_agent, ip_hash)
-  values (p_estab, (select auth.uid()), p_acao, p_alvo_tipo, p_alvo_id, p_antes, p_depois, left(p_user_agent, 300),
+  values (p_estab, (select auth.uid()), p_acao, p_alvo_tipo, p_alvo_id,
+          -- a auditoria não pode ser apagada: texto gigante mandado direto ao banco não fica guardado
+          case when octet_length(p_antes::text) > 8000 then '{"cortado": true}'::jsonb else p_antes end,
+          case when octet_length(p_depois::text) > 8000 then '{"cortado": true}'::jsonb else p_depois end,
+          left(p_user_agent, 300),
           -- formato do hash gravado pelo servidor (src/lib/auditoria.ts); qualquer outra coisa não entra
           case when p_ip_hash ~ '^[0-9a-f]{32}$' then p_ip_hash end)
 $$;

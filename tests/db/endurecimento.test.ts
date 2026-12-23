@@ -110,8 +110,14 @@ describe("auditoria e permissões", () => {
       expect(await deveFalhar(a, `select ${coluna} from auditoria`)).toMatch(/permission denied/);
     }
     await a.query("select ajustar_carimbos($1, 1, null, 'x', $2)", [cliente, "f".repeat(2000)]);
+    await a.query("select ajustar_carimbos($1, 1, $2)", [cliente, " ".repeat(20000)]);
     await comoSistema(a);
-    expect((await a.query("select ip_hash from auditoria where acao = 'carimbo.mais' and estabelecimento_id = $1", [ESTAB])).rows).toEqual([{ ip_hash: null }]);
+    const { rows } = await a.query("select ip_hash, length(depois::text) as t from auditoria where acao = 'carimbo.mais' and estabelecimento_id = $1", [ESTAB]);
+    expect(rows).toHaveLength(2);
+    for (const r of rows) {
+      expect(r.ip_hash).toBeNull();
+      expect(r.t).toBeLessThan(8000);
+    }
   });
 
   it("ninguém de fora tem TRUNCATE, e o público não toca nas tabelas internas", async () => {
