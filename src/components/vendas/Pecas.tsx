@@ -3,27 +3,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Plus, X } from "lucide-react";
 import { SITE_URL } from "@/lib/env";
-import { DIGITAL, enderecoDo, INSTAGRAM, linkWhatsApp, MES_GRATIS, PAPEL, SEGMENTOS, type Pergunta, type Segmento } from "./conteudo";
+import { DIGITAL, INSTAGRAM, LINK_WHATSAPP, MES_GRATIS, PAPEL, type Pergunta } from "./conteudo";
 
-// Peças das páginas de vendas (/ e /cartao-fidelidade/<tipo>).
+// Peças das páginas de vendas (/ e /funcionalidades).
 
 export const LARGURA = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 export const TITULO = "font-titulo text-[1.9rem] leading-[1.1] text-balance sm:text-[2.6rem]";
 const LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export function BotaoWhatsApp({
-  segmento,
   tom = "escuro",
   children,
 }: {
-  segmento?: Segmento;
   tom?: "escuro" | "lima";
   children: ReactNode;
 }) {
   const cor = tom === "lima" ? "bg-lima text-carvao hover:bg-areia" : "bg-restinga text-areia hover:bg-carvao";
   return (
     <a
-      href={linkWhatsApp(segmento)}
+      href={LINK_WHATSAPP}
       target="_blank"
       rel="noopener"
       className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-7 text-center text-lg font-semibold transition-colors sm:w-auto ${cor}`}
@@ -33,7 +31,7 @@ export function BotaoWhatsApp({
   );
 }
 
-export function Cabecalho({ segmento }: { segmento?: Segmento }) {
+export function Cabecalho() {
   return (
     <>
       <a
@@ -73,7 +71,7 @@ export function Cabecalho({ segmento }: { segmento?: Segmento }) {
             Entrar
           </Link>
           <a
-            href={linkWhatsApp(segmento)}
+            href={LINK_WHATSAPP}
             target="_blank"
             rel="noopener"
             className="inline-flex min-h-11 items-center rounded-xl bg-restinga px-4 text-sm font-semibold text-areia transition-colors hover:bg-carvao"
@@ -133,7 +131,7 @@ export function Comparacao() {
   );
 }
 
-export function MesGratis({ segmento }: { segmento?: Segmento }) {
+export function MesGratis() {
   return (
     <section className={`${LARGURA} grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16`}>
       <div>
@@ -142,7 +140,7 @@ export function MesGratis({ segmento }: { segmento?: Segmento }) {
           Você manda a logo, as cores e os prêmios. A Bicuíra prepara o cartão, o QR Code para imprimir e o acesso ao
           painel, e mostra para a sua equipe como usar.
         </p>
-        <BotaoWhatsApp segmento={segmento}>Começar meu mês grátis</BotaoWhatsApp>
+        <BotaoWhatsApp>Começar meu mês grátis</BotaoWhatsApp>
       </div>
       <dl className="self-center rounded-3xl bg-restinga/10 px-6 sm:px-8">
         {MES_GRATIS.map((m) => (
@@ -181,12 +179,12 @@ export function Perguntas({ titulo, perguntas }: { titulo: string; perguntas: Pe
   );
 }
 
-export function ChamadaFinal({ segmento }: { segmento?: Segmento }) {
+export function ChamadaFinal() {
   return (
     <section className="bg-lima text-restinga">
       <div className={`${LARGURA} grid gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-end`}>
         <h2 className={`${TITULO} max-w-2xl`}>Me conta da sua casa e eu te mostro o cartão dela</h2>
-        <BotaoWhatsApp segmento={segmento}>
+        <BotaoWhatsApp>
           Chamar no WhatsApp
           <ArrowRight aria-hidden className="size-5" />
         </BotaoWhatsApp>
@@ -209,13 +207,18 @@ export function Rodape() {
               Garopaba, Praia do Rosa e região, SC.
             </p>
           </div>
-          <nav aria-label="Cartão fidelidade por tipo de negócio">
-            <p className="font-semibold">Cartão fidelidade para</p>
+          <nav aria-label="Rodapé">
+            <p className="font-semibold">Conheça</p>
             <ul className="mt-1 grid grid-cols-2 gap-x-4 text-sm">
-              {SEGMENTOS.map((s) => (
-                <li key={s.id}>
-                  <Link href={enderecoDo(s)} className={LINK}>
-                    {s.rotulo}
+              {[
+                ["Como funciona", "/#como-funciona"],
+                ["Para quem", "/#para-quem"],
+                ["Funcionalidades", "/funcionalidades"],
+                ["Perguntas", "/#perguntas"],
+              ].map(([nome, href]) => (
+                <li key={href}>
+                  <Link href={href} className={LINK}>
+                    {nome}
                   </Link>
                 </li>
               ))}
@@ -225,7 +228,7 @@ export function Rodape() {
             <p className="font-semibold">Fideliza</p>
             <ul className="mt-1 text-sm">
               <li>
-                <a href={linkWhatsApp()} target="_blank" rel="noopener" className={LINK}>
+                <a href={LINK_WHATSAPP} target="_blank" rel="noopener" className={LINK}>
                   WhatsApp
                 </a>
               </li>
@@ -233,11 +236,6 @@ export function Rodape() {
                 <a href={INSTAGRAM.url} target="_blank" rel="noopener" className={LINK}>
                   Instagram {INSTAGRAM.nome}
                 </a>
-              </li>
-              <li>
-                <Link href="/funcionalidades" className={LINK}>
-                  Funcionalidades
-                </Link>
               </li>
               <li>
                 <Link href="/entrar" className={LINK}>

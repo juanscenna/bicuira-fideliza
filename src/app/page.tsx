@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BedDouble, Beer, Coffee, Scissors, Sparkles, Utensils } from "lucide-react";
-import { DEFINICAO, enderecoDo, PASSOS, PERGUNTAS, SEGMENTOS } from "@/components/vendas/conteudo";
+import { Abertura } from "@/components/vendas/Abertura";
+import { DEFINICAO, PASSOS, PERGUNTAS, SEGMENTOS } from "@/components/vendas/conteudo";
 import {
   BotaoWhatsApp,
   Cabecalho,
@@ -18,17 +19,16 @@ import {
 } from "@/components/vendas/Pecas";
 import { Recursos } from "@/components/vendas/Recursos";
 import { metadadosDeVenda } from "@/components/vendas/seo";
-import { Simulador } from "@/components/vendas/Simulador";
 import { SITE_URL } from "@/lib/env";
 
 const DESCRICAO =
-  "Cartão fidelidade digital com pontos ou selos no celular do cliente, sem aplicativo e com a cara da sua casa. Primeiro mês grátis. Veja como funciona.";
+  "Cartão fidelidade digital para restaurante, bar, cafeteria, pousada, barbearia e salão. Pontos ou selos no celular, sem aplicativo. Primeiro mês grátis.";
 
 export const metadata = metadadosDeVenda("Cartão fidelidade digital sem aplicativo | Bicuíra Fideliza", DESCRICAO, "/");
 
-const CLARO = "bg-restinga/10 text-restinga hover:bg-restinga/15";
-const LIMA = "bg-lima text-restinga hover:bg-lima/80";
-const ESCURO = "bg-carvao text-areia hover:bg-restinga";
+const CLARO = "bg-restinga/10 text-restinga";
+const LIMA = "bg-lima text-restinga";
+const ESCURO = "bg-carvao text-areia";
 /** ícone e cor de cada quadro, na ordem de SEGMENTOS */
 const QUADROS = [
   { icone: Utensils, cor: LIMA },
@@ -61,19 +61,14 @@ export default function Inicio() {
       <Cabecalho />
       <main id="conteudo">
         <section className="bg-lima text-carvao">
-          <div className={`${LARGURA} grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16`}>
-            <div>
-              <h1 className="font-titulo text-[clamp(2.2rem,9.2vw,4rem)] leading-[1.03] text-balance text-restinga">
-                Cartão fidelidade digital que não fica esquecido em casa
-              </h1>
-              <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
-                Ele mora no celular do seu cliente. A cada visita, junta pontos ou selos, e você descobre quem volta.
-              </p>
-              <BotaoWhatsApp>Quero ver na minha casa</BotaoWhatsApp>
-              <Garantias />
-            </div>
-            <Simulador segmento="restaurante" comEscolha />
-          </div>
+          <Abertura>
+            <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
+              Ele mora no celular do seu cliente e não fica esquecido em casa. A cada visita, junta pontos ou selos, e
+              você descobre quem volta.
+            </p>
+            <BotaoWhatsApp>Quero ver na minha casa</BotaoWhatsApp>
+            <Garantias />
+          </Abertura>
         </section>
 
         <section id="como-funciona" className={`${LARGURA} scroll-mt-16 py-16 sm:py-24`}>
@@ -99,26 +94,29 @@ export default function Inicio() {
                 Um programa de fidelidade para cada tipo de casa
               </h2>
               <p className="leading-relaxed">
-                Os prêmios e a conta mudam com o seu negócio. Escolha o seu e veja o cartão funcionando.
+                Pontos ou selos, você escolhe. Os prêmios destes quadros são exemplos: os seus saem do seu cardápio ou da sua tabela.
               </p>
             </li>
             {SEGMENTOS.map((s, i) => {
               const { icone: Icone, cor } = QUADROS[i];
               return (
-                <li key={s.id}>
-                  <Link href={enderecoDo(s)} className={`group flex h-full flex-col rounded-3xl p-6 transition-colors ${cor}`}>
-                    <span className="flex items-start justify-between">
-                      <Icone aria-hidden className="size-10" strokeWidth={1.75} />
-                      <ArrowRight
-                        aria-hidden
-                        className="size-6 transition-transform duration-200 group-hover:translate-x-1"
-                      />
-                    </span>
-                    <span className="mt-5 font-titulo text-xl leading-tight sm:mt-8 underline-offset-4 group-hover:underline">
-                      {s.rotulo}
-                    </span>
-                    <span className="mt-2 leading-relaxed">{s.resumo}</span>
-                  </Link>
+                <li key={s.id} className={`flex flex-col rounded-3xl p-6 ${cor}`}>
+                  <Icone aria-hidden className="size-10" strokeWidth={1.75} />
+                  <h3 className="mt-5 leading-tight sm:mt-8">
+                    <span className="block text-sm">Cartão fidelidade para</span>
+                    <span className="block font-titulo text-xl">{s.rotulo}</span>
+                  </h3>
+                  <p className="mt-2 mb-5 leading-relaxed">{s.resumo}</p>
+                  <dl className="mt-auto space-y-1 border-t border-current/30 pt-3 text-sm">
+                    <div className="flex justify-between gap-3">
+                      <dt>{s.pontos.premios[1].pontos} pontos</dt>
+                      <dd className="text-right font-semibold">{s.pontos.premios[1].nome}</dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
+                      <dt>{s.selos.total} selos</dt>
+                      <dd className="text-right font-semibold">{s.selos.premio}</dd>
+                    </div>
+                  </dl>
                 </li>
               );
             })}
