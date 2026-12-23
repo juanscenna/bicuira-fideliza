@@ -35,12 +35,12 @@ export default function Funcionalidades() {
       <Cabecalho atual="/funcionalidades" />
       <main id="conteudo">
         <section className="bg-lima text-carvao">
-          <div className={`${LARGURA} grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16`}>
+          <div className={`${LARGURA} grid gap-10 py-10 sm:py-16 lg:py-12 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16`}>
             <div>
-              <h1 className="font-titulo text-[clamp(2.1rem,8.8vw,3.7rem)] leading-[1.03] text-balance text-restinga">
+              <h1 className="font-titulo text-[clamp(2.1rem,8.8vw,3.7rem)] leading-[1.03] text-balance lg:text-[3.1rem] text-restinga">
                 Tudo o que o seu programa de fidelidade faz
               </h1>
-              <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
+              <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed lg:mt-4 lg:mb-6 lg:text-base lg:leading-relaxed">
                 Do QR Code na mesa ao número de clientes que voltaram no mês. Pontos ou selos, sem aplicativo.
               </p>
               <BotaoWhatsApp mensagem="Olá! Quero ver o Bicuíra Fideliza funcionando no meu negócio.">
@@ -71,14 +71,14 @@ export default function Funcionalidades() {
             <section
               key={f.id}
               id={f.id}
-              className="grid scroll-mt-16 gap-5 border-b border-restinga/30 py-10 sm:py-14 lg:grid-cols-[4rem_1.1fr_1fr] lg:gap-10"
+              className="grid scroll-mt-16 gap-5 border-b border-restinga/30 py-10 sm:py-14 lg:py-9 lg:grid-cols-[4rem_1.1fr_1fr] lg:gap-10"
             >
-              <span aria-hidden className="font-titulo text-6xl leading-none text-sol">
+              <span aria-hidden className="font-titulo text-6xl leading-none text-sol lg:text-5xl">
                 {i + 1}
               </span>
               <div>
-                <h2 className="font-titulo text-2xl leading-tight text-restinga sm:text-3xl">{f.titulo}</h2>
-                <p className="mt-3 max-w-prose text-lg leading-relaxed">{f.texto}</p>
+                <h2 className="font-titulo text-2xl leading-tight text-restinga sm:text-3xl lg:text-2xl">{f.titulo}</h2>
+                <p className="mt-3 max-w-prose text-lg leading-relaxed lg:mt-2 lg:text-base lg:leading-relaxed">{f.texto}</p>
               </div>
               <ul className="space-y-3 font-semibold lg:pt-2">
                 {f.itens.map((t) => (

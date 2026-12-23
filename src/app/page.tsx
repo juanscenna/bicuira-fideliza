@@ -58,10 +58,10 @@ export default function Inicio() {
       <Cabecalho atual="/" />
       <main id="conteudo">
         <section className="bg-lima text-carvao">
-          <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-8 sm:px-8 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-8 sm:px-8 sm:py-16 lg:py-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
             <div>
               <TituloDigitado />
-            <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
+            <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed lg:mt-4 lg:mb-6 lg:text-base lg:leading-relaxed">
               Ele mora no celular do seu cliente e não fica esquecido em casa. A cada visita, junta pontos ou selos, e
               você descobre quem volta.
             </p>
@@ -73,10 +73,10 @@ export default function Inicio() {
           </div>
         </section>
 
-        <section id="como-funciona" className={`${LARGURA} scroll-mt-16 py-16 sm:py-24`}>
+        <section id="como-funciona" className={`${LARGURA} scroll-mt-16 py-16 sm:py-24 lg:py-14`}>
           <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
             <h2 className={`${TITULO} text-restinga`}>O que é o Bicuíra Fideliza</h2>
-            <p className="text-lg leading-relaxed">{DEFINICAO}</p>
+            <p className="text-lg leading-relaxed lg:text-base lg:leading-relaxed">{DEFINICAO}</p>
           </div>
           <Passos itens={PASSOS} />
           <Link
@@ -88,10 +88,10 @@ export default function Inicio() {
           </Link>
         </section>
 
-        <section id="para-quem" className={`${LARGURA} scroll-mt-16 pb-16 sm:pb-24`}>
+        <section id="para-quem" className={`${LARGURA} scroll-mt-16 pb-16 sm:pb-24 lg:pt-2 lg:pb-12`}>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li className="flex flex-col justify-between gap-4 rounded-3xl bg-restinga p-6 text-areia sm:col-span-2 sm:gap-10 sm:p-8 lg:col-span-1 lg:row-span-2">
-              <h2 className="font-titulo text-3xl leading-[1.1] text-balance">
+            <li className="flex flex-col justify-between gap-4 rounded-3xl bg-restinga p-6 text-areia sm:col-span-2 sm:gap-10 sm:p-8 lg:p-5 lg:col-span-1 lg:row-span-2">
+              <h2 className="font-titulo text-3xl leading-[1.1] text-balance lg:text-[1.65rem]">
                 Um programa de fidelidade para cada tipo de casa
               </h2>
               <div>
@@ -111,15 +111,15 @@ export default function Inicio() {
             {SEGMENTOS.map((s, i) => {
               const Icone = ICONES[s.id];
               return (
-                <li key={s.id} className={`flex flex-col rounded-3xl p-5 sm:p-6 ${CORES[i]}`}>
-                  <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-8">
-                    <Icone aria-hidden className="size-9 shrink-0 sm:size-10" strokeWidth={1.75} />
+                <li key={s.id} className={`flex flex-col rounded-3xl p-5 sm:p-6 lg:p-5 ${CORES[i]}`}>
+                  <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-8 lg:flex-row lg:items-center lg:gap-3">
+                    <Icone aria-hidden className="size-9 shrink-0 sm:size-10 lg:size-8" strokeWidth={1.75} />
                     <h3 className="leading-tight">
                       <span className="block text-sm">Cartão fidelidade para</span>
-                      <span className="block font-titulo text-xl">{s.rotulo}</span>
+                      <span className="block font-titulo text-xl lg:text-[1.05rem]">{s.rotulo}</span>
                     </h3>
                   </div>
-                  <p className="mt-3 mb-4 leading-relaxed">{s.resumo}</p>
+                  <p className="mt-3 mb-4 leading-relaxed lg:text-[0.9375rem] lg:leading-normal">{s.resumo}</p>
                   <dl className="mt-auto space-y-1 border-t border-current/30 pt-3 text-sm">
                     <div className="flex justify-between gap-3">
                       <dt>{s.pontos.premios[1].pontos} pontos</dt>
@@ -138,16 +138,9 @@ export default function Inicio() {
 
         <Comparacao />
 
-        <section className={`${LARGURA} pt-16 sm:pt-24`}>
-          <h2 className={`${TITULO} max-w-2xl text-restinga`}>Você cuida da casa. O painel lembra dos clientes.</h2>
+        <section className={`${LARGURA} pt-16 sm:pt-24 lg:pt-10`}>
+          <h2 className={`${TITULO} max-w-2xl text-restinga lg:max-w-none`}>Você cuida da casa. O painel lembra dos clientes.</h2>
           <Recursos />
-          <Link
-            href="/funcionalidades"
-            className="mt-8 inline-block min-h-11 py-2 font-semibold text-restinga underline underline-offset-4"
-          >
-            Ver todas as funcionalidades do cartão fidelidade{" "}
-            <ArrowRight aria-hidden className="inline size-5" />
-          </Link>
         </section>
 
         <MesGratis />

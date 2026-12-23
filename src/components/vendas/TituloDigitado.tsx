@@ -37,7 +37,7 @@ export function TituloDigitado() {
   }, []);
 
   return (
-    <h1 className="font-titulo text-[clamp(2rem,9.6vw,4rem)] leading-[1.03] text-restinga lg:text-[clamp(3rem,4.6vw,4rem)]">
+    <h1 className="font-titulo text-[clamp(2rem,9.6vw,4rem)] leading-[1.03] text-restinga lg:text-[3.1rem]">
       Cartão fidelidade digital para{" "}
       <span className="sr-only">{`${PALAVRAS.slice(0, FIM).join(", ")} e ${FRASE_FINAL}`}</span>
       {/* altura fixa: a página não pula enquanto a palavra muda */}
