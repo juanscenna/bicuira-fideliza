@@ -121,7 +121,7 @@ base64 -i chave-da-conta.json | tr -d '\n' > google.b64
 | `GOOGLE_WALLET_ISSUER_ID` | o Issuer ID (passo 1) |
 | `GOOGLE_WALLET_SERVICE_ACCOUNT_BASE64` | conteúdo de `google.b64` |
 
-`NEXT_PUBLIC_SITE_URL` precisa ser o endereço real (ex.: `https://fideliza.bicuira.com.br`): o Google só aceita o botão "Salvar" vindo desse endereço.
+`NEXT_PUBLIC_SITE_URL` precisa ser o endereço real (ex.: `https://bicuirafideliza.com.br`): o Google só aceita o botão "Salvar" vindo desse endereço.
 
 Faça um novo deploy e apague `google.b64` e o `.json` do computador (guarde o `.json` num lugar seguro).
 

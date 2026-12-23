@@ -80,7 +80,7 @@ Clique em **Deploy** e espere terminar (uns 2 minutos).
 2. **Settings → Environment Variables**: crie `NEXT_PUBLIC_SITE_URL` com esse endereço (sem barra no final).
 3. **Deployments** → nos **⋯** do último deploy → **Redeploy**. (Esse endereço vai dentro do QR Code, por isso precisa do novo deploy.)
 
-Quando o domínio `fideliza.bicuira.com.br` estiver configurado na Vercel, troque `NEXT_PUBLIC_SITE_URL` por ele e faça **Redeploy** de novo. Os QR Codes impressos antes disso apontam para o endereço antigo: imprima depois de definir o endereço final.
+O domínio do sistema é `https://bicuirafideliza.com.br` (registro.br, vence em 23/12/2027: renove antes). Ele vai em `NEXT_PUBLIC_SITE_URL`, seguido de **Redeploy**. **Nunca remova `bicuira-fideliza.vercel.app` da Vercel nem apague o projeto:** há QR Codes impressos e cartões salvos com esse endereço. O desvio do antigo para o novo fica em `next.config.ts`.
 
 ---
 

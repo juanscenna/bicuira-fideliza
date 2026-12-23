@@ -94,7 +94,7 @@ select cron.schedule(
   'fideliza-notificacoes',
   '*/5 * * * *',
   $$ select net.http_get(
-       url := 'https://fideliza.bicuira.com.br/api/cron/notificacoes',
+       url := 'https://bicuirafideliza.com.br/api/cron/notificacoes',
        headers := jsonb_build_object('Authorization', 'Bearer COLE_AQUI_O_CRON_SECRET')
      ) $$
 );
