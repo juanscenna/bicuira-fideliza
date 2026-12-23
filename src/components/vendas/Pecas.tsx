@@ -6,10 +6,11 @@ import { SITE_URL } from "@/lib/env";
 import { ABAS, DIGITAL, INSTAGRAM, linkWhatsApp, MES_GRATIS, PAPEL, type Pergunta } from "./conteudo";
 import { MenuCelular } from "./MenuCelular";
 
+// No computador (lg), cada seção cabe inteira numa tela de notebook (1280 x 680), descontado o topo fixo.
 // Peças das páginas de vendas (/, /funcionalidades e /como-funciona).
 
 export const LARGURA = "mx-auto w-full max-w-6xl px-5 sm:px-8";
-export const TITULO = "font-titulo text-[1.9rem] leading-[1.1] text-balance sm:text-[2.6rem]";
+export const TITULO = "font-titulo text-[1.9rem] leading-[1.1] text-balance sm:text-[2.4rem] lg:text-[2.1rem]";
 const LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export function BotaoWhatsApp({
@@ -28,7 +29,7 @@ export function BotaoWhatsApp({
       href={linkWhatsApp(mensagem)}
       target="_blank"
       rel="noopener"
-      className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 transition-colors sm:w-auto ${cor}`}
+      className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 lg:min-h-12 lg:px-6 lg:text-base transition-colors sm:w-auto ${cor}`}
     >
       {children}
       <ArrowRight aria-hidden className="size-5 shrink-0" />
@@ -38,7 +39,7 @@ export function BotaoWhatsApp({
 
 /** Embaixo do botão principal: diz para onde ele leva. */
 export function AvisoWhatsApp() {
-  return <p className="mt-3 text-sm">A conversa abre no WhatsApp. Você vê os valores antes de começar.</p>;
+  return <p className="mt-3 text-sm lg:mt-2">A conversa abre no WhatsApp. Você vê os valores antes de começar.</p>;
 }
 
 export function Cabecalho({ atual }: { atual: string }) {
@@ -96,7 +97,7 @@ export function Cabecalho({ atual }: { atual: string }) {
 
 export function Garantias() {
   return (
-    <ul className="mt-6 space-y-2.5 font-semibold">
+    <ul className="mt-6 space-y-2.5 font-semibold lg:mt-5 lg:space-y-1.5 lg:text-[0.9375rem]">
       {["Primeiro mês grátis", "Sem aplicativo para o cliente baixar", "Vagas limitadas por região"].map((t) => (
         <li key={t} className="flex items-center gap-2.5">
           <Check aria-hidden className="size-5 shrink-0" strokeWidth={3} />
@@ -110,25 +111,25 @@ export function Garantias() {
 export function Comparacao() {
   return (
     <section className="bg-restinga text-areia">
-      <div className={`${LARGURA} py-16 sm:py-24`}>
+      <div className={`${LARGURA} py-16 sm:py-24 lg:py-12`}>
         <h2 className={`${TITULO} max-w-3xl`}>O que muda quando o cartão sai do papel</h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-[1fr_1.2fr] md:gap-8">
-          <div className="rounded-3xl border-2 border-dashed border-areia/40 p-6 sm:p-8">
+        <div className="mt-10 grid gap-5 md:grid-cols-[1fr_1.2fr] md:gap-8 lg:mt-7">
+          <div className="rounded-3xl border-2 border-dashed border-areia/40 p-6 sm:p-8 lg:px-7 lg:py-5">
             <h3 className="text-xl font-semibold">Cartão de papel</h3>
-            <ul className="mt-4">
+            <ul className="mt-4 lg:mt-2.5">
               {PAPEL.map((t) => (
-                <li key={t} className="flex gap-3 border-t border-areia/25 py-3.5">
+                <li key={t} className="flex gap-3 border-t border-areia/25 py-3.5 lg:py-2.5">
                   <X aria-hidden className="mt-0.5 size-5 shrink-0" />
                   {t}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl bg-lima p-6 text-carvao sm:p-8">
+          <div className="rounded-3xl bg-lima p-6 text-carvao sm:p-8 lg:px-7 lg:py-5">
             <h3 className="font-titulo text-xl text-restinga">Bicuíra Fideliza</h3>
-            <ul className="mt-4 font-semibold">
+            <ul className="mt-4 lg:mt-2.5 font-semibold">
               {DIGITAL.map((t) => (
-                <li key={t} className="flex gap-3 border-t border-restinga/30 py-3.5">
+                <li key={t} className="flex gap-3 border-t border-restinga/30 py-3.5 lg:py-2.5">
                   <Check aria-hidden className="mt-0.5 size-5 shrink-0" strokeWidth={3} />
                   {t}
                 </li>
@@ -136,7 +137,7 @@ export function Comparacao() {
             </ul>
           </div>
         </div>
-        <div className="mt-10">
+        <div className="mt-10 lg:mt-7">
           <BotaoWhatsApp tom="lima" mensagem="Olá! Quero trocar o cartão de papel do meu negócio pelo digital.">
             Trocar o papel pelo digital
           </BotaoWhatsApp>
@@ -149,7 +150,7 @@ export function Comparacao() {
 /** Lista numerada: "como funciona" para o cliente e para o dono */
 export function Passos({ itens }: { itens: { titulo: string; texto: string }[] }) {
   return (
-    <ol className="mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+    <ol className="mt-8 grid gap-5 sm:mt-12 lg:mt-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
       {itens.map((p, i) => (
         <li key={p.titulo} className="grid grid-cols-[3rem_1fr] border-t-4 border-restinga pt-4 sm:block">
           <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
@@ -165,10 +166,10 @@ export function Passos({ itens }: { itens: { titulo: string; texto: string }[] }
 
 export function MesGratis() {
   return (
-    <section className={`${LARGURA} grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16`}>
+    <section className={`${LARGURA} grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-14`}>
       <div>
         <h2 className={`${TITULO} text-restinga`}>A gente monta. Você testa um mês sem pagar.</h2>
-        <p className="mt-5 mb-7 max-w-xl text-lg leading-relaxed">
+        <p className="mt-5 mb-7 max-w-xl text-lg leading-relaxed lg:mt-4 lg:mb-6 lg:text-base lg:leading-relaxed">
           Você manda a logo, as cores e os prêmios. A Bicuíra prepara o cartão, o QR Code para imprimir e o acesso ao
           painel, e mostra para a sua equipe como usar.
         </p>
@@ -178,7 +179,7 @@ export function MesGratis() {
       </div>
       <dl className="self-center rounded-3xl bg-restinga/10 px-6 sm:px-8">
         {MES_GRATIS.map((m) => (
-          <div key={m.quando} className="border-b border-restinga/25 py-5 last:border-0">
+          <div key={m.quando} className="border-b border-restinga/25 py-5 last:border-0 lg:py-4">
             <dt className="font-titulo text-xl text-restinga">{m.quando}</dt>
             <dd className="mt-1 leading-relaxed">{m.texto}</dd>
           </div>
@@ -192,20 +193,20 @@ export function Perguntas({ titulo, perguntas }: { titulo: string; perguntas: Pe
   return (
     <section
       id="perguntas"
-      className={`${LARGURA} grid scroll-mt-16 gap-8 pb-16 sm:pb-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16`}
+      className={`${LARGURA} grid scroll-mt-16 gap-8 pb-16 sm:pb-24 lg:pt-2 lg:pb-14 lg:grid-cols-[1fr_1.6fr] lg:gap-16`}
     >
       <h2 className={`${TITULO} text-restinga`}>{titulo}</h2>
       <div className="border-t-2 border-restinga">
         {perguntas.map((p, i) => (
           <details key={p.pergunta} open={i === 0} className="group border-b border-restinga/30">
-            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
-              <h3 className="flex-1 text-lg font-semibold text-restinga">{p.pergunta}</h3>
+            <summary className="flex min-h-16 cursor-pointer lg:min-h-12 list-none items-center gap-4 py-3 lg:py-2 [&::-webkit-details-marker]:hidden">
+              <h3 className="flex-1 text-lg font-semibold text-restinga lg:text-base">{p.pergunta}</h3>
               <Plus
                 aria-hidden
                 className="size-6 shrink-0 text-restinga transition-transform duration-200 group-open:rotate-45"
               />
             </summary>
-            <p className="max-w-2xl pb-5 leading-relaxed">{p.resposta}</p>
+            <p className="max-w-2xl pb-5 leading-relaxed lg:pb-4 lg:text-[0.9375rem]">{p.resposta}</p>
           </details>
         ))}
       </div>
@@ -216,7 +217,7 @@ export function Perguntas({ titulo, perguntas }: { titulo: string; perguntas: Pe
 export function ChamadaFinal() {
   return (
     <section className="bg-lima text-restinga">
-      <div className={`${LARGURA} grid gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-end`}>
+      <div className={`${LARGURA} grid gap-8 py-16 sm:py-24 lg:py-14 md:grid-cols-[1fr_auto] md:items-end`}>
         <h2 className={`${TITULO} max-w-2xl`}>Veja o cartão com a sua marca antes de decidir</h2>
         <div>
           <BotaoWhatsApp mensagem="Olá! Quero ver como fica o cartão fidelidade com a minha marca.">

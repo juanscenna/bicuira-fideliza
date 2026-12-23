@@ -51,7 +51,7 @@ export function Simulador() {
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <p id="previa" className="mb-3 font-titulo text-xl leading-tight text-restinga">
+      <p id="previa" className="mb-3 font-titulo text-xl lg:mb-2 leading-tight text-restinga">
         Veja como fica no seu negócio
       </p>
       <div role="group" aria-labelledby="previa" className="grid grid-cols-3 gap-2">
@@ -63,54 +63,56 @@ export function Simulador() {
               type="button"
               aria-pressed={id === s.id}
               onClick={() => setId(s.id)}
-              className={`${OPCAO} min-h-16 flex-col gap-1 rounded-xl text-[0.8125rem] min-[360px]:text-sm ${id === s.id ? LIGADA : DESLIGADA}`}
+              className={`${OPCAO} min-h-16 flex-col gap-1 lg:min-h-11 lg:flex-row lg:gap-2 rounded-xl text-[0.8125rem] min-[360px]:text-sm ${id === s.id ? LIGADA : DESLIGADA}`}
             >
-              <Icone aria-hidden className="size-5" />
+              <Icone aria-hidden className="size-5 lg:size-4" />
               {s.curto}
             </button>
           );
         })}
       </div>
-      <div role="group" aria-label="Como o cliente junta" className="mt-3 grid grid-cols-2 rounded-2xl bg-areia p-1">
+      <div role="group" aria-label="Como o cliente junta" className="mt-3 grid grid-cols-2 rounded-2xl lg:mt-2 bg-areia p-1">
         {MODELOS.map(({ id: m, rotulo, icone: Icone }) => (
           <button
             key={m}
             type="button"
             aria-pressed={modelo === m}
             onClick={() => setModelo(m)}
-            className={`${OPCAO} min-h-12 gap-2 rounded-xl text-lg ${modelo === m ? LIGADA : DESLIGADA}`}
+            className={`${OPCAO} min-h-12 gap-2 rounded-xl text-lg lg:min-h-11 lg:text-base ${modelo === m ? LIGADA : DESLIGADA}`}
           >
             <Icone aria-hidden className="size-5" fill={m === "selos" && modelo === m ? "currentColor" : "none"} />
             {rotulo}
           </button>
         ))}
       </div>
-      <p className="mt-2 mb-3 text-center font-semibold">{MODELOS.find((m) => m.id === modelo)!.regra}</p>
+      {/* a mesma linha explica a regra e conta o que aconteceu no cartão */}
+      <p role="status" className="mt-2 mb-3 text-center font-semibold lg:mb-2 lg:text-sm">
+        {recado || MODELOS.find((m) => m.id === modelo)!.regra}
+      </p>
       {/* key: trocar de negócio ou de modelo refaz a animação de entrada */}
       <CartaoExemplo key={chave} segmento={atual} modelo={modelo} valor={valor} />
+      <div className="mt-3 grid gap-3 lg:grid-cols-[1fr_1.2fr] lg:gap-2">
       <button
         type="button"
         onClick={registrar}
-        className="mt-3 min-h-12 w-full cursor-pointer rounded-xl border-2 border-restinga px-5 font-semibold text-restinga transition-colors hover:bg-restinga hover:text-areia active:bg-carvao active:text-areia"
+        className="min-h-12 w-full cursor-pointer rounded-xl border-2 border-restinga px-5 leading-tight font-semibold lg:px-2 lg:text-sm text-restinga transition-colors hover:bg-restinga hover:text-areia active:bg-carvao active:text-areia"
       >
         {completo
           ? "Entregar o prêmio e recomeçar"
           : modelo === "selos"
-            ? "Experimente: dar um selo"
-            : `Experimente: conta de R$ ${atual.pontos.conta}`}
+            ? "Testar: dar um selo"
+            : `Testar: conta de R$\u00a0${atual.pontos.conta}`}
       </button>
-      <p role="status" className="my-1.5 min-h-5 text-center text-sm font-semibold">
-        {recado}
-      </p>
       <a
         href={linkWhatsApp(`Olá! Quero um cartão fidelidade de ${modelo} ${noMeuNegocio(atual)}. Como funciona o mês grátis?`)}
         target="_blank"
         rel="noopener"
-        className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-restinga px-4 text-center text-lg leading-tight font-semibold text-areia transition-colors hover:bg-carvao"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-restinga px-4 text-center text-lg leading-tight font-semibold text-areia lg:min-h-12 lg:px-2 lg:text-sm transition-colors hover:bg-carvao"
       >
         Quero {noMeuNegocio(atual)}
-        <ArrowRight aria-hidden className="size-5 shrink-0" />
+        <ArrowRight aria-hidden className="size-5 shrink-0 lg:size-4" />
       </a>
+      </div>
     </div>
   );
 }
