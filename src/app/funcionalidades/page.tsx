@@ -46,7 +46,7 @@ export default function Funcionalidades() {
                 Tudo o que o seu programa de fidelidade faz
               </h1>
               <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
-                Do QR Code na mesa ao número de clientes que voltaram no mês. Selos ou pontos, sem aplicativo.
+                Do QR Code na mesa ao número de clientes que voltaram no mês. Pontos ou selos, sem aplicativo.
               </p>
               <BotaoWhatsApp>Quero ver funcionando</BotaoWhatsApp>
             </div>

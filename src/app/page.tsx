@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Palette, Undo2, Users } from "lucide-react";
-import { DEFINICAO, enderecoDo, PASSOS, PERGUNTAS, RECURSOS, SEGMENTOS } from "@/components/vendas/conteudo";
+import { ArrowRight, BedDouble, Beer, Coffee, Scissors, Sparkles, Utensils } from "lucide-react";
+import { DEFINICAO, enderecoDo, PASSOS, PERGUNTAS, SEGMENTOS } from "@/components/vendas/conteudo";
 import {
   BotaoWhatsApp,
   Cabecalho,
@@ -16,16 +16,28 @@ import {
   Rodape,
   TITULO,
 } from "@/components/vendas/Pecas";
+import { Recursos } from "@/components/vendas/Recursos";
 import { metadadosDeVenda } from "@/components/vendas/seo";
 import { Simulador } from "@/components/vendas/Simulador";
 import { SITE_URL } from "@/lib/env";
 
 const DESCRICAO =
-  "Cartão fidelidade digital com selos ou pontos no celular do cliente, sem aplicativo e com a cara da sua casa. Primeiro mês grátis. Veja como funciona.";
+  "Cartão fidelidade digital com pontos ou selos no celular do cliente, sem aplicativo e com a cara da sua casa. Primeiro mês grátis. Veja como funciona.";
 
 export const metadata = metadadosDeVenda("Cartão fidelidade digital sem aplicativo | Bicuíra Fideliza", DESCRICAO, "/");
 
-const ICONES = { cartao: Palette, clientes: Users, avisos: MessageCircle, desfazer: Undo2 };
+const CLARO = "bg-restinga/10 text-restinga hover:bg-restinga/15";
+const LIMA = "bg-lima text-restinga hover:bg-lima/80";
+const ESCURO = "bg-carvao text-areia hover:bg-restinga";
+/** ícone e cor de cada quadro, na ordem de SEGMENTOS */
+const QUADROS = [
+  { icone: Utensils, cor: LIMA },
+  { icone: Beer, cor: ESCURO },
+  { icone: Coffee, cor: CLARO },
+  { icone: BedDouble, cor: CLARO },
+  { icone: Scissors, cor: LIMA },
+  { icone: Sparkles, cor: ESCURO },
+];
 
 // Página de vendas: quem chega dos vídeos e do Google cai aqui. Textos em components/vendas/conteudo.ts.
 export default function Inicio() {
@@ -55,7 +67,7 @@ export default function Inicio() {
                 Cartão fidelidade digital que não fica esquecido em casa
               </h1>
               <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
-                Ele mora no celular do seu cliente. A cada visita, junta selos ou pontos, e você descobre quem volta.
+                Ele mora no celular do seu cliente. A cada visita, junta pontos ou selos, e você descobre quem volta.
               </p>
               <BotaoWhatsApp>Quero ver na minha casa</BotaoWhatsApp>
               <Garantias />
@@ -81,28 +93,35 @@ export default function Inicio() {
         </section>
 
         <section id="para-quem" className={`${LARGURA} scroll-mt-16 pb-16 sm:pb-24`}>
-          <h2 className={`${TITULO} max-w-3xl text-restinga`}>Um programa de fidelidade para cada tipo de casa</h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed">
-            Quem toma café todo dia e quem se hospeda uma vez por ano não juntam prêmio do mesmo jeito. A regra do cartão
-            muda com o seu negócio.
-          </p>
-          <ul className="mt-10 grid border-t-2 border-restinga md:grid-cols-2 md:gap-x-12">
-            {SEGMENTOS.map((s) => (
-              <li key={s.id} className="border-b border-restinga/30">
-                <Link href={enderecoDo(s)} className="group flex h-full items-start gap-4 py-6">
-                  <span className="flex-1">
-                    <span className="block font-titulo text-xl text-restinga underline-offset-4 group-hover:underline">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li className="flex flex-col justify-between gap-10 rounded-3xl bg-restinga p-6 text-areia sm:col-span-2 sm:p-8 lg:col-span-1 lg:row-span-2">
+              <h2 className="font-titulo text-3xl leading-[1.1] text-balance">
+                Um programa de fidelidade para cada tipo de casa
+              </h2>
+              <p className="leading-relaxed">
+                Os prêmios e a conta mudam com o seu negócio. Escolha o seu e veja o cartão funcionando.
+              </p>
+            </li>
+            {SEGMENTOS.map((s, i) => {
+              const { icone: Icone, cor } = QUADROS[i];
+              return (
+                <li key={s.id}>
+                  <Link href={enderecoDo(s)} className={`group flex h-full flex-col rounded-3xl p-6 transition-colors ${cor}`}>
+                    <span className="flex items-start justify-between">
+                      <Icone aria-hidden className="size-10" strokeWidth={1.75} />
+                      <ArrowRight
+                        aria-hidden
+                        className="size-6 transition-transform duration-200 group-hover:translate-x-1"
+                      />
+                    </span>
+                    <span className="mt-5 font-titulo text-xl leading-tight sm:mt-8 underline-offset-4 group-hover:underline">
                       {s.rotulo}
                     </span>
-                    <span className="mt-1 block leading-relaxed">{s.resumo}</span>
-                  </span>
-                  <ArrowRight
-                    aria-hidden
-                    className="mt-1.5 size-6 shrink-0 text-restinga transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </Link>
-              </li>
-            ))}
+                    <span className="mt-2 leading-relaxed">{s.resumo}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
@@ -110,18 +129,7 @@ export default function Inicio() {
 
         <section className={`${LARGURA} pt-16 sm:pt-24`}>
           <h2 className={`${TITULO} max-w-2xl text-restinga`}>Você cuida da casa. O painel lembra dos clientes.</h2>
-          <ul className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-            {RECURSOS.map((r) => {
-              const Icone = ICONES[r.icone];
-              return (
-                <li key={r.titulo}>
-                  <Icone aria-hidden className="size-9 text-sol" strokeWidth={1.75} />
-                  <h3 className="mt-3 text-xl font-semibold text-restinga">{r.titulo}</h3>
-                  <p className="mt-1.5 leading-relaxed">{r.texto}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <Recursos />
           <Link
             href="/funcionalidades"
             className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-restinga underline underline-offset-4"

@@ -97,9 +97,19 @@ export default async function PaginaDoSegmento({ params }: PageProps<"/cartao-fi
               </li>
             ))}
           </ul>
-          <div className="mt-14 grid gap-3 border-l-4 border-sol pl-5 sm:pl-8 lg:grid-cols-[1fr_2fr] lg:gap-10">
-            <h2 className="font-titulo text-2xl leading-tight text-restinga">{s.regra.titulo}</h2>
-            <p className="text-lg leading-relaxed">{s.regra.texto}</p>
+          <h2 className={`${TITULO} mt-16 text-restinga sm:mt-24`}>Uma regra para começar</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed">
+            Você escolhe um dos dois. Antes de imprimir o QR Code, fazemos a conta com os seus custos.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="rounded-3xl bg-restinga p-6 text-areia sm:p-8">
+              <h3 className="font-titulo text-2xl text-lima">Com pontos</h3>
+              <p className="mt-3 text-lg leading-relaxed">{s.regras.pontos}</p>
+            </div>
+            <div className="rounded-3xl border-2 border-restinga p-6 sm:p-8">
+              <h3 className="font-titulo text-2xl text-restinga">Com selos</h3>
+              <p className="mt-3 text-lg leading-relaxed">{s.regras.selos}</p>
+            </div>
           </div>
         </section>
 

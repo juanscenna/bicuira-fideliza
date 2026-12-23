@@ -21,4 +21,12 @@ describe("páginas de vendas", () => {
   it("a mensagem do WhatsApp diz o tipo de negócio", () => {
     expect(decodeURIComponent(linkWhatsApp(SEGMENTOS.find((s) => s.id === "barbearia")))).toContain("na minha barbearia");
   });
+  it("todo tipo de negócio tem exemplo de pontos e de selos, ainda por completar", () => {
+    for (const s of SEGMENTOS) {
+      const metas = s.pontos.premios.map((p) => p.pontos);
+      expect(metas, s.id).toEqual([...metas].sort((a, b) => a - b));
+      expect(s.pontos.saldo, s.id).toBeLessThan(metas[metas.length - 1]);
+      expect(s.selos.feitos, s.id).toBeLessThan(s.selos.total);
+    }
+  });
 });

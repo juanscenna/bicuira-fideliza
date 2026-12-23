@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Plus, X } from "lucide-react";
 import { SITE_URL } from "@/lib/env";
-import { DIGITAL, enderecoDo, INSTAGRAM, linkWhatsApp, PAPEL, SEGMENTOS, type Pergunta, type Segmento } from "./conteudo";
+import { DIGITAL, enderecoDo, INSTAGRAM, linkWhatsApp, MES_GRATIS, PAPEL, SEGMENTOS, type Pergunta, type Segmento } from "./conteudo";
 
 // Peças das páginas de vendas (/ e /cartao-fidelidade/<tipo>).
 
@@ -144,10 +144,14 @@ export function MesGratis({ segmento }: { segmento?: Segmento }) {
         </p>
         <BotaoWhatsApp segmento={segmento}>Começar meu mês grátis</BotaoWhatsApp>
       </div>
-      <p className="self-end border-t-4 border-sol pt-5 text-lg leading-relaxed">
-        Depois do primeiro mês, o serviço é pago. Você recebe todos os valores no WhatsApp{" "}
-        <strong>antes de começar</strong>, para decidir sem surpresa.
-      </p>
+      <dl className="self-center rounded-3xl bg-restinga/10 px-6 sm:px-8">
+        {MES_GRATIS.map((m) => (
+          <div key={m.quando} className="border-b border-restinga/25 py-5 last:border-0">
+            <dt className="font-titulo text-xl text-restinga">{m.quando}</dt>
+            <dd className="mt-1 leading-relaxed">{m.texto}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -179,10 +183,10 @@ export function Perguntas({ titulo, perguntas }: { titulo: string; perguntas: Pe
 
 export function ChamadaFinal({ segmento }: { segmento?: Segmento }) {
   return (
-    <section className="bg-carvao text-areia">
+    <section className="bg-lima text-restinga">
       <div className={`${LARGURA} grid gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-end`}>
         <h2 className={`${TITULO} max-w-2xl`}>Me conta da sua casa e eu te mostro o cartão dela</h2>
-        <BotaoWhatsApp segmento={segmento} tom="lima">
+        <BotaoWhatsApp segmento={segmento}>
           Chamar no WhatsApp
           <ArrowRight aria-hidden className="size-5" />
         </BotaoWhatsApp>
@@ -193,9 +197,9 @@ export function ChamadaFinal({ segmento }: { segmento?: Segmento }) {
 
 export function Rodape() {
   return (
-    <footer className="bg-carvao pb-10 text-areia">
+    <footer className="bg-carvao pt-12 pb-10 text-areia">
       <div className={LARGURA}>
-        <div className="grid gap-8 border-t border-areia/30 pt-10 sm:grid-cols-[1.2fr_1.4fr_1fr]">
+        <div className="grid gap-8 sm:grid-cols-[1.2fr_1.4fr_1fr]">
           <div>
             <Image src="/bicuira/simbolo-areia.png" alt="" width={411} height={215} className="h-9 w-auto" />
             <p className="mt-3 font-display text-xl">Bicuíra Fideliza</p>

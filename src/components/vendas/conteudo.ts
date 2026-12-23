@@ -5,9 +5,9 @@
 const WHATSAPP = "554896131754"; // DDI + DDD + número, só números
 export const INSTAGRAM = { nome: "@bicuiradigital", url: "https://www.instagram.com/bicuiradigital/" };
 
-export type CartaoDeExemplo =
-  | { modelo: "selos"; feitos: number; total: number; premio: string }
-  | { modelo: "pontos"; saldo: number; conta: number; premios: { pontos: number; nome: string }[] };
+export type Modelo = "pontos" | "selos";
+export type ExemploPontos = { saldo: number; conta: number; premios: { pontos: number; nome: string }[] };
+export type ExemploSelos = { feitos: number; total: number; premio: string };
 
 export type Pergunta = { pergunta: string; resposta: string };
 
@@ -20,7 +20,9 @@ export type Segmento = {
   /** entra na mensagem do WhatsApp: "quero saber como fica …" */
   onde: string;
   cores: { fundo: string; texto: string; destaque: string; sobreDestaque: string };
-  cartao: CartaoDeExemplo;
+  /** todo tipo mostra os dois modelos; a página sempre abre em pontos (pedido do Juan) */
+  pontos: ExemploPontos;
+  selos: ExemploSelos;
   /** resumo na página inicial */
   resumo: string;
   seo: { titulo: string; descricao: string };
@@ -28,7 +30,8 @@ export type Segmento = {
   abertura: string;
   usosTitulo: string;
   usos: { titulo: string; texto: string }[];
-  regra: { titulo: string; texto: string };
+  /** conta de exemplo de cada modelo */
+  regras: Record<Modelo, string>;
   perguntas: Pergunta[];
 };
 
@@ -44,16 +47,12 @@ export const SEGMENTOS: Segmento[] = [
     casa: "Seu restaurante",
     onde: "no meu restaurante",
     cores: VERDE,
-    cartao: {
-      modelo: "pontos",
+    pontos: {
       saldo: 240,
       conta: 60,
-      premios: [
-        { pontos: 100, nome: "Refrigerante" },
-        { pontos: 300, nome: "Sobremesa" },
-        { pontos: 1000, nome: "Prato da casa" },
-      ],
+      premios: [{ pontos: 100, nome: "Refrigerante" }, { pontos: 300, nome: "Sobremesa" }, { pontos: 1000, nome: "Prato da casa" }],
     },
+    selos: { feitos: 7, total: 10, premio: "Prato da casa" },
     resumo: "Cada real da conta vira ponto, e o cliente escolhe entre a sobremesa agora ou o prato mais à frente.",
     seo: {
       titulo: "Cartão fidelidade digital para restaurante | Bicuíra Fideliza",
@@ -79,10 +78,9 @@ export const SEGMENTOS: Segmento[] = [
           "A pousada vizinha ganha um cartão próprio. O que os hóspedes dela consomem fica registrado, com a comissão que vocês combinaram.",
       },
     ],
-    regra: {
-      titulo: "Uma regra para começar",
-      texto:
-        "R$ 1 vale 1 ponto e a sobremesa sai com 300. Se ela custa R$ 12 para você, o prêmio representa 4% do que o cliente gastou. É essa conta que fazemos com o seu cardápio antes de imprimir o QR Code.",
+    regras: {
+      pontos: "R$ 1 vale 1 ponto e a sobremesa sai com 300. Se ela custa R$ 12 para você, o prêmio representa 4% do que o cliente gastou.",
+      selos: "10 visitas com conta a partir de R$ 40, e o prêmio é o prato da casa. Se ele custa R$ 18 para você, são menos de 5% dos R$ 400 que o cliente gastou.",
     },
     perguntas: [
       {
@@ -103,16 +101,12 @@ export const SEGMENTOS: Segmento[] = [
     casa: "Seu bar",
     onde: "no meu bar",
     cores: ESCURO,
-    cartao: {
-      modelo: "pontos",
+    pontos: {
       saldo: 420,
       conta: 80,
-      premios: [
-        { pontos: 200, nome: "Bebida sem álcool" },
-        { pontos: 500, nome: "Porção de fritas" },
-        { pontos: 1000, nome: "Hambúrguer" },
-      ],
+      premios: [{ pontos: 200, nome: "Bebida sem álcool" }, { pontos: 500, nome: "Porção de fritas" }, { pontos: 1000, nome: "Hambúrguer" }],
     },
+    selos: { feitos: 6, total: 10, premio: "Porção de fritas" },
     resumo: "Pontos pela conta da noite, e uma mensagem no cartão quando tem música ou evento.",
     seo: {
       titulo: "Cartão fidelidade digital para bar | Bicuíra Fideliza",
@@ -137,10 +131,9 @@ export const SEGMENTOS: Segmento[] = [
         texto: "Porção e lanche costumam ser prêmios melhores que bebida: o custo é mais fácil de prever.",
       },
     ],
-    regra: {
-      titulo: "Uma regra para começar",
-      texto:
-        "R$ 1 vale 1 ponto e a porção de fritas sai com 500. Se ela custa R$ 20 para você, o prêmio representa 4% do que foi gasto. Com os seus custos, ajustamos os números.",
+    regras: {
+      pontos: "R$ 1 vale 1 ponto e a porção de fritas sai com 500. Se ela custa R$ 20 para você, o prêmio representa 4% do que foi gasto.",
+      selos: "10 visitas com conta a partir de R$ 40, e o prêmio é a porção de fritas. Se ela custa R$ 20 para você, são 5% dos R$ 400 que o cliente gastou.",
     },
     perguntas: [
       {
@@ -160,16 +153,21 @@ export const SEGMENTOS: Segmento[] = [
     casa: "Seu café",
     onde: "na minha cafeteria",
     cores: CLARO,
-    cartao: { modelo: "selos", feitos: 7, total: 10, premio: "1 café com bolo" },
-    resumo: "O clássico “junte 10 e ganhe 1”, sem papel para perder e com o nome de quem vem todo dia.",
+    pontos: {
+      saldo: 180,
+      conta: 30,
+      premios: [{ pontos: 150, nome: "Café" }, { pontos: 300, nome: "Café com bolo" }, { pontos: 600, nome: "Café da manhã" }],
+    },
+    selos: { feitos: 7, total: 10, premio: "Café com bolo" },
+    resumo: "O café de todo dia vira pontos ou selos, sem papel para perder e com o nome de quem sempre volta.",
     seo: {
       titulo: "Cartão fidelidade digital para cafeteria e padaria | Bicuíra",
       descricao:
-        "Cartão fidelidade para cafeteria e padaria sem papel e sem aplicativo. O cliente lê o QR Code, junta selos e troca pelo café. Primeiro mês grátis.",
+        "Cartão fidelidade para cafeteria e padaria sem papel e sem aplicativo. O cliente lê o QR Code, junta pontos ou selos e troca pelo café. Primeiro mês grátis.",
     },
     h1: "Cartão fidelidade digital para cafeteria e padaria",
     abertura:
-      "O “junte 10 e ganhe 1” sai do papel e vai para o celular. O cliente lê o QR Code no balcão e ganha um selo a cada visita.",
+      "O cartão do café sai do papel e vai para o celular. O cliente lê o QR Code no balcão e junta pontos a cada compra, ou selos, se você preferir o “junte 10 e ganhe 1”.",
     usosTitulo: "Feito para a fila da manhã",
     usos: [
       {
@@ -177,8 +175,8 @@ export const SEGMENTOS: Segmento[] = [
         texto: "O cliente mostra o cartão, você lê o código e confirma. A fila continua andando.",
       },
       {
-        titulo: "Selo a partir de um valor",
-        texto: "Você define o gasto mínimo para ganhar o selo. Assim, um pão avulso não conta igual a um café completo.",
+        titulo: "Cada compra conta certo",
+        texto: "Com pontos, o café completo vale mais que o pão avulso. Com selos, você define o gasto mínimo para ganhar um.",
       },
       {
         titulo: "Parceria com pousadas",
@@ -186,16 +184,15 @@ export const SEGMENTOS: Segmento[] = [
           "Quem recebe hóspedes de uma pousada vizinha pode dar a ela um cartão próprio, com tudo o que os hóspedes consumiram no mês.",
       },
     ],
-    regra: {
-      titulo: "Uma regra para começar",
-      texto:
-        "10 selos, cada um a partir de R$ 20, e o prêmio é um café com bolo. Se ele custa R$ 9 para você, são menos de 5% dos R$ 200 que o cliente gastou para chegar lá.",
+    regras: {
+      pontos: "R$ 1 vale 1 ponto e o café com bolo sai com 300. Se ele custa R$ 9 para você, o prêmio representa 3% do que o cliente gastou.",
+      selos: "10 selos, cada um a partir de R$ 20, e o prêmio é um café com bolo. Se ele custa R$ 9 para você, são menos de 5% dos R$ 200 que o cliente gastou.",
     },
     perguntas: [
       {
-        pergunta: "Selos ou pontos para uma cafeteria?",
+        pergunta: "Pontos ou selos para uma cafeteria?",
         resposta:
-          "Selos, se quase todo mundo pede um café e um acompanhamento. Pontos, se a conta varia muito, como em padaria com almoço e encomenda.",
+          "Os dois funcionam. Pontos acompanham a conta que varia, como em padaria com almoço e encomenda. Selos são mais simples quando quase todo mundo pede um café e um acompanhamento.",
       },
       {
         pergunta: "O que faço com os cartões de papel que já entreguei?",
@@ -210,21 +207,26 @@ export const SEGMENTOS: Segmento[] = [
     casa: "Sua pousada",
     onde: "na minha pousada",
     cores: VERDE,
-    cartao: { modelo: "selos", feitos: 3, total: 5, premio: "1 diária" },
-    resumo: "Um selo por hospedagem, para o hóspede lembrar de você na hora de marcar as próximas férias.",
+    pontos: {
+      saldo: 1400,
+      conta: 600,
+      premios: [{ pontos: 1000, nome: "Late check-out" }, { pontos: 2000, nome: "Café especial" }, { pontos: 5000, nome: "Diária" }],
+    },
+    selos: { feitos: 3, total: 5, premio: "1 diária" },
+    resumo: "Cada estadia soma no cartão, para o hóspede lembrar de você na hora de marcar as próximas férias.",
     seo: {
       titulo: "Programa de fidelidade para pousada | Bicuíra Fideliza",
       descricao:
-        "Cartão fidelidade digital para pousada: um selo por hospedagem, sem aplicativo, com as cores da sua marca e avisos fora de temporada. Primeiro mês grátis.",
+        "Cartão fidelidade digital para pousada: pontos ou selos por estadia, sem aplicativo, com as cores da sua marca e avisos fora de temporada. Primeiro mês grátis.",
     },
     h1: "Programa de fidelidade para pousada",
     abertura:
-      "O hóspede lê o QR Code na recepção e leva o cartão da pousada no celular. A cada hospedagem, um selo. Na baixa temporada, você tem como chamar quem já conhece a casa.",
+      "O hóspede lê o QR Code na recepção e leva o cartão da pousada no celular. Cada estadia vira pontos ou um selo. Na baixa temporada, você tem como chamar quem já conhece a casa.",
     usosTitulo: "O hóspede vai embora, o cartão fica",
     usos: [
       {
-        titulo: "Um selo por estadia",
-        texto: "A regra acompanha a hospedagem, e não o valor gasto. Simples de explicar no check-out.",
+        titulo: "Pelo valor ou pela estadia",
+        texto: "Com pontos, conta o valor da reserva. Com selos, é um por hospedagem, seja de uma noite ou de uma semana.",
       },
       {
         titulo: "Convite na baixa temporada",
@@ -235,10 +237,9 @@ export const SEGMENTOS: Segmento[] = [
         texto: "O cadastro é feito com você, e não com o site de reservas.",
       },
     ],
-    regra: {
-      titulo: "Uma regra para começar",
-      texto:
-        "5 hospedagens e o prêmio é uma diária. Se isso parece distante para quem vem uma vez por ano, um prêmio menor, como um café da manhã especial ou um late check-out, pode sair com menos selos.",
+    regras: {
+      pontos: "R$ 1 vale 1 ponto e a diária sai com 5000. Um prêmio menor no caminho, como o late check-out com 1000, ajuda quem vem uma vez por ano.",
+      selos: "Um selo por hospedagem, e com 5 o prêmio é uma diária. Se parece distante para quem vem uma vez por ano, dá para começar com menos selos e um prêmio menor.",
     },
     perguntas: [
       {
@@ -258,16 +259,21 @@ export const SEGMENTOS: Segmento[] = [
     casa: "Sua barbearia",
     onde: "na minha barbearia",
     cores: ESCURO,
-    cartao: { modelo: "selos", feitos: 8, total: 10, premio: "1 corte" },
-    resumo: "Um selo por corte, e um lembrete para quem passou do tempo de voltar.",
+    pontos: {
+      saldo: 240,
+      conta: 50,
+      premios: [{ pontos: 200, nome: "Sobrancelha" }, { pontos: 500, nome: "Barba" }, { pontos: 800, nome: "Corte" }],
+    },
+    selos: { feitos: 8, total: 10, premio: "1 corte" },
+    resumo: "Corte, barba e sobrancelha somam no cartão, e quem passou do tempo de voltar pode receber um lembrete.",
     seo: {
       titulo: "Cartão fidelidade digital para barbearia | Bicuíra Fideliza",
       descricao:
-        "Cartão fidelidade para barbearia no celular, sem aplicativo: um selo por corte, prêmio à sua escolha e lembrete para quem sumiu. Primeiro mês grátis.",
+        "Cartão fidelidade para barbearia no celular, sem aplicativo: pontos ou selos a cada visita, prêmio à sua escolha e lembrete para quem sumiu. Primeiro mês grátis.",
     },
     h1: "Cartão fidelidade digital para barbearia",
     abertura:
-      "O cliente lê o QR Code na cadeira e ganha um selo por corte. Se passar do tempo de voltar, o cartão pode mandar um lembrete.",
+      "O cliente lê o QR Code na cadeira e junta pontos a cada serviço, ou um selo por corte. Se passar do tempo de voltar, o cartão pode mandar um lembrete.",
     usosTitulo: "Do primeiro corte ao cliente de todo mês",
     usos: [
       {
@@ -275,7 +281,7 @@ export const SEGMENTOS: Segmento[] = [
         texto: "Você define quantos dias sem visita contam como sumiço. O aviso vai só para quem aceitou receber novidades.",
       },
       {
-        titulo: "Quantos cortes faltam",
+        titulo: "Quanto falta para o prêmio",
         texto: "O cliente abre o cartão e vê. Ninguém precisa perguntar, nem procurar o papel na carteira.",
       },
       {
@@ -283,10 +289,9 @@ export const SEGMENTOS: Segmento[] = [
         texto: "O painel mostra quando cada cliente veio e quantas vezes voltou.",
       },
     ],
-    regra: {
-      titulo: "Uma regra para começar",
-      texto:
-        "10 cortes e o próximo é por conta da casa. Para quem corta todo mês, isso leva quase um ano. Se quiser um prêmio mais perto, dá para começar com 6 cortes e uma barba.",
+    regras: {
+      pontos: "R$ 1 vale 1 ponto e a barba sai com 500. Se ela custa R$ 20 para você, o prêmio representa 4% do que o cliente gastou.",
+      selos: "10 cortes e o próximo é por conta da casa. Para quem corta todo mês, isso leva quase um ano. Se quiser um prêmio mais perto, dá para começar com 6 cortes e uma barba.",
     },
     perguntas: [
       {
@@ -306,16 +311,12 @@ export const SEGMENTOS: Segmento[] = [
     casa: "Seu salão",
     onde: "no meu salão",
     cores: CLARO,
-    cartao: {
-      modelo: "pontos",
+    pontos: {
       saldo: 650,
       conta: 120,
-      premios: [
-        { pontos: 400, nome: "Hidratação" },
-        { pontos: 800, nome: "Escova" },
-        { pontos: 1500, nome: "Corte" },
-      ],
+      premios: [{ pontos: 400, nome: "Hidratação" }, { pontos: 800, nome: "Escova" }, { pontos: 1500, nome: "Corte" }],
     },
+    selos: { feitos: 5, total: 8, premio: "Hidratação" },
     resumo: "Pontos que respeitam a diferença entre uma escova e uma coloração.",
     seo: {
       titulo: "Cartão fidelidade digital para salão de beleza | Bicuíra",
@@ -340,10 +341,9 @@ export const SEGMENTOS: Segmento[] = [
         texto: "Quem passou do tempo de voltar pode receber uma mensagem, se tiver aceitado as novidades do salão.",
       },
     ],
-    regra: {
-      titulo: "Uma regra para começar",
-      texto:
-        "R$ 1 vale 1 ponto e a hidratação sai com 400. Se o produto custa R$ 16 para você, são 4% do que a cliente gastou, sem contar o tempo de quem atende. Ajustamos com a sua tabela.",
+    regras: {
+      pontos: "R$ 1 vale 1 ponto e a hidratação sai com 400. Se o produto custa R$ 16 para você, são 4% do que a cliente gastou, sem contar o tempo de quem atende.",
+      selos: "8 visitas com serviço a partir de R$ 80, e o prêmio é a hidratação. Se o produto custa R$ 16 para você, são menos de 3% dos R$ 640 gastos, sem contar o tempo de quem atende.",
     },
     perguntas: [
       {
@@ -367,7 +367,7 @@ export function linkWhatsApp(segmento?: Segmento) {
 }
 
 export const DEFINICAO =
-  "O Bicuíra Fideliza é um cartão fidelidade digital para negócios que recebem o cliente em pessoa. Ele substitui o cartão de papel: o cliente lê um QR Code, faz o cadastro e acompanha selos ou pontos no navegador do celular, sem baixar aplicativo. O dono registra as visitas e vê, em um painel, quem está voltando.";
+  "O Bicuíra Fideliza é um cartão fidelidade digital para negócios que recebem o cliente em pessoa. Ele substitui o cartão de papel: o cliente lê um QR Code, faz o cadastro e acompanha pontos ou selos no navegador do celular, sem baixar aplicativo. O dono registra as visitas e vê, em um painel, quem está voltando.";
 
 export const PASSOS = [
   { titulo: "Ler", texto: "O cliente aponta a câmera para o QR Code na mesa, no balcão ou na recepção." },
@@ -377,11 +377,17 @@ export const PASSOS = [
 ];
 
 export const RECURSOS = [
-  { icone: "cartao", titulo: "A cara da sua casa", texto: "Logo, cores e prêmios são seus. O cartão não parece de outra empresa." },
   { icone: "clientes", titulo: "Quem voltou, pelo nome", texto: "Cada cliente aparece com as visitas que fez e os prêmios que já trocou." },
   { icone: "avisos", titulo: "Mensagem pelo cartão", texto: "Prato do dia, evento ou horário novo, para quem aceitou receber novidades." },
-  { icone: "desfazer", titulo: "Errou, corrige", texto: "Selo a mais ou valor digitado errado tem conserto, e o histórico guarda o que mudou." },
+  { icone: "cartao", titulo: "A cara da sua casa", texto: "Logo, cores e prêmios são seus. O cartão não parece de outra empresa." },
+  { icone: "desfazer", titulo: "Errou, corrige", texto: "Valor digitado errado ou selo a mais tem conserto, e o histórico guarda o que mudou." },
 ] as const;
+
+export const MES_GRATIS = [
+  { quando: "Antes de começar", texto: "Você recebe todos os valores no WhatsApp, para decidir sem surpresa." },
+  { quando: "Primeiro mês", texto: "Grátis, com o cartão pronto e a sua equipe usando." },
+  { quando: "Depois", texto: "O serviço é pago, com os valores que você já conhece." },
+];
 
 export const PAPEL = [
   "Fica na outra carteira, molha ou some",
@@ -402,16 +408,16 @@ export const PERGUNTAS: Pergunta[] = [
   {
     pergunta: "O que é um cartão fidelidade digital?",
     resposta:
-      "É a versão do cartão de carimbos que fica no celular do cliente. Em vez de papel, ele tem uma página com os selos ou pontos que já juntou e os prêmios que pode trocar. Quem registra as visitas é o estabelecimento.",
+      "É a versão do cartão de carimbos que fica no celular do cliente. Em vez de papel, ele tem uma página com os pontos ou selos que já juntou e os prêmios que pode trocar. Quem registra as visitas é o estabelecimento.",
   },
   {
     pergunta: "O cliente precisa baixar aplicativo?",
     resposta: "Não. O cartão abre no navegador do celular, no iPhone e no Android.",
   },
   {
-    pergunta: "Selos ou pontos: qual é melhor?",
+    pergunta: "Pontos ou selos: qual é melhor?",
     resposta:
-      "Selos combinam com quem vem sempre e gasta parecido, como em cafeteria e barbearia. Pontos combinam com conta que varia, como em restaurante e salão, porque cada real gasto conta. Cada casa usa um dos dois.",
+      "Os dois servem para qualquer tipo de negócio. Com pontos, cada real gasto conta, e o cliente escolhe entre vários prêmios. Com selos, cada visita vale um, e o prêmio sai quando a cartela completa. Cada casa usa um dos dois, e você escolhe.",
   },
   {
     pergunta: "Quanto custa o Bicuíra Fideliza?",
@@ -446,16 +452,16 @@ export const FUNCIONALIDADES: { id: string; titulo: string; texto: string; itens
     itens: ["Sem aplicativo e sem senha", "Cartão recuperado pelo celular e primeiro nome", "Página com a sua logo e as suas cores"],
   },
   {
-    id: "selos",
-    titulo: "Cartão de selos",
-    texto: "O cliente completa a cartela e ganha um prêmio. Você define quantos selos, qual prêmio e o gasto mínimo de cada visita.",
-    itens: ["Bom para café, corte e almoço de preço parecido", "Regras diferentes para morador e turista, se quiser", "Pousadas podem contar um selo por hospedagem"],
-  },
-  {
     id: "pontos",
     titulo: "Programa de pontos",
     texto: "O valor da conta vira pontos, e o cliente escolhe entre vários prêmios. Quando ele troca, o resto do saldo continua no cartão.",
     itens: ["Você escolhe quantos pontos vale cada real", "Lista de prêmios do pequeno ao grande", "O cartão mostra quanto falta para o próximo"],
+  },
+  {
+    id: "selos",
+    titulo: "Cartão de selos",
+    texto: "O cliente completa a cartela e ganha um prêmio. Você define quantos selos, qual prêmio e o gasto mínimo de cada visita.",
+    itens: ["Bom para café, corte e almoço de preço parecido", "Regras diferentes para morador e turista, se quiser", "Pousadas podem contar um selo por hospedagem"],
   },
   {
     id: "caixa",
@@ -494,14 +500,14 @@ export const PERGUNTAS_FUNCIONALIDADES: Pergunta[] = [
   },
   {
     pergunta: "O cliente consegue se dar selos sozinho?",
-    resposta: "Não. Ler o QR Code só cria ou abre o cartão. Selos e pontos entram quando alguém com acesso ao painel registra.",
+    resposta: "Não. Ler o QR Code só cria ou abre o cartão. Pontos e selos entram quando alguém com acesso ao painel registra.",
   },
   {
     pergunta: "E se o cliente trocar de celular?",
     resposta: "Ele lê o QR Code de novo, informa o celular e o primeiro nome do cadastro, e o cartão volta com tudo o que já juntou.",
   },
   {
-    pergunta: "Posso usar selos e pontos ao mesmo tempo?",
+    pergunta: "Posso usar pontos e selos ao mesmo tempo?",
     resposta: "Cada casa usa um modelo. Assim o cliente entende a regra, e a mesma conta não gera dois prêmios.",
   },
   {
