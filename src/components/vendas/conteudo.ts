@@ -24,7 +24,7 @@ export type Segmento = {
   /** todo tipo mostra os dois modelos; a página sempre abre em pontos (pedido do Juan) */
   pontos: ExemploPontos;
   selos: ExemploSelos;
-  /** quadro "para cada tipo de casa" */
+  /** usado no /llms.txt */
   resumo: string;
 };
 
@@ -154,11 +154,11 @@ export const PASSOS = [
 ];
 
 export const RECURSOS = [
-  { icone: "clientes", titulo: "Quem voltou, pelo nome", texto: "Cada cliente aparece com as visitas que fez e os prêmios que já trocou." },
-  { icone: "avisos", titulo: "Mensagem pelo cartão", texto: "Prato do dia, evento ou horário novo, para quem aceitou receber novidades." },
-  { icone: "cartao", titulo: "A cara da sua casa", texto: "Logo, cores e prêmios são seus. O cartão não parece de outra empresa." },
-  { icone: "desfazer", titulo: "Errou, corrige", texto: "Valor digitado errado ou selo a mais tem conserto, e o histórico guarda o que mudou." },
-] as const;
+  { titulo: "Painel de métricas", texto: "Quantos clientes voltaram, a taxa de retorno e quanto gastam, em média, quando voltam." },
+  { titulo: "Chame quem sumiu", texto: "O painel separa quem está há dias sem vir. Você escreve, e a mensagem vai para quem aceitou receber novidades." },
+  { titulo: "Quem voltou, pelo nome", texto: "Cada cliente aparece com as visitas que fez e os prêmios que já trocou." },
+  { titulo: "A cara da sua casa", texto: "Logo, cores e prêmios são seus. O cartão não parece de outra empresa." },
+];
 
 export const MES_GRATIS = [
   { quando: "Antes de começar", texto: "Você recebe todos os valores no WhatsApp, para decidir sem surpresa." },
@@ -243,11 +243,16 @@ export const PERGUNTAS: Pergunta[] = [
   },
 ];
 
-const [CUSTO, VAGAS] = ["Quanto custa", "O que quer dizer"].map((c) => PERGUNTAS.find((p) => p.pergunta.startsWith(c))!);
+const [O_QUE_E, APLICATIVO, MODELO, SERVE, PAPEL_ANTIGO, CUSTO, AVISOS, DADOS, VAGAS] = PERGUNTAS;
+
+/** Só as dúvidas de quem está chegando; as outras ficam em /como-funciona. */
+export const PERGUNTAS_INICIO: Pergunta[] = [APLICATIVO, MODELO, PAPEL_ANTIGO, CUSTO, AVISOS];
 
 // ---- /como-funciona ----
 
 export const PERGUNTAS_COMO_FUNCIONA: Pergunta[] = [
+  O_QUE_E,
+  SERVE,
   { ...CUSTO, pergunta: "Quanto custa depois do mês grátis?" },
   {
     pergunta: "O que preciso ter para começar?",
@@ -262,6 +267,7 @@ export const PERGUNTAS_COMO_FUNCIONA: Pergunta[] = [
     pergunta: "Posso testar com os meus clientes?",
     resposta: "Pode. No primeiro mês, eles já se cadastram pelo QR Code, juntam pontos ou selos e trocam por prêmios.",
   },
+  DADOS,
   VAGAS,
 ];
 

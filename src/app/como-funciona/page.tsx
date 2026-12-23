@@ -5,7 +5,7 @@ import {
   AvisoWhatsApp,
   BotaoWhatsApp,
   Cabecalho,
-  ChamadaFinal,
+  Comparacao,
   DadosEstruturados,
   LARGURA,
   MesGratis,
@@ -59,7 +59,9 @@ export default function ComoFunciona() {
           <Passos itens={PASSOS} />
         </section>
 
-        <section className={`${LARGURA} pb-16 sm:pb-24 lg:pb-14`}>
+        <Comparacao />
+
+        <section className={`${LARGURA} py-16 sm:py-24 lg:py-14`}>
           <h2 className={`${TITULO} text-restinga`}>Para você: da conversa ao cartão no ar</h2>
           <Passos itens={COMECAR} />
         </section>
@@ -85,9 +87,8 @@ export default function ComoFunciona() {
           </div>
         </section>
 
-        <MesGratis />
         <Perguntas titulo="Perguntas antes de começar" perguntas={PERGUNTAS_COMO_FUNCIONA} />
-        <ChamadaFinal />
+        <MesGratis />
       </main>
       <Rodape />
     </>
