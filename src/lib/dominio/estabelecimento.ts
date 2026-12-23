@@ -3,6 +3,7 @@
 export const SLUGS_RESERVADOS = [
   "painel", "admin", "entrar", "sair", "api", "privacidade", "cartao", "static", "public",
   "auth", "favicon-ico", "robots-txt", "sitemap-xml", "manifest", "bicuira", "fideliza", "constructor",
+  "cartao-fidelidade", "funcionalidades", "llms-txt", // páginas de vendas
 ];
 
 /** "Bar do Zé & Cia" → "bar-do-ze-cia" */

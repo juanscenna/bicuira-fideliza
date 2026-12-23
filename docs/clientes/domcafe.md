@@ -25,7 +25,7 @@
 ## Divulgação
 - Case no site da Bicuíra Digital: sim (Juan, 21/12/2026)
 - Vídeo de divulgação: sim, a fazer (Juan, 21/12/2026)
-- Placa 10x15: `docs/arte/placa-dom-cafe-10x15.pdf` (fonte em `docs/arte/fonte-dom-cafe/`). Frase: "Seu café vira ponto." (a mesma do site). QR aponta para `https://bicuira-fideliza.vercel.app/domcafe` (lido e conferido em 21/12/2026)
+- Placa 10x15: `docs/arte/placa-dom-cafe-10x15.pdf` (fonte em `docs/arte/fonte-dom-cafe/`). Frase: "Seu café vira ponto." (a mesma do site). QR aponta para `https://bicuirafideliza.com.br/domcafe` (lido e conferido em 23/12/2026)
 - Público e lista de envio: a definir
 
 ## Status
