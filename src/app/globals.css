@@ -307,7 +307,7 @@ body {
   line-height: 1.05;
 }
 
-/* ---- Página de vendas (/): o cartão de exemplo se preenche uma vez e fica parado ---- */
+/* ---- Páginas de vendas: o cartão de exemplo se preenche uma vez e fica parado ---- */
 @property --venda-n {
   syntax: "<integer>";
   inherits: false;
@@ -318,13 +318,18 @@ body {
 }
 .venda-saldo {
   counter-reset: venda var(--venda-n);
-  animation: venda-contar 1.3s 0.2s ease-out backwards;
+  animation: venda-contar 1.1s 0.2s ease-out backwards;
+  transition: --venda-n 0.4s ease-out;
 }
 .venda-saldo::after {
   content: counter(venda);
 }
+@keyframes venda-encher {
+  from { transform: scaleX(0); }
+}
 .venda-barra {
-  animation: barra 1.3s 0.2s ease-out backwards;
+  animation: venda-encher 1.1s 0.2s ease-out backwards;
+  transition: transform 0.4s ease-out;
 }
 .venda-selo {
   animation: carimbo 0.4s ease-out backwards;

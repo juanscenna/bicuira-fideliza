@@ -50,7 +50,10 @@ const nextConfig: NextConfig = {
     }));
   },
   async headers() {
-    return [{ source: "/:path*", headers: cabecalhosSeguranca }];
+    return [
+      { source: "/:path*", headers: cabecalhosSeguranca },
+      { source: "/entrar", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
   },
   // O sistema é quase todo dinâmico (painéis com login, cartão em tempo real).
   // Cache Components fica desligado para manter a renderização simples — ver docs/DECISOES.md.
