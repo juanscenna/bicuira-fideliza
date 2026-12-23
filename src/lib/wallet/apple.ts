@@ -115,7 +115,7 @@ export async function avisarAparelhosApple(serial: string): Promise<{ enviados: 
           new Promise<void>((resolve) => {
             const req = sessao.request({
               ":method": "POST",
-              ":path": `/3/device/${token}`,
+              ":path": `/3/device/${encodeURIComponent(token)}`,
               "apns-topic": c.passTypeId,
               "content-type": "application/json",
             });

@@ -45,8 +45,17 @@ export async function processarCampanhasVencidas() {
     .select("id")
     .eq("status", "agendada")
     .lte("agendada_para", new Date().toISOString())
+    .order("agendada_para")
     .limit(20);
   let total = 0;
-  for (const c of data ?? []) total += (await processarCampanha(c.id))?.enviados ?? 0;
+  for (const c of data ?? []) {
+    // o erro de uma campanha não pode parar as dos outros estabelecimentos
+    try {
+      total += (await processarCampanha(c.id))?.enviados ?? 0;
+    } catch (erro) {
+      console.error("[campanha]", c.id, erro);
+      await supabaseAdmin().from("campanhas").update({ status: "cancelada" }).eq("id", c.id).eq("status", "enviando");
+    }
+  }
   return { campanhas: data?.length ?? 0, enviados: total };
 }

@@ -38,9 +38,11 @@ async function chamar<T>(metodo: "GET" | "POST" | "PATCH" | "PUT", caminho: stri
 }
 
 /** Muda quando a escada de prêmios muda (a imagem da barra fica em cache por 1 ano). */
-function assinaturaPremios(d: Pick<DadosPass, "premios">) {
+const assinaturaPremios = (d: Pick<DadosPass, "premios">) => assinatura(d.premios.map((p) => `${p.nome}:${p.pontos}`).join("|"));
+
+function assinatura(texto: string) {
   let h = 0;
-  for (const c of d.premios.map((p) => `${p.nome}:${p.pontos}`).join("|")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  for (const c of texto) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h.toString(36);
 }
 
@@ -106,7 +108,7 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
           loyaltyPoints: { label: "Selos", balance: { string: progresso(d) } },
           // faixa com os selos (visual do cartão web, `faixa` do tema), gerada em /api/wallet/selos; a URL muda a cada selo
           heroImage: {
-            sourceUri: { uri: `${SITE_URL}/api/wallet/selos/${d.slug}/${d.carimbos}-${d.meta}-${d.plano}.png?v=${VERSAO_FAIXA}` },
+            sourceUri: { uri: `${SITE_URL}/api/wallet/selos/${d.slug}/${d.carimbos}-${d.meta}-${d.plano}.png?v=${VERSAO_FAIXA}-${assinatura(d.recompensa)}` },
             contentDescription: { defaultValue: { language: "pt-BR", value: `${d.carimbos} de ${d.meta} selos. ${statusRecompensa(d)}` } },
           },
         }),
@@ -169,9 +171,21 @@ function base64url(dados: string | Buffer) {
   return Buffer.from(dados).toString("base64url");
 }
 
+/** Classes já atualizadas por este servidor (conteúdo + hora): o link de salvar não repete a chamada ao Google à toa. */
+const classesEmDia = new Map<string, { conteudo: string; ate: number }>();
+
+async function garantirClasseEmDia(d: DadosPass): Promise<ResultadoGoogle> {
+  const conteudo = JSON.stringify(montarClasse(d));
+  const feita = classesEmDia.get(d.estabelecimentoId);
+  if (feita && feita.conteudo === conteudo && feita.ate > Date.now()) return { ok: true };
+  const r = await garantirClasse(d);
+  if (r.ok) classesEmDia.set(d.estabelecimentoId, { conteudo, ate: Date.now() + 10 * 60_000 });
+  return r;
+}
+
 /** Link "Salvar no Google Wallet": JWT assinado pela conta de serviço, com o objeto completo dentro. */
 export async function linkSalvarGoogle(d: DadosPass) {
-  const classe = await garantirClasse(d);
+  const classe = await garantirClasseEmDia(d);
   if (!classe.ok) console.error("[wallet:google] classe não atualizada", classe.status, classe.erro);
   const c = conta();
   const objeto = montarObjeto(d);

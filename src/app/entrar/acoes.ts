@@ -3,7 +3,9 @@
 import { redirect } from "next/navigation";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { carregarPerfil, inicioDoPerfil, obterSessao } from "@/lib/auth";
-import { registrarAuditoria } from "@/lib/auditoria";
+import { createHash } from "node:crypto";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { origemDaRequisicao, registrarAuditoria } from "@/lib/auditoria";
 
 export type EstadoLogin = { erro?: string; email?: string };
 
@@ -11,6 +13,17 @@ export async function entrar(_anterior: EstadoLogin, form: FormData): Promise<Es
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const senha = String(form.get("senha") ?? "");
   if (!email || !senha) return { erro: "Preencha e-mail e senha.", email };
+
+  // Freio contra tentativa de adivinhar senha. A chave junta e-mail e IP: quem erra de propósito de outro lugar
+  // não trava o login do estabelecimento.
+  const { ipHash } = await origemDaRequisicao();
+  const quem = ipHash ?? "sem-ip";
+  const emailHash = createHash("sha256").update(email).digest("hex").slice(0, 32);
+  for (const [chave, maximo] of [[`login:${quem}:${emailHash}`, 10], [`login-ip:${quem}`, 40]] as const) {
+    const { data: permitido, error: erroLimite } = await supabaseAdmin().rpc("consumir_limite", { p_chave: chave, p_maximo: maximo, p_janela_segundos: 600 });
+    if (erroLimite) console.error("[login] limite", erroLimite.message);
+    if (permitido === false) return { erro: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.", email };
+  }
 
   const supabase = await supabaseServidor();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password: senha });

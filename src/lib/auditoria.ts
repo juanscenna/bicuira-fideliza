@@ -17,11 +17,12 @@ type Registro = {
 /** IP com hash: dá para comparar acessos sem guardar o endereço. */
 export function hashIp(ip: string | null) {
   if (!ip) return null;
-  const sal = process.env.SEGREDO_HASH;
-  // sem o segredo o hash poderia ser desfeito (o IP tem poucos valores possíveis): em produção, não grava nada
+  // Sem SEGREDO_HASH, usa a chave secreta do Supabase (sempre existe no servidor) como sal: o hash continua
+  // impossível de desfazer e cada visitante mantém o próprio limite de tentativas.
+  const sal = process.env.SEGREDO_HASH || process.env.SUPABASE_SECRET_KEY;
   if (!sal) {
     if (process.env.NODE_ENV === "production") {
-      console.error("[auditoria] SEGREDO_HASH não definido: IP não será registrado");
+      console.error("[auditoria] SEGREDO_HASH e SUPABASE_SECRET_KEY não definidos: IP não será registrado");
       return null;
     }
     return createHash("sha256").update(`desenvolvimento-local:${ip}`).digest("hex").slice(0, 32);

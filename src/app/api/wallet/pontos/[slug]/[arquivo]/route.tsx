@@ -24,9 +24,18 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/p
   const saldo = Number(m[1]);
 
   const f = TEMAS[temaDo(slug)].faixa;
-  const premios = await premiosDo(slug);
+  let premios: Awaited<ReturnType<typeof premiosDo>>, fonte: ArrayBuffer;
+  try {
+    premios = await premiosDo(slug);
+    const r = await fetch(`${SITE_URL}/temas/rosa-norte/montserrat-900.woff`);
+    if (!r.ok) throw new Error(`fonte: ${r.status}`);
+    fonte = await r.arrayBuffer();
+  } catch (erro) {
+    // imagem incompleta não pode sair: ficaria em cache por 1 ano
+    console.error("[wallet:pontos]", erro);
+    return new Response("Imagem indisponível", { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
   const s = situacaoPontos(saldo, premios);
-  const fonte = await fetch(`${SITE_URL}/temas/rosa-norte/montserrat-900.woff`).then((r) => r.arrayBuffer());
   const pilula = s.proximo
     ? curto(`${s.proximo.faltam === 1 ? "Falta" : "Faltam"} ${s.proximo.faltam.toLocaleString("pt-BR")} para ${s.proximo.nome}`, 80)
     : premios.length
@@ -132,12 +141,13 @@ function Check({ cor }: { cor: string }) {
 
 /** Escada de prêmios ativos do estabelecimento (só nome e custo: dados públicos do programa). */
 async function premiosDo(slug: string) {
-  const { data } = await supabaseAdmin()
+  const { data, error } = await supabaseAdmin()
     .from("premios")
     .select("id, nome, pontos, estabelecimentos!inner(slug)")
     .eq("estabelecimentos.slug", slug)
     .eq("ativo", true)
     .order("pontos");
+  if (error) throw new Error(error.message);
   return (data ?? []).map((p) => ({ id: p.id as string, nome: p.nome as string, pontos: p.pontos as number }));
 }
 

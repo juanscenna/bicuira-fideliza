@@ -153,3 +153,14 @@ Decisões que não estavam no documento original (`prompt-bicuira-fideliza.md`).
 57. **Confirmação de valor alto** no caixa a partir de um valor configurável (padrão R$ 300).
 58. **Pontos não vencem** por enquanto (validade a decidir).
 59. **Cobrança de pontos: percentual sobre o consumo do mês** (todas as visitas registradas, sem as removidas), padrão 1,5%, configurável por estabelecimento. O dono vê em Métricas o consumo em destaque e o valor do percentual em letra pequena.
+
+## Segurança (dez/2026)
+
+60. **Cadastro com celular que já existe não muda nada antes de conferir o nome.** O banco só devolve o cartão; ligar as novidades acontece depois que o primeiro nome confere. Plano inválido responde igual para quem é e para quem não é cliente.
+61. **Envio reservado no banco (`reservar_envio`)**: a conferência do limite semanal e o registro do envio são um passo só. Dois envios ao mesmo tempo não passam do limite nem repetem a mesma automática.
+62. **O erro de uma mensagem agendada não para as outras.** Ela é cancelada e o agendador segue para os outros estabelecimentos.
+63. **"Meus dados" mostra só o final do celular.** O celular completo confirma "Apagar meus dados"; se saísse no arquivo, o link do cartão bastaria para apagar. Cópia completa: pelo contato de privacidade.
+64. **Auditoria:** o dono lê o histórico, mas não o navegador nem o IP (hash) gravados. Eles são uma pista, não uma prova: quem tem o login ainda pode chamar o banco direto e informar outros valores. Usuário, ação, cliente e hora são sempre os reais.
+65. **Limites novos:** login (10 tentativas por e-mail e aparelho, 40 por rede, a cada 10 min), apagar dados (5 por hora), Google Wallet (10 a cada 10 min) e Apple Wallet (10 aparelhos por cartão).
+66. **Política de conteúdo (CSP)** em `next.config.ts`: a página só carrega o próprio site e o Supabase. Serviço externo novo (mapa, medição, fonte) precisa ser incluído lá.
+67. **Endereço de notificação do navegador:** o servidor de push precisa estar escrito por extenso no endereço (sem `%2E` nem parecidos). A biblioteca de envio lê o endereço de outro jeito que o navegador, e um endereço disfarçado fazia o nosso servidor chamar um lugar escolhido por quem o enviou.

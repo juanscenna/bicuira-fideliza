@@ -23,6 +23,8 @@ Rode só uma vez. Se rodar de novo, vai dar erro de "already exists" (não estra
 - desligue **Allow new users to sign up**;
 - deixe o provedor **Email** ligado.
 
+**Authentication → Rate Limits**: confira se há limite para tentativas de login (sign in). O site tem o próprio limite, mas alguém pode tentar senhas direto no Supabase; só esse limite segura.
+
 ### 1.3 Criar o seu login de administrador
 
 1. **Authentication → Users → Add user → Create new user**.
@@ -65,7 +67,7 @@ Ainda na tela de importação, abra **Environment Variables** e cadastre:
 | `NEXT_PUBLIC_SUPABASE_URL` | do passo 1.4 |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | do passo 1.4 |
 | `SUPABASE_SECRET_KEY` | do passo 1.4 |
-| `SEGREDO_HASH` | um texto aleatório longo (ex.: gere uma senha de 40 caracteres no seu gerenciador de senhas). Obrigatório em produção: sem ele o IP não é registrado |
+| `SEGREDO_HASH` | um texto aleatório longo (ex.: gere uma senha de 40 caracteres no seu gerenciador de senhas). Não troque depois: os registros antigos deixam de bater com os novos. Sem ele, o sistema usa a chave secreta do Supabase no lugar |
 | `CRON_SECRET` | outro texto aleatório longo, diferente do anterior |
 | `WALLET_ATIVO` | `false` |
 | `NEXT_PUBLIC_SITE_URL` | deixe para o passo 2.3 |
@@ -98,4 +100,4 @@ Se o cartão demorar até 30 segundos para atualizar (em vez de na hora), o temp
 
 - **Mensagens agendadas na hora certa:** seção "Tarefas agendadas" do README (pg_cron). Sem isso, a Vercel roda as automáticas e as agendadas vencidas uma vez por dia (11h).
 - **Ligar o Wallet:** configure as contas (`docs/SETUP-WALLET.md`), cadastre as variáveis da Apple/Google, mude `WALLET_ATIVO` para `true` e faça **Redeploy**. Não precisa mudar código.
-- **Mudou alguma tabela no código?** Rode `node scripts/gerar-sql-producao.mjs` para atualizar o `supabase/producao.sql` (projetos já publicados recebem só a migration nova, pelo SQL Editor).
+- **Mudou alguma tabela no código?** Rode `node scripts/gerar-sql-producao.mjs` para atualizar o `supabase/producao.sql` (projetos já publicados recebem só a migration nova, pelo SQL Editor). **Rode a migration antes de publicar o código novo**: sem `20261223002300_endurecimento_auditoria_2.sql`, por exemplo, nenhuma mensagem é enviada.

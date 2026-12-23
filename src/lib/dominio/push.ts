@@ -18,6 +18,9 @@ export function endpointPushValido(endpoint: string) {
   } catch {
     return false;
   }
-  if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443")) return false;
-  return SERVICOS_PUSH.some((r) => r.test(url.hostname));
+  // O web-push lê o endereço com outro leitor (url.parse), que entende "%2E", "\\" e afins de outro jeito e poderia
+  // ligar para outro servidor. Por isso o servidor precisa estar escrito literalmente, sem nada codificado.
+  const servidor = /^https:\/\/([a-z0-9.-]+)(?::443)?\/[\x21-\x7e]*$/.exec(endpoint)?.[1];
+  if (!servidor || servidor !== url.hostname) return false;
+  return SERVICOS_PUSH.some((r) => r.test(servidor));
 }

@@ -18,7 +18,10 @@ function autorizado(req: Request) {
 
 async function executar(req: Request) {
   if (!autorizado(req)) return new Response("Não autorizado", { status: 401 });
-  const campanhas = await processarCampanhasVencidas();
+  const campanhas = await processarCampanhasVencidas().catch((erro) => {
+    console.error("[cron] campanhas", erro);
+    return { campanhas: 0, enviados: 0, erro: true };
+  });
   const automaticas = horarioComercial() ? await processarAutomaticasDiarias() : { enviados: 0, foraDoHorario: true };
   return Response.json({ campanhas, automaticas });
 }

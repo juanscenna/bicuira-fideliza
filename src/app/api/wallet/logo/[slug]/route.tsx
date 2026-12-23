@@ -11,6 +11,7 @@ const LADO = 660; // tamanho recomendado pelo Google para a logo do cartão (exi
  */
 export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/logo/[slug]">) {
   const slug = (await params).slug.replace(/\.png$/, "");
+  if (!/^[a-z0-9-]{3,60}$/.test(slug)) return new Response("Não encontrado", { status: 404 });
   const tema = TEMAS[temaDo(slug)];
   if (!tema.logoUrl) return Response.redirect(`${SITE_URL}/${slug}/icone/512`, 302);
 

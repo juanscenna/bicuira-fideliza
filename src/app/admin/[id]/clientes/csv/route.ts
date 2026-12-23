@@ -3,13 +3,8 @@ import { carregarEstabelecimento } from "@/lib/admin/dados";
 import { clientesDoEstabelecimento } from "@/lib/admin/clientes";
 import { formatarTelefone } from "@/lib/dominio/telefone";
 import { formatarDia } from "@/lib/dominio/datas";
+import { celula } from "@/lib/dominio/csv";
 
-const celula = (v: string | number) => {
-  const t = String(v);
-  // evita fórmulas ao abrir no Excel/Sheets
-  const seguro = /^[=+\-@\t\r]/.test(t) ? `'${t}` : t;
-  return /[;"\r\n]/.test(seguro) ? `"${seguro.replace(/"/g, '""')}"` : seguro;
-};
 const reais = (centavos: number) => (centavos / 100).toFixed(2).replace(".", ",");
 
 /** Planilha (CSV com ponto e vírgula, abre direto no Excel em português) com os clientes do estabelecimento. */

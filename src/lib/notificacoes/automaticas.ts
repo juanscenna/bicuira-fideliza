@@ -66,7 +66,7 @@ export async function processarAutomaticasDiarias() {
   for (const tipo of ["sentimos_falta", "recompensa_esquecida"] as const) {
     const porEstab = new Map<string, string[]>();
     for (const c of lista.filter((x) => x.tipo === tipo)) porEstab.set(c.estabelecimento_id, [...(porEstab.get(c.estabelecimento_id) ?? []), c.cliente_id]);
-    for (const [estab, ids] of porEstab) {
+    for (const [estab, ids] of porEstab) try {
       const { data: clientes } = await admin.from("clientes_resumo").select("id, carimbos_atuais, meta, recompensa, saldo, modelo").in("id", ids);
       const info = new Map((clientes ?? []).map((c) => [c.id, c]));
       const texto = await textoNoVocabulario(estab);
@@ -84,6 +84,9 @@ export async function processarAutomaticasDiarias() {
         },
       });
       enviados += r.enviados;
+    } catch (erro) {
+      // o erro de um estabelecimento não para os outros
+      console.error("[automaticas]", tipo, estab, erro);
     }
   }
   return { enviados };

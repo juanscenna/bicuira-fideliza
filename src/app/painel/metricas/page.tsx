@@ -34,8 +34,8 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
   const { estabelecimento } = await exigirDono();
   const t = (texto: string) => traduzir(texto, termosDo(estabelecimento));
   const sp = await searchParams;
-  const periodo: Periodo = typeof sp.periodo === "string" && sp.periodo in PERIODOS ? (sp.periodo as Periodo) : "30";
-  const publico: Publico = typeof sp.publico === "string" && sp.publico in PUBLICOS ? (sp.publico as Publico) : "todos";
+  const periodo: Periodo = typeof sp.periodo === "string" && Object.hasOwn(PERIODOS, sp.periodo) ? (sp.periodo as Periodo) : "30";
+  const publico: Publico = typeof sp.publico === "string" && Object.hasOwn(PUBLICOS, sp.publico) ? (sp.publico as Publico) : "todos";
   const desde = periodo === "tudo" ? null : diasAtras(Number(periodo));
 
   const supabase = await supabaseServidor();

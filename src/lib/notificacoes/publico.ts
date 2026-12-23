@@ -19,7 +19,7 @@ export async function resolverPublico(estabelecimentoId: string, publico: Public
   if (publico.tipo === "inativos") q = q.eq("inativo", true);
   if (publico.tipo === "recompensa") q = q.eq("recompensa_disponivel", true);
   if (publico.tipo === "selecao") {
-    const ids = (publico.clientes ?? []).filter((id) => /^[0-9a-f-]{36}$/.test(id)).slice(0, 2000);
+    const ids = (Array.isArray(publico.clientes) ? publico.clientes : []).filter((id) => /^[0-9a-f-]{36}$/.test(id)).slice(0, 2000);
     if (ids.length === 0) return [];
     q = q.in("id", ids);
   }

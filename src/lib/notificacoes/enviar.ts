@@ -48,7 +48,7 @@ export async function enviarMensagens(p: Pedido): Promise<Resumo> {
 
   const { data: clientes } = await admin
     .from("clientes")
-    .select("id, token_cartao, ciclo, passes (serial, google_object_id, registros_apple (device_library_id))")
+    .select("id, token_cartao, passes (serial, google_object_id, registros_apple (device_library_id))")
     .in("id", p.clienteIds)
     .eq("estabelecimento_id", p.estabelecimentoId)
     .is("anonimizado_em", null);
@@ -62,38 +62,41 @@ export async function enviarMensagens(p: Pedido): Promise<Resumo> {
   for (const c of clientes ?? []) {
     const texto = typeof p.texto === "function" ? p.texto(c.id) : p.texto;
     const decisao = decidirEnvio(p.origem, historico.get(c.id) ?? { personalizadas7d: 0, enviadas24h: 0 }, maxSemana);
-    const base = {
-      estabelecimento_id: p.estabelecimentoId,
-      cliente_id: c.id,
-      campanha_id: p.campanhaId ?? null,
-      automacao_tipo: p.automacaoTipo ?? null,
-      origem: p.origem,
-      texto,
-      ciclo: c.ciclo,
-    };
-    if (!decisao.enviar) {
-      await admin.from("envios").insert({ ...base, status: "pulado", motivo: decisao.motivo });
-      resumo.pulados++;
-      resumo.motivosPulo[decisao.motivo] = (resumo.motivosPulo[decisao.motivo] ?? 0) + 1;
-      continue;
-    }
-
     const pass = (Array.isArray(c.passes) ? c.passes[0] : c.passes) as
       | { serial: string; google_object_id: string | null; registros_apple: unknown[] | null }
       | null;
     const canais = ["web", ...(comPush.has(c.id) ? ["push"] : []), ...((pass?.registros_apple?.length ?? 0) > 0 ? ["apple"] : []), ...(pass?.google_object_id ? ["google"] : [])];
+
+    // O banco decide e registra num passo só, com o cliente travado: dois envios ao mesmo tempo
+    // não passam do limite semanal nem repetem a mesma automática. null = pode enviar (já registrado).
+    const { data, error } = await admin.rpc("reservar_envio", {
+      p_estab: p.estabelecimentoId,
+      p_cliente: c.id,
+      p_origem: p.origem,
+      p_texto: texto,
+      p_campanha: p.campanhaId ?? null,
+      p_automacao: p.automacaoTipo ?? null,
+      p_canais: canais,
+    });
+    // na dúvida, não envia para este cliente, mas segue com os outros
+    if (error) console.error("[envio] reservar_envio", error.message);
+    const motivo = error ? "erro ao registrar" : (data as string | null);
+    if (motivo) {
+      resumo.pulados++;
+      resumo.motivosPulo[motivo] = (resumo.motivosPulo[motivo] ?? 0) + 1;
+      continue;
+    }
 
     const { data: atual } = await admin.from("passes").select("versao").eq("cliente_id", c.id).single();
     await admin
       .from("passes")
       .update({ mensagem_atual: texto, mensagem_em: agora, versao: (atual?.versao ?? 1) + 1, atualizado_em: agora })
       .eq("cliente_id", c.id);
-    await admin.from("envios").insert({ ...base, status: "enviado", canais });
     resumo.enviados++;
     tokens.push(c.token_cartao);
     // sem aviso em dobro: quem tem a notificação do site (com o texto inteiro) recebe só ela;
     // no Google Wallet a mensagem entra no cartão sem tocar
-    paraWallet.push({ clienteId: c.id, texto, notificarGoogle: decisao.notificarGoogle && !comPush.has(c.id) });
+    paraWallet.push({ clienteId: c.id, texto, notificarGoogle: decisao.enviar && decisao.notificarGoogle && !comPush.has(c.id) });
     if (comPush.has(c.id) && estab) paraPush.push({ clienteId: c.id, texto, url: `${SITE_URL}/${estab.slug}/cartao/${c.token_cartao}` });
   }
 

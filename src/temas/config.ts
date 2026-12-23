@@ -164,7 +164,7 @@ const TEMA_POR_SLUG: Record<string, IdTema> = {
 };
 
 export function temaDo(slug: string): IdTema {
-  return TEMA_POR_SLUG[slug] ?? "basico";
+  return Object.hasOwn(TEMA_POR_SLUG, slug) ? TEMA_POR_SLUG[slug] : "basico";
 }
 
 /** Ícones (aba do navegador + tela inicial do iPhone) de um estabelecimento. */
