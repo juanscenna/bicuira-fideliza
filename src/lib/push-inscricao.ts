@@ -30,9 +30,9 @@ export async function guardarInscricao(c: CartaoPush, i: NonNullable<ReturnType<
   const admin = supabaseAdmin();
   const { data: permitido } = await admin.rpc("consumir_limite", { p_chave: `push:${c.clienteId}`, p_maximo: 20, p_janela_segundos: 3600 });
   if (permitido !== true) return "limite" as const;
-  const { data: existente } = await admin.from("push_inscricoes").select("id").eq("endpoint", i.endpoint).maybeSingle();
-  if (!existente) {
-    // teto por cliente: um cartão não precisa de mais que alguns aparelhos
+  const { data: existente } = await admin.from("push_inscricoes").select("cliente_id").eq("endpoint", i.endpoint).maybeSingle();
+  if (existente?.cliente_id !== c.clienteId) {
+    // teto por cliente: um cartão não precisa de mais que alguns aparelhos (vale também para aparelho que vem de outro cartão)
     const { count } = await admin.from("push_inscricoes").select("id", { count: "exact", head: true }).eq("cliente_id", c.clienteId);
     if ((count ?? 0) >= MAX_INSCRICOES_POR_CLIENTE) return "aparelhos_demais" as const;
   }
