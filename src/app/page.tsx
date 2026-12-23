@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BedDouble, Beer, Coffee, Scissors, Sparkles, Utensils } from "lucide-react";
-import { Abertura } from "@/components/vendas/Abertura";
+import { ArrowRight } from "lucide-react";
 import { DEFINICAO, PASSOS, PERGUNTAS, SEGMENTOS } from "@/components/vendas/conteudo";
+import { ICONES } from "@/components/vendas/icones";
 import {
   BotaoWhatsApp,
   Cabecalho,
@@ -19,6 +19,8 @@ import {
 } from "@/components/vendas/Pecas";
 import { Recursos } from "@/components/vendas/Recursos";
 import { metadadosDeVenda } from "@/components/vendas/seo";
+import { Simulador } from "@/components/vendas/Simulador";
+import { TituloDigitado } from "@/components/vendas/TituloDigitado";
 import { SITE_URL } from "@/lib/env";
 
 const DESCRICAO =
@@ -29,15 +31,8 @@ export const metadata = metadadosDeVenda("Cartão fidelidade digital sem aplicat
 const CLARO = "bg-restinga/10 text-restinga";
 const LIMA = "bg-lima text-restinga";
 const ESCURO = "bg-carvao text-areia";
-/** ícone e cor de cada quadro, na ordem de SEGMENTOS */
-const QUADROS = [
-  { icone: Utensils, cor: LIMA },
-  { icone: Beer, cor: ESCURO },
-  { icone: Coffee, cor: CLARO },
-  { icone: BedDouble, cor: CLARO },
-  { icone: Scissors, cor: LIMA },
-  { icone: Sparkles, cor: ESCURO },
-];
+/** cor de cada quadro, na ordem de SEGMENTOS */
+const CORES = [LIMA, ESCURO, CLARO, CLARO, LIMA, ESCURO];
 
 // Página de vendas: quem chega dos vídeos e do Google cai aqui. Textos em components/vendas/conteudo.ts.
 export default function Inicio() {
@@ -61,14 +56,18 @@ export default function Inicio() {
       <Cabecalho />
       <main id="conteudo">
         <section className="bg-lima text-carvao">
-          <Abertura>
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-8 sm:px-8 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+            <div>
+              <TituloDigitado />
             <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
               Ele mora no celular do seu cliente e não fica esquecido em casa. A cada visita, junta pontos ou selos, e
               você descobre quem volta.
             </p>
             <BotaoWhatsApp>Quero ver na minha casa</BotaoWhatsApp>
             <Garantias />
-          </Abertura>
+            </div>
+            <Simulador />
+          </div>
         </section>
 
         <section id="como-funciona" className={`${LARGURA} scroll-mt-16 py-16 sm:py-24`}>
@@ -76,12 +75,14 @@ export default function Inicio() {
             <h2 className={`${TITULO} text-restinga`}>O que é o Bicuíra Fideliza</h2>
             <p className="text-lg leading-relaxed">{DEFINICAO}</p>
           </div>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-5 sm:mt-12 sm:gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {PASSOS.map((p, i) => (
-              <li key={p.titulo} className="border-t-4 border-restinga pt-4">
+              <li key={p.titulo} className="grid grid-cols-[3rem_1fr] border-t-4 border-restinga pt-4 sm:block">
                 <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
-                <h3 className="mt-2 font-titulo text-xl text-restinga">{p.titulo}</h3>
-                <p className="mt-1 leading-relaxed">{p.texto}</p>
+                <div className="sm:mt-2">
+                  <h3 className="font-titulo text-xl text-restinga">{p.titulo}</h3>
+                  <p className="mt-1 leading-relaxed">{p.texto}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -89,7 +90,7 @@ export default function Inicio() {
 
         <section id="para-quem" className={`${LARGURA} scroll-mt-16 pb-16 sm:pb-24`}>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li className="flex flex-col justify-between gap-10 rounded-3xl bg-restinga p-6 text-areia sm:col-span-2 sm:p-8 lg:col-span-1 lg:row-span-2">
+            <li className="flex flex-col justify-between gap-4 rounded-3xl bg-restinga p-6 text-areia sm:col-span-2 sm:gap-10 sm:p-8 lg:col-span-1 lg:row-span-2">
               <h2 className="font-titulo text-3xl leading-[1.1] text-balance">
                 Um programa de fidelidade para cada tipo de casa
               </h2>
@@ -98,15 +99,17 @@ export default function Inicio() {
               </p>
             </li>
             {SEGMENTOS.map((s, i) => {
-              const { icone: Icone, cor } = QUADROS[i];
+              const Icone = ICONES[s.id];
               return (
-                <li key={s.id} className={`flex flex-col rounded-3xl p-6 ${cor}`}>
-                  <Icone aria-hidden className="size-10" strokeWidth={1.75} />
-                  <h3 className="mt-5 leading-tight sm:mt-8">
-                    <span className="block text-sm">Cartão fidelidade para</span>
-                    <span className="block font-titulo text-xl">{s.rotulo}</span>
-                  </h3>
-                  <p className="mt-2 mb-5 leading-relaxed">{s.resumo}</p>
+                <li key={s.id} className={`flex flex-col rounded-3xl p-5 sm:p-6 ${CORES[i]}`}>
+                  <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-8">
+                    <Icone aria-hidden className="size-9 shrink-0 sm:size-10" strokeWidth={1.75} />
+                    <h3 className="leading-tight">
+                      <span className="block text-sm">Cartão fidelidade para</span>
+                      <span className="block font-titulo text-xl">{s.rotulo}</span>
+                    </h3>
+                  </div>
+                  <p className="mt-3 mb-4 leading-relaxed">{s.resumo}</p>
                   <dl className="mt-auto space-y-1 border-t border-current/30 pt-3 text-sm">
                     <div className="flex justify-between gap-3">
                       <dt>{s.pontos.premios[1].pontos} pontos</dt>
@@ -130,10 +133,10 @@ export default function Inicio() {
           <Recursos />
           <Link
             href="/funcionalidades"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-restinga underline underline-offset-4"
+            className="mt-8 inline-block min-h-11 py-2 font-semibold text-restinga underline underline-offset-4"
           >
-            Ver todas as funcionalidades do cartão fidelidade
-            <ArrowRight aria-hidden className="size-5" />
+            Ver todas as funcionalidades do cartão fidelidade{" "}
+            <ArrowRight aria-hidden className="inline size-5" />
           </Link>
         </section>
 

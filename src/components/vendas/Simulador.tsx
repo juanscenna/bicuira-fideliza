@@ -1,34 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, CircleDollarSign, Pause, Play, Star } from "lucide-react";
+import { CircleDollarSign, Star } from "lucide-react";
 import { CartaoExemplo } from "./CartaoExemplo";
 import { SEGMENTOS, type Modelo, type Segmento } from "./conteudo";
+import { ICONES } from "./icones";
 
 const MODELOS = [
   { id: "pontos", rotulo: "Pontos", icone: CircleDollarSign, regra: "Cada real da conta vira ponto." },
   { id: "selos", rotulo: "Selos", icone: Star, regra: "Cada visita vale um selo." },
 ] as const;
 
+const OPCAO =
+  "inline-flex cursor-pointer items-center justify-center font-semibold transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-restinga";
+const LIGADA = "bg-restinga text-areia";
+const DESLIGADA = "bg-areia text-restinga hover:bg-restinga/15";
+
 const teto = (s: Segmento, m: Modelo) =>
   m === "selos" ? s.selos.total : s.pontos.premios[s.pontos.premios.length - 1].pontos;
 const inicio = (s: Segmento, m: Modelo) => (m === "selos" ? s.selos.feitos : s.pontos.saldo);
 
-/** Cartão que a pessoa experimenta: escolhe pontos ou selos, registra visitas e vê o prêmio liberar. Nada é gravado. */
-export function Simulador({
-  id,
-  parado,
-  aoEscolher,
-  aoMexer,
-  aoContinuar,
-}: {
-  id: string;
-  /** a troca automática de negócio está parada */
-  parado: boolean;
-  aoEscolher: (id: string) => void;
-  aoMexer: () => void;
-  aoContinuar: () => void;
-}) {
+/** Cartão que a pessoa experimenta: escolhe o negócio e pontos ou selos, registra visitas e vê o prêmio liberar. Nada é gravado. */
+export function Simulador() {
+  const [id, setId] = useState(SEGMENTOS[0].id);
   const [modelo, setModelo] = useState<Modelo>("pontos");
   const atual = SEGMENTOS.find((s) => s.id === id)!;
   const chave = `${id}-${modelo}`;
@@ -40,7 +34,6 @@ export function Simulador({
   const completo = valor >= maximo;
 
   function registrar() {
-    aoMexer();
     if (completo) {
       setRegistro({ chave, valor: 0, recado: "Cartão zerado. Pode começar de novo." });
       return;
@@ -58,54 +51,34 @@ export function Simulador({
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <div className="mb-3 flex items-center gap-3">
-        <label htmlFor="tipo-de-negocio" className="font-semibold">
-          Seu negócio
-        </label>
-        <span className="relative flex-1">
-          <select
-            id="tipo-de-negocio"
-            value={id}
-            onChange={(e) => aoEscolher(e.target.value)}
-            className="min-h-12 w-full cursor-pointer appearance-none rounded-xl border-2 border-restinga bg-areia pr-11 pl-4 text-base font-semibold text-restinga"
-          >
-            {SEGMENTOS.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.rotulo}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-restinga"
-          />
-        </span>
-        <button
-          type="button"
-          onClick={parado ? aoContinuar : aoMexer}
-          aria-label={parado ? "Continuar a troca de negócios" : "Pausar a troca de negócios"}
-          className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-xl border-2 border-restinga text-restinga transition-colors hover:bg-restinga hover:text-areia motion-reduce:hidden"
-        >
-          {parado ? <Play aria-hidden className="size-5" /> : <Pause aria-hidden className="size-5" />}
-        </button>
+      <p id="previa" className="mb-3 font-titulo text-xl leading-tight text-restinga">
+        Veja como fica no seu negócio
+      </p>
+      <div role="group" aria-labelledby="previa" className="grid grid-cols-3 gap-2">
+        {SEGMENTOS.map((s) => {
+          const Icone = ICONES[s.id];
+          return (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={id === s.id}
+              onClick={() => setId(s.id)}
+              className={`${OPCAO} min-h-16 flex-col gap-1 rounded-xl text-[0.8125rem] min-[360px]:text-sm ${id === s.id ? LIGADA : DESLIGADA}`}
+            >
+              <Icone aria-hidden className="size-5" />
+              {s.curto}
+            </button>
+          );
+        })}
       </div>
-      <div
-        role="group"
-        aria-label="Como o cliente junta"
-        className="grid grid-cols-2 gap-2 rounded-2xl bg-restinga p-1.5"
-      >
+      <div role="group" aria-label="Como o cliente junta" className="mt-3 grid grid-cols-2 rounded-2xl bg-areia p-1">
         {MODELOS.map(({ id: m, rotulo, icone: Icone }) => (
           <button
             key={m}
             type="button"
             aria-pressed={modelo === m}
-            onClick={() => {
-              aoMexer();
-              setModelo(m);
-            }}
-            className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl text-lg font-semibold transition-colors duration-200 focus-visible:outline-3 focus-visible:-outline-offset-5 focus-visible:outline-current ${
-              modelo === m ? "bg-areia text-restinga" : "text-areia hover:bg-areia/15"
-            }`}
+            onClick={() => setModelo(m)}
+            className={`${OPCAO} min-h-12 gap-2 rounded-xl text-lg ${modelo === m ? LIGADA : DESLIGADA}`}
           >
             <Icone aria-hidden className="size-5" fill={m === "selos" && modelo === m ? "currentColor" : "none"} />
             {rotulo}

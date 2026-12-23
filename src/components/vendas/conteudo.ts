@@ -14,6 +14,8 @@ export type Pergunta = { pergunta: string; resposta: string };
 export type Segmento = {
   id: string;
   rotulo: string;
+  /** nome que cabe no botão da prévia */
+  curto: string;
   /** palavra que o título escreve depois de "Cartão fidelidade digital para" */
   palavra: string;
   /** nome fictício no cartão */
@@ -35,6 +37,7 @@ export const SEGMENTOS: Segmento[] = [
   {
     id: "restaurante",
     rotulo: "Restaurante",
+    curto: "Restaurante",
     palavra: "restaurante",
     casa: "Seu restaurante",
     cores: VERDE,
@@ -49,6 +52,7 @@ export const SEGMENTOS: Segmento[] = [
   {
     id: "bar",
     rotulo: "Bar",
+    curto: "Bar",
     palavra: "bar",
     casa: "Seu bar",
     cores: ESCURO,
@@ -63,6 +67,7 @@ export const SEGMENTOS: Segmento[] = [
   {
     id: "cafeteria",
     rotulo: "Cafeteria e padaria",
+    curto: "Cafeteria",
     palavra: "cafeteria",
     casa: "Seu café",
     cores: CLARO,
@@ -77,6 +82,7 @@ export const SEGMENTOS: Segmento[] = [
   {
     id: "pousada",
     rotulo: "Pousada",
+    curto: "Pousada",
     palavra: "pousada",
     casa: "Sua pousada",
     cores: VERDE,
@@ -91,6 +97,7 @@ export const SEGMENTOS: Segmento[] = [
   {
     id: "barbearia",
     rotulo: "Barbearia",
+    curto: "Barbearia",
     palavra: "barbearia",
     casa: "Sua barbearia",
     cores: ESCURO,
@@ -105,6 +112,7 @@ export const SEGMENTOS: Segmento[] = [
   {
     id: "salao-de-beleza",
     rotulo: "Salão de beleza",
+    curto: "Salão",
     palavra: "salão de beleza",
     casa: "Seu salão",
     cores: CLARO,
@@ -117,6 +125,9 @@ export const SEGMENTOS: Segmento[] = [
     resumo: "Pontos que respeitam a diferença entre uma escova e uma coloração.",
   },
 ];
+
+/** onde o título para, depois de escrever todos os tipos */
+export const FRASE_FINAL = "qualquer negócio";
 
 const MENSAGEM = "Olá! Vi o Bicuíra Fideliza e quero saber como fica na minha casa.";
 export const LINK_WHATSAPP = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM)}`;
