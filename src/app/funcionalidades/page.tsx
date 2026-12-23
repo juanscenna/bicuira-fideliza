@@ -4,7 +4,6 @@ import {
   AvisoWhatsApp,
   BotaoWhatsApp,
   Cabecalho,
-  ChamadaFinal,
   DadosEstruturados,
   LARGURA,
   MesGratis,
@@ -92,9 +91,8 @@ export default function Funcionalidades() {
           ))}
         </div>
 
-        <MesGratis />
         <Perguntas titulo="Perguntas sobre o funcionamento" perguntas={PERGUNTAS_FUNCIONALIDADES} />
-        <ChamadaFinal />
+        <MesGratis />
       </main>
       <Rodape />
     </>

@@ -150,10 +150,10 @@ export function Comparacao() {
 /** Lista numerada: "como funciona" para o cliente e para o dono */
 export function Passos({ itens }: { itens: { titulo: string; texto: string }[] }) {
   return (
-    <ol className="mt-8 grid gap-5 sm:mt-12 lg:mt-7 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+    <ol className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
       {itens.map((p, i) => (
-        <li key={p.titulo} className="grid grid-cols-[3rem_1fr] border-t-4 border-restinga pt-4 sm:block">
-          <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
+        <li key={p.titulo} className="grid grid-cols-[2.5rem_1fr] sm:block">
+          <span className="font-titulo text-4xl leading-none text-sol">{i + 1}</span>
           <div className="sm:mt-2">
             <h3 className="font-titulo text-xl text-restinga">{p.titulo}</h3>
             <p className="mt-1 leading-relaxed">{p.texto}</p>
@@ -164,9 +164,11 @@ export function Passos({ itens }: { itens: { titulo: string; texto: string }[] }
   );
 }
 
+/** Fecha todas as páginas de vendas. */
 export function MesGratis() {
   return (
-    <section className={`${LARGURA} grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-14`}>
+    <section className="bg-lima text-carvao">
+      <div className={`${LARGURA} grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-20`}>
       <div>
         <h2 className={`${TITULO} text-restinga`}>A gente monta. Você testa um mês sem pagar.</h2>
         <p className="mt-5 mb-7 max-w-xl text-lg leading-relaxed lg:mt-4 lg:mb-6 lg:text-base lg:leading-relaxed">
@@ -177,7 +179,7 @@ export function MesGratis() {
           Começar meu mês grátis
         </BotaoWhatsApp>
       </div>
-      <dl className="self-center rounded-3xl bg-restinga/10 px-6 sm:px-8">
+      <dl className="self-center">
         {MES_GRATIS.map((m) => (
           <div key={m.quando} className="border-b border-restinga/25 py-5 last:border-0 lg:py-4">
             <dt className="font-titulo text-xl text-restinga">{m.quando}</dt>
@@ -185,6 +187,7 @@ export function MesGratis() {
           </div>
         ))}
       </dl>
+      </div>
     </section>
   );
 }
@@ -193,12 +196,12 @@ export function Perguntas({ titulo, perguntas }: { titulo: string; perguntas: Pe
   return (
     <section
       id="perguntas"
-      className={`${LARGURA} grid scroll-mt-16 gap-8 pb-16 sm:pb-24 lg:pt-2 lg:pb-14 lg:grid-cols-[1fr_1.6fr] lg:gap-16`}
+      className={`${LARGURA} grid scroll-mt-16 gap-8 py-16 sm:py-24 lg:py-14 lg:grid-cols-[1fr_1.6fr] lg:gap-16`}
     >
       <h2 className={`${TITULO} text-restinga`}>{titulo}</h2>
       <div className="border-t-2 border-restinga">
-        {perguntas.map((p, i) => (
-          <details key={p.pergunta} open={i === 0} className="group border-b border-restinga/30">
+        {perguntas.map((p) => (
+          <details key={p.pergunta} className="group border-b border-restinga/30">
             <summary className="flex min-h-16 cursor-pointer lg:min-h-12 list-none items-center gap-4 py-3 lg:py-2 [&::-webkit-details-marker]:hidden">
               <h3 className="flex-1 text-lg font-semibold text-restinga lg:text-base">{p.pergunta}</h3>
               <Plus
@@ -209,22 +212,6 @@ export function Perguntas({ titulo, perguntas }: { titulo: string; perguntas: Pe
             <p className="max-w-2xl pb-5 leading-relaxed lg:pb-4 lg:text-[0.9375rem]">{p.resposta}</p>
           </details>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function ChamadaFinal() {
-  return (
-    <section className="bg-lima text-restinga">
-      <div className={`${LARGURA} grid gap-8 py-16 sm:py-24 lg:py-14 md:grid-cols-[1fr_auto] md:items-end`}>
-        <h2 className={`${TITULO} max-w-2xl`}>Veja o cartão com a sua marca antes de decidir</h2>
-        <div>
-          <BotaoWhatsApp mensagem="Olá! Quero ver como fica o cartão fidelidade com a minha marca.">
-            Quero ver com a minha marca
-          </BotaoWhatsApp>
-          <AvisoWhatsApp />
-        </div>
       </div>
     </section>
   );
@@ -249,7 +236,6 @@ export function Rodape() {
             <ul className="mt-1 grid grid-cols-2 gap-x-4 text-sm">
               {[
                 ...ABAS,
-                { nome: "Para quem", href: "/#para-quem" },
                 { nome: "Perguntas", href: "/#perguntas" },
               ].map(({ nome, href }) => (
                 <li key={href}>
