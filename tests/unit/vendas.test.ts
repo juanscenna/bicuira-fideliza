@@ -1,18 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { FUNCIONALIDADES, LINK_WHATSAPP, PERGUNTAS, PERGUNTAS_FUNCIONALIDADES, SEGMENTOS } from "@/components/vendas/conteudo";
+import { FUNCIONALIDADES, linkWhatsApp, noMeuNegocio, PERGUNTAS, PERGUNTAS_FUNCIONALIDADES, PERGUNTAS_COMO_FUNCIONA, SEGMENTOS } from "@/components/vendas/conteudo";
 import { validarSlug } from "@/lib/dominio/estabelecimento";
 
 describe("páginas de vendas", () => {
   it("nenhum estabelecimento pode ocupar o endereço das páginas", () => {
     expect(validarSlug("cartao-fidelidade")).toMatch(/reservado/);
     expect(validarSlug("funcionalidades")).toMatch(/reservado/);
+    expect(validarSlug("como-funciona")).toMatch(/reservado/);
+  });
+  it("o botão da prévia fala do negócio escolhido", () => {
+    for (const s of SEGMENTOS) expect(noMeuNegocio(s)).toMatch(/^(no meu|na minha) \p{L}+$/u);
   });
   it("não cita preço do serviço nem recurso que não existe", () => {
-    const tudo = JSON.stringify([SEGMENTOS, PERGUNTAS, FUNCIONALIDADES, PERGUNTAS_FUNCIONALIDADES]);
+    const tudo = JSON.stringify([SEGMENTOS, PERGUNTAS, FUNCIONALIDADES, PERGUNTAS_FUNCIONALIDADES, PERGUNTAS_COMO_FUNCIONA]);
     expect(tudo).not.toMatch(/cashback|39,90|299,90|1,5%/i);
   });
   it("o botão do WhatsApp abre com a mensagem pronta", () => {
-    expect(LINK_WHATSAPP).toMatch(/^https:\/\/wa\.me\/55\d{10,11}\?text=/);
+    expect(linkWhatsApp()).toMatch(/^https:\/\/wa\.me\/55\d{10,11}\?text=/);
   });
   it("todo tipo de negócio tem exemplo de pontos e de selos, ainda por completar", () => {
     for (const s of SEGMENTOS) {

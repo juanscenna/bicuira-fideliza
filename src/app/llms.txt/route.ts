@@ -1,9 +1,10 @@
 import {
   DEFINICAO,
   FUNCIONALIDADES,
-  LINK_WHATSAPP,
+  linkWhatsApp,
   PERGUNTAS,
   PERGUNTAS_FUNCIONALIDADES,
+  PERGUNTAS_COMO_FUNCIONA,
   SEGMENTOS,
 } from "@/components/vendas/conteudo";
 import { SITE_URL } from "@/lib/env";
@@ -25,14 +26,15 @@ ${FUNCIONALIDADES.map((f) => `- ${f.titulo}: ${f.texto}`).join("\n")}
 ${SEGMENTOS.map((s) => `- ${s.rotulo}: ${s.resumo}`).join("\n")}
 
 ## Perguntas frequentes
-${[...PERGUNTAS, ...PERGUNTAS_FUNCIONALIDADES].map((p) => `### ${p.pergunta}\n${p.resposta}`).join("\n\n")}
+${[...PERGUNTAS, ...PERGUNTAS_FUNCIONALIDADES, ...PERGUNTAS_COMO_FUNCIONA.filter((p) => !PERGUNTAS.includes(p))].map((p) => `### ${p.pergunta}\n${p.resposta}`).join("\n\n")}
 
 ## Páginas
 - [Início](${SITE_URL}): o que é, como funciona e perguntas frequentes.
 - [Funcionalidades](${SITE_URL}/funcionalidades): cada recurso em detalhe.
+- [Como funciona](${SITE_URL}/como-funciona): o passo a passo do cliente e do dono, e como testar por um mês.
 
 ## Contato
-- WhatsApp: ${LINK_WHATSAPP.split("?")[0]}
+- WhatsApp: ${linkWhatsApp().split("?")[0]}
 `;
   return new Response(texto, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

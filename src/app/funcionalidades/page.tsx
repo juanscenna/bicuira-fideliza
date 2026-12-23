@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { FUNCIONALIDADES, PERGUNTAS_FUNCIONALIDADES } from "@/components/vendas/conteudo";
 import {
+  AvisoWhatsApp,
   BotaoWhatsApp,
   Cabecalho,
   ChamadaFinal,
@@ -11,9 +12,9 @@ import {
   Perguntas,
   perguntasEstruturadas,
   Rodape,
+  trilha,
 } from "@/components/vendas/Pecas";
 import { metadadosDeVenda } from "@/components/vendas/seo";
-import { SITE_URL } from "@/lib/env";
 
 export const metadata = metadadosDeVenda(
   "Funcionalidades do programa de fidelidade | Bicuíra Fideliza",
@@ -27,17 +28,11 @@ export default function Funcionalidades() {
       <DadosEstruturados
         itens={[
           ORGANIZACAO,
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
-              { "@type": "ListItem", position: 2, name: "Funcionalidades", item: `${SITE_URL}/funcionalidades` },
-            ],
-          },
+          trilha("Funcionalidades", "/funcionalidades"),
           perguntasEstruturadas(PERGUNTAS_FUNCIONALIDADES),
         ]}
       />
-      <Cabecalho />
+      <Cabecalho atual="/funcionalidades" />
       <main id="conteudo">
         <section className="bg-lima text-carvao">
           <div className={`${LARGURA} grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16`}>
@@ -48,7 +43,10 @@ export default function Funcionalidades() {
               <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed">
                 Do QR Code na mesa ao número de clientes que voltaram no mês. Pontos ou selos, sem aplicativo.
               </p>
-              <BotaoWhatsApp>Quero ver funcionando</BotaoWhatsApp>
+              <BotaoWhatsApp mensagem="Olá! Quero ver o Bicuíra Fideliza funcionando no meu negócio.">
+                Quero ver funcionando
+              </BotaoWhatsApp>
+              <AvisoWhatsApp />
             </div>
             <nav aria-label="Funcionalidades nesta página">
               <ol className="border-t-2 border-restinga">

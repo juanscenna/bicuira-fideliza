@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Plus, X } from "lucide-react";
 import { SITE_URL } from "@/lib/env";
-import { DIGITAL, INSTAGRAM, LINK_WHATSAPP, MES_GRATIS, PAPEL, type Pergunta } from "./conteudo";
+import { ABAS, DIGITAL, INSTAGRAM, linkWhatsApp, MES_GRATIS, PAPEL, type Pergunta } from "./conteudo";
+import { MenuCelular } from "./MenuCelular";
 
-// Peças das páginas de vendas (/ e /funcionalidades).
+// Peças das páginas de vendas (/, /funcionalidades e /como-funciona).
 
 export const LARGURA = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 export const TITULO = "font-titulo text-[1.9rem] leading-[1.1] text-balance sm:text-[2.6rem]";
@@ -13,25 +14,34 @@ const LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underli
 
 export function BotaoWhatsApp({
   tom = "escuro",
+  mensagem,
   children,
 }: {
   tom?: "escuro" | "lima";
+  /** o que já vem escrito na conversa */
+  mensagem?: string;
   children: ReactNode;
 }) {
   const cor = tom === "lima" ? "bg-lima text-carvao hover:bg-areia" : "bg-restinga text-areia hover:bg-carvao";
   return (
     <a
-      href={LINK_WHATSAPP}
+      href={linkWhatsApp(mensagem)}
       target="_blank"
       rel="noopener"
-      className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-7 text-center text-lg font-semibold transition-colors sm:w-auto ${cor}`}
+      className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 transition-colors sm:w-auto ${cor}`}
     >
       {children}
+      <ArrowRight aria-hidden className="size-5 shrink-0" />
     </a>
   );
 }
 
-export function Cabecalho() {
+/** Embaixo do botão principal: diz para onde ele leva. */
+export function AvisoWhatsApp() {
+  return <p className="mt-3 text-sm">A conversa abre no WhatsApp. Você vê os valores antes de começar.</p>;
+}
+
+export function Cabecalho({ atual }: { atual: string }) {
   return (
     <>
       <a
@@ -49,35 +59,35 @@ export function Cabecalho() {
               width={1914}
               height={462}
               sizes="200px"
-              className="h-auto w-[9.25rem] sm:w-48"
+              className="h-auto w-[9.25rem] max-[359px]:w-[7rem] sm:w-48"
               priority
             />
           </Link>
           <nav aria-label="Principal" className="hidden gap-6 text-sm font-semibold text-restinga lg:flex">
-            <Link href="/#como-funciona" className={LINK}>
-              Como funciona
-            </Link>
-            <Link href="/funcionalidades" className={LINK}>
-              Funcionalidades
-            </Link>
-            <Link href="/#para-quem" className={LINK}>
-              Para quem
-            </Link>
-            <a href="#perguntas" className={LINK}>
-              Perguntas
-            </a>
+            {ABAS.map((a) => (
+              <Link
+                key={a.href}
+                href={a.href}
+                aria-current={a.href === atual ? "page" : undefined}
+                className={`${LINK} decoration-2 aria-[current]:underline`}
+              >
+                {a.nome}
+              </Link>
+            ))}
           </nav>
-          <Link href="/entrar" className={`${LINK} px-1.5 text-sm font-semibold text-restinga`}>
+          <Link href="/entrar" className={`${LINK} px-1.5 text-sm font-semibold text-restinga max-lg:hidden`}>
             Entrar
           </Link>
           <a
-            href={LINK_WHATSAPP}
+            href={linkWhatsApp()}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-11 items-center rounded-xl bg-restinga px-4 text-sm font-semibold text-areia transition-colors hover:bg-carvao"
+            className="inline-flex min-h-11 items-center rounded-xl bg-restinga px-3.5 text-sm font-semibold whitespace-nowrap text-areia transition-colors hover:bg-carvao sm:px-4"
           >
-            WhatsApp
+            <span className="sm:hidden">Testar grátis</span>
+            <span className="hidden sm:inline">Ver no meu negócio</span>
           </a>
+          <MenuCelular atual={atual} />
         </div>
       </header>
     </>
@@ -126,8 +136,30 @@ export function Comparacao() {
             </ul>
           </div>
         </div>
+        <div className="mt-10">
+          <BotaoWhatsApp tom="lima" mensagem="Olá! Quero trocar o cartão de papel do meu negócio pelo digital.">
+            Trocar o papel pelo digital
+          </BotaoWhatsApp>
+        </div>
       </div>
     </section>
+  );
+}
+
+/** Lista numerada: "como funciona" para o cliente e para o dono */
+export function Passos({ itens }: { itens: { titulo: string; texto: string }[] }) {
+  return (
+    <ol className="mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+      {itens.map((p, i) => (
+        <li key={p.titulo} className="grid grid-cols-[3rem_1fr] border-t-4 border-restinga pt-4 sm:block">
+          <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
+          <div className="sm:mt-2">
+            <h3 className="font-titulo text-xl text-restinga">{p.titulo}</h3>
+            <p className="mt-1 leading-relaxed">{p.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -140,7 +172,9 @@ export function MesGratis() {
           Você manda a logo, as cores e os prêmios. A Bicuíra prepara o cartão, o QR Code para imprimir e o acesso ao
           painel, e mostra para a sua equipe como usar.
         </p>
-        <BotaoWhatsApp>Começar meu mês grátis</BotaoWhatsApp>
+        <BotaoWhatsApp mensagem="Olá! Quero começar o primeiro mês grátis do Bicuíra Fideliza.">
+          Começar meu mês grátis
+        </BotaoWhatsApp>
       </div>
       <dl className="self-center rounded-3xl bg-restinga/10 px-6 sm:px-8">
         {MES_GRATIS.map((m) => (
@@ -183,11 +217,13 @@ export function ChamadaFinal() {
   return (
     <section className="bg-lima text-restinga">
       <div className={`${LARGURA} grid gap-8 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-end`}>
-        <h2 className={`${TITULO} max-w-2xl`}>Me conta da sua casa e eu te mostro o cartão dela</h2>
-        <BotaoWhatsApp>
-          Chamar no WhatsApp
-          <ArrowRight aria-hidden className="size-5" />
-        </BotaoWhatsApp>
+        <h2 className={`${TITULO} max-w-2xl`}>Veja o cartão com a sua marca antes de decidir</h2>
+        <div>
+          <BotaoWhatsApp mensagem="Olá! Quero ver como fica o cartão fidelidade com a minha marca.">
+            Quero ver com a minha marca
+          </BotaoWhatsApp>
+          <AvisoWhatsApp />
+        </div>
       </div>
     </section>
   );
@@ -211,11 +247,10 @@ export function Rodape() {
             <p className="font-semibold">Conheça</p>
             <ul className="mt-1 grid grid-cols-2 gap-x-4 text-sm">
               {[
-                ["Como funciona", "/#como-funciona"],
-                ["Para quem", "/#para-quem"],
-                ["Funcionalidades", "/funcionalidades"],
-                ["Perguntas", "/#perguntas"],
-              ].map(([nome, href]) => (
+                ...ABAS,
+                { nome: "Para quem", href: "/#para-quem" },
+                { nome: "Perguntas", href: "/#perguntas" },
+              ].map(({ nome, href }) => (
                 <li key={href}>
                   <Link href={href} className={LINK}>
                     {nome}
@@ -228,7 +263,7 @@ export function Rodape() {
             <p className="font-semibold">Fideliza</p>
             <ul className="mt-1 text-sm">
               <li>
-                <a href={LINK_WHATSAPP} target="_blank" rel="noopener" className={LINK}>
+                <a href={linkWhatsApp()} target="_blank" rel="noopener" className={LINK}>
                   WhatsApp
                 </a>
               </li>
@@ -264,6 +299,15 @@ export const ORGANIZACAO = {
   logo: `${SITE_URL}/bicuira/icon-512.png`,
   sameAs: [INSTAGRAM.url],
 };
+
+/** caminho da página para o Google: Início > nome */
+export const trilha = (nome: string, caminho: string) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: nome, item: `${SITE_URL}${caminho}` },
+  ],
+});
 
 export const perguntasEstruturadas = (perguntas: Pergunta[]) => ({
   "@type": "FAQPage",

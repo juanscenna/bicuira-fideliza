@@ -129,8 +129,19 @@ export const SEGMENTOS: Segmento[] = [
 /** onde o título para, depois de escrever todos os tipos */
 export const FRASE_FINAL = "qualquer negócio";
 
-const MENSAGEM = "Olá! Vi o Bicuíra Fideliza e quero saber como fica na minha casa.";
-export const LINK_WHATSAPP = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGEM)}`;
+/** abas do menu; o botão de conversão fica ao lado */
+export const ABAS = [
+  { nome: "Início", href: "/" },
+  { nome: "Funcionalidades", href: "/funcionalidades" },
+  { nome: "Como funciona", href: "/como-funciona" },
+];
+
+/** Cada botão abre a conversa com a sua própria mensagem, para o Juan saber o que a pessoa quer. */
+export const linkWhatsApp = (mensagem = "Olá! Vi o Bicuíra Fideliza e quero saber como fica no meu negócio.") =>
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+
+/** "Seu bar" → "no meu bar"; "Sua pousada" → "na minha pousada" */
+export const noMeuNegocio = (s: Segmento) => s.casa.replace(/^Seu/, "no meu").replace(/^Sua/, "na minha");
 
 export const DEFINICAO =
   "O Bicuíra Fideliza é um cartão fidelidade digital para negócios que recebem o cliente em pessoa. Ele substitui o cartão de papel: o cliente lê um QR Code, faz o cadastro e acompanha pontos ou selos no navegador do celular, sem baixar aplicativo. O dono registra as visitas e vê, em um painel, quem está voltando.";
@@ -153,6 +164,21 @@ export const MES_GRATIS = [
   { quando: "Antes de começar", texto: "Você recebe todos os valores no WhatsApp, para decidir sem surpresa." },
   { quando: "Primeiro mês", texto: "Grátis, com o cartão pronto e a sua equipe usando." },
   { quando: "Depois", texto: "O serviço é pago, com os valores que você já conhece." },
+];
+
+export const COMECAR = [
+  { titulo: "Conversar", texto: "Você conta como é o seu negócio e recebe todos os valores pelo WhatsApp." },
+  { titulo: "Escolher", texto: "Pontos ou selos, os prêmios e a regra para juntar. A gente ajuda a decidir." },
+  { titulo: "Montar", texto: "A Bicuíra prepara o cartão com a sua marca, o QR Code e o painel." },
+  { titulo: "Usar", texto: "A equipe aprende a registrar as visitas, e o mês grátis começa." },
+];
+
+export const VOCE_MANDA = ["A logo e as cores da casa", "Os prêmios que quer dar", "Quem da equipe vai registrar as visitas"];
+export const VOCE_RECEBE = [
+  "Cartão digital com a sua marca",
+  "QR Code para imprimir e pôr na mesa ou no balcão",
+  "Painel para registrar visitas e ver quem volta",
+  "Explicação para a equipe usar no dia a dia",
 ];
 
 export const PAPEL = [
@@ -215,6 +241,28 @@ export const PERGUNTAS: Pergunta[] = [
     resposta:
       "Que não queremos atender várias casas do mesmo tipo, uma ao lado da outra. A área de cada uma é combinada na conversa.",
   },
+];
+
+const [CUSTO, VAGAS] = ["Quanto custa", "O que quer dizer"].map((c) => PERGUNTAS.find((p) => p.pergunta.startsWith(c))!);
+
+// ---- /como-funciona ----
+
+export const PERGUNTAS_COMO_FUNCIONA: Pergunta[] = [
+  { ...CUSTO, pergunta: "Quanto custa depois do mês grátis?" },
+  {
+    pergunta: "O que preciso ter para começar?",
+    resposta:
+      "A logo, as cores e uma ideia dos prêmios. Para registrar as visitas, basta um celular, tablet ou computador com internet.",
+  },
+  {
+    pergunta: "Preciso saber se quero pontos ou selos?",
+    resposta: "Não. Você conta como os seus clientes compram, e a gente ajuda a escolher na conversa.",
+  },
+  {
+    pergunta: "Posso testar com os meus clientes?",
+    resposta: "Pode. No primeiro mês, eles já se cadastram pelo QR Code, juntam pontos ou selos e trocam por prêmios.",
+  },
+  VAGAS,
 ];
 
 // ---- /funcionalidades ----

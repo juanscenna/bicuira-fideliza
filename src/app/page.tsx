@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { DEFINICAO, PASSOS, PERGUNTAS, SEGMENTOS } from "@/components/vendas/conteudo";
+import { DEFINICAO, linkWhatsApp, PASSOS, PERGUNTAS, SEGMENTOS } from "@/components/vendas/conteudo";
 import { ICONES } from "@/components/vendas/icones";
 import {
+  AvisoWhatsApp,
   BotaoWhatsApp,
   Cabecalho,
   ChamadaFinal,
@@ -12,6 +13,7 @@ import {
   LARGURA,
   MesGratis,
   ORGANIZACAO,
+  Passos,
   Perguntas,
   perguntasEstruturadas,
   Rodape,
@@ -53,7 +55,7 @@ export default function Inicio() {
           perguntasEstruturadas(PERGUNTAS),
         ]}
       />
-      <Cabecalho />
+      <Cabecalho atual="/" />
       <main id="conteudo">
         <section className="bg-lima text-carvao">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-8 sm:px-8 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
@@ -63,7 +65,8 @@ export default function Inicio() {
               Ele mora no celular do seu cliente e não fica esquecido em casa. A cada visita, junta pontos ou selos, e
               você descobre quem volta.
             </p>
-            <BotaoWhatsApp>Quero ver na minha casa</BotaoWhatsApp>
+            <BotaoWhatsApp>Quero ver no meu negócio</BotaoWhatsApp>
+            <AvisoWhatsApp />
             <Garantias />
             </div>
             <Simulador />
@@ -75,17 +78,14 @@ export default function Inicio() {
             <h2 className={`${TITULO} text-restinga`}>O que é o Bicuíra Fideliza</h2>
             <p className="text-lg leading-relaxed">{DEFINICAO}</p>
           </div>
-          <ol className="mt-8 grid gap-5 sm:mt-12 sm:gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {PASSOS.map((p, i) => (
-              <li key={p.titulo} className="grid grid-cols-[3rem_1fr] border-t-4 border-restinga pt-4 sm:block">
-                <span className="font-titulo text-5xl leading-none text-sol">{i + 1}</span>
-                <div className="sm:mt-2">
-                  <h3 className="font-titulo text-xl text-restinga">{p.titulo}</h3>
-                  <p className="mt-1 leading-relaxed">{p.texto}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <Passos itens={PASSOS} />
+          <Link
+            href="/como-funciona"
+            className="mt-6 inline-block min-h-11 py-2 font-semibold text-restinga underline underline-offset-4"
+          >
+            Ver como funciona para você e para o cliente{" "}
+            <ArrowRight aria-hidden className="inline size-5" />
+          </Link>
         </section>
 
         <section id="para-quem" className={`${LARGURA} scroll-mt-16 pb-16 sm:pb-24`}>
@@ -94,9 +94,19 @@ export default function Inicio() {
               <h2 className="font-titulo text-3xl leading-[1.1] text-balance">
                 Um programa de fidelidade para cada tipo de casa
               </h2>
-              <p className="leading-relaxed">
-                Pontos ou selos, você escolhe. Os prêmios destes quadros são exemplos: os seus saem do seu cardápio ou da sua tabela.
-              </p>
+              <div>
+                <p className="mb-5 leading-relaxed">
+                  Pontos ou selos, você escolhe. Os prêmios destes quadros são exemplos: os seus saem do seu cardápio ou da sua tabela.
+                </p>
+                <a
+                  href={linkWhatsApp("Olá! Quero ajuda para montar os prêmios do cartão fidelidade do meu negócio.")}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-12 items-center rounded-xl bg-lima px-4 py-2 text-center leading-tight font-semibold text-carvao transition-colors hover:bg-areia"
+                >
+                  Montar meus prêmios
+                </a>
+              </div>
             </li>
             {SEGMENTOS.map((s, i) => {
               const Icone = ICONES[s.id];

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CircleDollarSign, Star } from "lucide-react";
+import { ArrowRight, CircleDollarSign, Star } from "lucide-react";
 import { CartaoExemplo } from "./CartaoExemplo";
-import { SEGMENTOS, type Modelo, type Segmento } from "./conteudo";
+import { linkWhatsApp, noMeuNegocio, SEGMENTOS, type Modelo, type Segmento } from "./conteudo";
 import { ICONES } from "./icones";
 
 const MODELOS = [
@@ -99,9 +99,18 @@ export function Simulador() {
             ? "Experimente: dar um selo"
             : `Experimente: conta de R$ ${atual.pontos.conta}`}
       </button>
-      <p role="status" className="mt-2 min-h-6 text-center text-sm font-semibold">
+      <p role="status" className="my-1.5 min-h-5 text-center text-sm font-semibold">
         {recado}
       </p>
+      <a
+        href={linkWhatsApp(`Olá! Quero um cartão fidelidade de ${modelo} ${noMeuNegocio(atual)}. Como funciona o mês grátis?`)}
+        target="_blank"
+        rel="noopener"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-restinga px-4 text-center text-lg leading-tight font-semibold text-areia transition-colors hover:bg-carvao"
+      >
+        Quero {noMeuNegocio(atual)}
+        <ArrowRight aria-hidden className="size-5 shrink-0" />
+      </a>
     </div>
   );
 }
