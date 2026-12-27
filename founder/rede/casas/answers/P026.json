@@ -1,0 +1,16 @@
+{
+  "id": "P026",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Meu sistema já tem fidelidade e o turista daqui vai embora em poucos dias. E hóspede de pousada normalmente já toma café lá, então não vejo essa indicação enchendo minha padaria.",
+  "objection": "Pagar por uma indicação que faz mais sentido para restaurante do que para café.",
+  "would_change_my_mind": "Prova de que hóspede de pousada vem consumir em café, não só em restaurante.",
+  "price_too_cheap": 25,
+  "price_cheap": 60,
+  "price_expensive": 130,
+  "price_too_expensive": 200
+}

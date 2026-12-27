@@ -1,0 +1,16 @@
+{
+  "id": "P039",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "É mais uma conta fixa, e na época fraca eu já corto hora de funcionário para fechar o mês. O cartão de papel me atende, e eles mesmos dizem que não têm resultado para mostrar.",
+  "objection": "Se isso se paga, já que ninguém tem número nenhum.",
+  "would_change_my_mind": "Pagar só sobre o que as pousadas trouxessem, sem valor fixo.",
+  "price_too_cheap": 25,
+  "price_cheap": 50,
+  "price_expensive": 100,
+  "price_too_expensive": 150
+}

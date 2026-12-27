@@ -1,0 +1,16 @@
+{
+  "id": "P013",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "ligacao",
+  "reason_code": "price",
+  "reason": "Como já vi o trabalho do Juan aqui na região, ligo pra ele e testo o mês grátis. Mas já paguei sistema que ficou parado, e aqui é mensalidade mais porcentagem pra pousada; sem resultado claro eu corto no fechamento do mês.",
+  "objection": "São duas cobranças, uma fixa e uma variável, e não há nenhum número de resultado para mostrar.",
+  "would_change_my_mind": "Só pagar a mensalidade nos meses em que o painel mostrar hóspede gastando aqui.",
+  "price_too_cheap": 30,
+  "price_cheap": 79,
+  "price_expensive": 140,
+  "price_too_expensive": 200
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P028",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Conheço meus clientes pelo nome e sei quem merece um café de cortesia, não preciso de cartão no celular. Os donos de pousada daqui eu também conheço; se quiser indicação, vou lá e converso.",
+  "objection": "O pessoal não vai querer se cadastrar para comprar um café, e eu não vou ficar insistindo no balcão.",
+  "would_change_my_mind": "Uma pousada que eu conheço me pedir para entrar porque os hóspedes dela estão usando.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 110,
+  "price_too_expensive": 180
+}

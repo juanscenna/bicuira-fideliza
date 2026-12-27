@@ -1,0 +1,16 @@
+{
+  "id": "P033",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "timing",
+  "reason": "De graça eu testo, não tenho o que perder. Mas no verão a casa já enche sozinha, e no inverno as pousadas também estão vazias, então não vejo por que continuar pagando.",
+  "objection": "Se cinco pousadas trazem gente justamente quando eu preciso, e não só quando já estou cheio.",
+  "would_change_my_mind": "Ver no painel mesas novas vindas das pousadas em mês fraco, o bastante para cobrir a mensalidade com folga.",
+  "price_too_cheap": 30,
+  "price_cheap": 60,
+  "price_expensive": 120,
+  "price_too_expensive": 180
+}

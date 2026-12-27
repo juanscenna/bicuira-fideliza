@@ -1,0 +1,16 @@
+{
+  "id": "P022",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Na temporada mal dou conta do salão, e o garçom não vai lembrar de pedir cartão e lançar conta. Eu mandaria o link para o meu sócio, ele perguntaria que resultado isso deu e a conversa morreria ali.",
+  "objection": "Se a equipe esquecer de registrar, a conta com a pousada sai errada e eu ainda fico mal com ela.",
+  "would_change_my_mind": "Ver outro restaurante de Gramado usando na correria e dizendo quantas mesas vieram.",
+  "price_too_cheap": 40,
+  "price_cheap": 90,
+  "price_expensive": 190,
+  "price_too_expensive": 300
+}

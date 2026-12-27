@@ -1,0 +1,16 @@
+{
+  "id": "P023",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "trust",
+  "reason": "Cartão de fidelidade eu acho de graça; o que me interessa é a pousada mandar gente. Convenço minha família a testar o mês grátis, mas com cinco pousadas e sem número nenhum não vejo a gente aprovando os R$ 149 depois.",
+  "objection": "Pousada nenhuma tem obrigação de indicar, e eu posso pagar todo mês para o cartão ficar esquecido na recepção.",
+  "would_change_my_mind": "Chegarem várias mesas identificadas das pousadas já no mês grátis.",
+  "price_too_cheap": 30,
+  "price_cheap": 79,
+  "price_expensive": 160,
+  "price_too_expensive": 250
+}

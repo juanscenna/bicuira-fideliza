@@ -1,0 +1,16 @@
+{
+  "id": "P024",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "É mensalidade mais 10% para a pousada, e eu já paguei por sistema que ninguém usou. Se a pousada quiser me indicar, combino direto com a dona, sem intermediário.",
+  "objection": "O hóspede não vai querer se cadastrar nem lembrar de mostrar cartão, e a mensalidade vem do mesmo jeito.",
+  "would_change_my_mind": "Cobrarem só sobre cliente que realmente veio, sem valor fixo.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 110,
+  "price_too_expensive": 170
+}

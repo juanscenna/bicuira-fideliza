@@ -1,0 +1,16 @@
+{
+  "id": "P021",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Tiro cinco mil por mês e meu cartão de papel já resolve. Não vou assumir mais uma mensalidade, e ainda comissão por cima, para vender café e pão a hóspede que já tomou café na pousada.",
+  "objection": "São duas cobranças, a mensalidade fixa e a porcentagem da pousada, e já paguei sistema que ficou parado.",
+  "would_change_my_mind": "Não ter mensalidade: pagar só quando vier hóspede de verdade.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 80,
+  "price_too_expensive": 120
+}

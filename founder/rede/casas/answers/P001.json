@@ -1,0 +1,16 @@
+{
+  "id": "P001",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "need",
+  "reason": "Hóspede de pousada que toma café lá mesmo vem aqui uma vez, gasta pouco e vai embora. Testo de graça porque já vi o trabalho do Juan, mas pagar R$ 149 mais 10% em cima de conta de café não fecha, e para o morador o meu carimbo de papel resolve.",
+  "objection": "A pousada já serve café da manhã; quantos hóspedes vão mesmo aparecer aqui?",
+  "would_change_my_mind": "Ver no mês grátis umas 40 contas de hóspedes que não viriam sem o cartão",
+  "price_too_cheap": 20,
+  "price_cheap": 59,
+  "price_expensive": 110,
+  "price_too_expensive": 160
+}

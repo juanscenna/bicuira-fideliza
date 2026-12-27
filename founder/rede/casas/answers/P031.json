@@ -1,0 +1,16 @@
+{
+  "id": "P031",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Já tenho sistema no caixa e não vou abrir outra tela para digitar valor de conta de café com fila na frente. Para um pedido de trinta reais, o trabalho não compensa.",
+  "objection": "Lançar tudo de novo fora do meu sistema, bem na hora do movimento.",
+  "would_change_my_mind": "Se o registro saísse sozinho do sistema de caixa que já uso.",
+  "price_too_cheap": 25,
+  "price_cheap": 50,
+  "price_expensive": 100,
+  "price_too_expensive": 150
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P030",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "trust",
+  "reason": "Nunca ouvi falar da empresa, a rede está começando e não tem resultado para mostrar. Não vou pôr dados de cliente ali e ainda somar mensalidade com comissão; perguntaria no WhatsApp e deixaria para depois.",
+  "objection": "Se a Bicuíra fechar, perco o cadastro dos clientes e fico com a conta das pousadas para resolver.",
+  "would_change_my_mind": "Um restaurante de Bonito que eu conheça confirmar que usa há meses e que vem gente.",
+  "price_too_cheap": 40,
+  "price_cheap": 90,
+  "price_expensive": 180,
+  "price_too_expensive": 280
+}

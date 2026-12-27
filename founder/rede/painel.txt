@@ -1,0 +1,10 @@
+todos teste 18 compra 6 | cartão (v5): teste 12 compra 6
+região teste 10 compra 3 | cartão (v5): teste 7 compra 4
+turísticas teste 8 compra 3 | cartão (v5): teste 5 compra 2
+compra sem teste []
+perfil {'Quem já usa cartão de papel': (0, 1, 6), 'Dono que atende no balcão': (1, 4, 8), 'Que decide com sócio ou família': (0, 1, 4), 'Sazonal': (1, 4, 4), 'Desconfiado de taxa': (0, 1, 8), 'Que já tem sistema de caixa': (1, 1, 4), 'Curioso com tecnologia': (3, 6, 6)}
+tipo {'Café ou padaria': (2, 18), 'Restaurante ou bar': (4, 22)}
+não Counter({'price': 11, 'need': 6, 'habit': 6, 'trust': 5, 'convenience': 3, 'timing': 2, 'quality': 1}) contato Counter({'nenhum': 21, 'whatsapp': 16, 'ligacao': 3})
+preço caro mediana 120.0 não compraria 180.0
+pousadas entram 9 ainda indicam 4 de 20 | hóspedes que recebem (quem entra): média 49
+{'Dono que recebe o hóspede': (2, 0), 'Com recepcionista': (0, 0), 'Check-in sem contato': (3, 2), 'Preocupado com avaliação': (0, 0), 'Sempre atrás de renda extra': (4, 2)}

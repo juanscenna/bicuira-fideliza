@@ -1,0 +1,16 @@
+{
+  "id": "P034",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cartão de carimbo resolve com o pessoal daqui, e turista passa uma vez e vai embora. Hóspede de pousada já sai de café tomado; não vou pagar mensalidade por isso.",
+  "objection": "O hóspede toma café na pousada, então o que ele viria fazer na minha padaria?",
+  "would_change_my_mind": "",
+  "price_too_cheap": 20,
+  "price_cheap": 40,
+  "price_expensive": 80,
+  "price_too_expensive": 120
+}

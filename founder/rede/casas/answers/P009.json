@@ -1,0 +1,16 @@
+{
+  "id": "P009",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "Mensalidade de sistema eu já paguei à toa uma vez. Com funcionário esquecendo de registrar e mais 10% indo para a pousada em conta pequena de padaria, sobra pouco e quem banca o risco sou eu.",
+  "objection": "Os 10% saem de cliente que talvez viesse de qualquer jeito, e a mensalidade corre igual",
+  "would_change_my_mind": "Cobrar só sobre o que comprovadamente veio da pousada, sem valor fixo",
+  "price_too_cheap": 20,
+  "price_cheap": 49,
+  "price_expensive": 89,
+  "price_too_expensive": 130
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P037",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cartão de papel funciona e não me dá mensalidade. Dono de pousada aqui eu mesmo procuro se quiser indicação, não preciso de painel no meio.",
+  "objection": "Por que pagar todo mês por uma indicação que pousada já faz de boca?",
+  "would_change_my_mind": "Um dono de pousada que eu conheço me dizer que está mandando hóspede por ali e que funciona.",
+  "price_too_cheap": 40,
+  "price_cheap": 70,
+  "price_expensive": 130,
+  "price_too_expensive": 200
+}

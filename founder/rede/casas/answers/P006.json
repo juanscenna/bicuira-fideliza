@@ -1,0 +1,16 @@
+{
+  "id": "P006",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "Tiro R$ 8 mil por mês e já tem mensalidade demais. Falei em casa e a resposta foi a mesma: R$ 149 fixos mais a parte da pousada, sem nenhum número que mostre que se paga, agora não.",
+  "objection": "Pago os R$ 149 mesmo se não vier ninguém",
+  "would_change_my_mind": "Não ter mensalidade fixa, só pagar quando o hóspede vier",
+  "price_too_cheap": 20,
+  "price_cheap": 49,
+  "price_expensive": 90,
+  "price_too_expensive": 140
+}

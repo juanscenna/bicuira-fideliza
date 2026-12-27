@@ -1,0 +1,16 @@
+{
+  "id": "P014",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cartão de carimbo custa quase nada e o pessoal usa. Não vou pagar R$ 149 por mês pra trocar uma coisa que funciona, e hóspede de pousada geralmente já toma café lá.",
+  "objection": "Quem está em pousada costuma ter café da manhã incluído; quantos viriam mesmo na minha casa?",
+  "would_change_my_mind": "",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 120
+}

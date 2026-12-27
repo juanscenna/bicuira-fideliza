@@ -1,0 +1,16 @@
+{
+  "id": "P004",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "No verão a casa já enche sozinha e a fila no caixa é o meu problema; no inverno as pousadas também ficam vazias. Experimento o mês grátis, mas na hora de olhar as contas do mês essa mensalidade é das primeiras que eu corto.",
+  "objection": "Na época em que eu preciso de gente, a pousada também não tem hóspede para mandar",
+  "would_change_my_mind": "Pagar só nos meses em que vier hóspede de verdade",
+  "price_too_cheap": 20,
+  "price_cheap": 49,
+  "price_expensive": 99,
+  "price_too_expensive": 150
+}

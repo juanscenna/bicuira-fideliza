@@ -1,0 +1,16 @@
+{
+  "id": "P020",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "Gosto de mexer com novidade e de graça eu experimento. Mas café tem conta baixa: pra pagar R$ 149 e mais a parte da pousada eu teria que vender muito café a mais, e pra carimbo eu acho um app grátis.",
+  "objection": "Meu ticket é pequeno e o hóspede já sai da pousada de café tomado.",
+  "would_change_my_mind": "Um preço menor para café, perto de R$ 50 por mês.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 79,
+  "price_too_expensive": 119
+}

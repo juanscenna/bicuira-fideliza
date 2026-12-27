@@ -1,0 +1,16 @@
+{
+  "id": "P019",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Sei que o Juan faz site por aqui, não é desconfiança dele. É que tiro uns R$ 9 mil, fico sozinho no caixa e não vou assumir R$ 149 por mês por turista que come uma vez e vai embora.",
+  "objection": "Com o que eu tiro, a mensalidade pesa e ninguém sabe me dizer quantas pessoas vêm.",
+  "would_change_my_mind": "Alguma casa pequena de Garopaba mostrar quanto entrou de hóspede por mês com isso.",
+  "price_too_cheap": 19,
+  "price_cheap": 49,
+  "price_expensive": 89,
+  "price_too_expensive": 130
+}

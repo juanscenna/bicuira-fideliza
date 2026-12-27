@@ -1,0 +1,16 @@
+{
+  "id": "P035",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "Tiro uns sete mil por mês e fico eu mesmo no balcão, conheço o pessoal pelo nome. Cartão de fidelidade eu acho de graça, e para indicação converso direto com a pousada aqui do lado.",
+  "objection": "Pagar 149 fixo por algo que posso combinar direto com as pousadas.",
+  "would_change_my_mind": "Se eu só pagasse quando viesse cliente, sem mensalidade.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 70,
+  "price_too_expensive": 110
+}

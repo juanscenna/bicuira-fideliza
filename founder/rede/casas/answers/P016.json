@@ -1,0 +1,16 @@
+{
+  "id": "P016",
+  "starts_trial": true,
+  "buys": true,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "App grátis de fidelidade até existe, mas não coloca minha casa na recepção da pousada. Já vi o trabalho do Juan aqui, é simples de usar, e duas ou três mesas novas no mês já cobrem os R$ 149; se parar de vir gente, eu cancelo.",
+  "objection": "Se as cinco pousadas vão mesmo lembrar de entregar o cartão e mandar a mensagem para o hóspede.",
+  "would_change_my_mind": "Passar o mês grátis sem aparecer nenhum hóspede; aí eu não continuaria.",
+  "price_too_cheap": 49,
+  "price_cheap": 99,
+  "price_expensive": 190,
+  "price_too_expensive": 290
+}

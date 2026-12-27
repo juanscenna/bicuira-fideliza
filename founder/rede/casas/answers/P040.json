@@ -1,0 +1,16 @@
+{
+  "id": "P040",
+  "starts_trial": true,
+  "buys": true,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "need",
+  "reason": "App grátis de carimbo eu acho, mas nenhum põe meu café na recepção da pousada, e aqui quase todo turista dorme em pousada. Testo o mês grátis e, se vier um pouco de gente, 149 cabe no caixa e eu pauso na época fraca.",
+  "objection": "Se as cinco pousadas vão mesmo divulgar ou se o cartão vai ficar esquecido no balcão.",
+  "would_change_my_mind": "Se no mês grátis quase nenhum hóspede aparecesse, eu cancelava.",
+  "price_too_cheap": 40,
+  "price_cheap": 79,
+  "price_expensive": 160,
+  "price_too_expensive": 230
+}

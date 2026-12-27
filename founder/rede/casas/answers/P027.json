@@ -1,0 +1,16 @@
+{
+  "id": "P027",
+  "starts_trial": true,
+  "buys": true,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "ligacao",
+  "reason_code": "timing",
+  "reason": "Cartão para turista voltar não me serve, mas a pousada mandar o hóspede jantar aqui, sim. Uma ou duas mesas cobrem os R$ 149, e no mês fraco eu pauso; se em dois ou três meses não vier ninguém, cancelo.",
+  "objection": "Só cinco pousadas e nenhum resultado: pode não vir mesa suficiente fora dos fins de semana cheios.",
+  "would_change_my_mind": "Terminar o mês grátis sem nenhuma mesa vinda das pousadas.",
+  "price_too_cheap": 40,
+  "price_cheap": 99,
+  "price_expensive": 200,
+  "price_too_expensive": 320
+}

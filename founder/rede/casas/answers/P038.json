@@ -1,0 +1,16 @@
+{
+  "id": "P038",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Gosto de testar e, sem pedir cartão de crédito, eu começo. Mas a conta no café é baixa e a pousada já serve café da manhã; quando eu fechar o mês, duvido que o que entrou pague os 149 mais a porcentagem.",
+  "objection": "Com tíquete baixo de café, quantos hóspedes preciso só para empatar a mensalidade?",
+  "would_change_my_mind": "Ver no fechamento do mês hóspedes suficientes para o lucro passar da mensalidade.",
+  "price_too_cheap": 25,
+  "price_cheap": 49,
+  "price_expensive": 99,
+  "price_too_expensive": 149
+}

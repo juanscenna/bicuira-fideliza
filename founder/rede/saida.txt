@@ -1,0 +1,36 @@
+
+## A: como testada, 1 cidade
+clientes no mês 24           ruim      1.0 | meio      3.0 | bom      5.0
+receita/mês no ano 2         ruim    136.6 | meio    347.7 | bom    635.7
+sobra/mês no ano 2           ruim   -176.3 | meio      3.8 | bom    249.8
+caixa em 24 meses            ruim  -4191.8 | meio   -141.5 | bom   5470.1
+mesas por casa/mês, alta     ruim      2.0 | meio      4.1 | bom      8.8
+mesas por casa/mês, baixa    ruim      0.8 | meio      1.5 | bom      3.3
+chance: sobra>=10k 0% | sobra>=2k 0% | caixa azul 48%
+
+## B: como testada, 6 cidades
+clientes no mês 24           ruim     11.0 | meio     18.0 | bom     27.0
+receita/mês no ano 2         ruim   1656.4 | meio   2461.0 | bom   3528.8
+sobra/mês no ano 2           ruim    921.2 | meio   1606.4 | bom   2518.6
+caixa em 24 meses            ruim  10819.0 | meio  22756.3 | bom  37842.4
+mesas por casa/mês, alta     ruim      2.4 | meio      4.2 | bom      7.9
+mesas por casa/mês, baixa    ruim      0.8 | meio      1.5 | bom      2.8
+chance: sobra>=10k 0% | sobra>=2k 27% | caixa azul 100%
+
+## C: hóspede ganha um mimo (suposição), 1 cidade
+clientes no mês 24           ruim      2.0 | meio      4.0 | bom      7.0
+receita/mês no ano 2         ruim    253.3 | meio    553.8 | bom    916.4
+sobra/mês no ano 2           ruim    -76.6 | meio    180.0 | bom    489.4
+caixa em 24 meses            ruim  -2638.3 | meio   3414.1 | bom  10340.0
+mesas por casa/mês, alta     ruim      5.2 | meio     11.2 | bom     27.3
+mesas por casa/mês, baixa    ruim      1.9 | meio      4.0 | bom      9.9
+chance: sobra>=10k 0% | sobra>=2k 0% | caixa azul 75%
+
+## D: hóspede ganha um mimo (suposição), 6 cidades
+clientes no mês 24           ruim     18.0 | meio     28.0 | bom     39.0
+receita/mês no ano 2         ruim   2247.4 | meio   3392.2 | bom   4758.1
+sobra/mês no ano 2           ruim   1425.1 | meio   2401.9 | bom   3569.0
+caixa em 24 meses            ruim  18474.8 | meio  34970.8 | bom  54651.5
+mesas por casa/mês, alta     ruim      6.3 | meio     11.8 | bom     23.9
+mesas por casa/mês, baixa    ruim      2.3 | meio      4.2 | bom      8.4
+chance: sobra>=10k 0% | sobra>=2k 68% | caixa azul 100%

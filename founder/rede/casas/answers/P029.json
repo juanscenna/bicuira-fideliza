@@ -1,0 +1,16 @@
+{
+  "id": "P029",
+  "starts_trial": true,
+  "buys": true,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "Parece simples, não mexe no meu caixa e dá para testar sem cartão de crédito. Aqui quase todo mundo que entra é turista, então ver qual pousada me manda gente vale os R$ 149, enquanto o painel mostrar movimento.",
+  "objection": "Se a empresa sumir, o que acontece com os dados dos meus clientes e com o acerto das pousadas?",
+  "would_change_my_mind": "Descobrir que não consigo baixar a lista de clientes quando quiser.",
+  "price_too_cheap": 35,
+  "price_cheap": 89,
+  "price_expensive": 190,
+  "price_too_expensive": 290
+}
