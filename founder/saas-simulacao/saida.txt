@@ -1,0 +1,132 @@
+
+## A: R$1.000 anúncio + 1 SDR só nas contas criadas
+mês 12 clientes         ruim        10 | meio        21 | bom        39
+mês 12 receita/mês      ruim       701 | meio      1466 | bom      2804
+mês 12 caixa acumulado  ruim    -14085 | meio    -11683 | bom     -7170
+mês 12 sobra no mês     ruim      -981 | meio      -457 | bom       428
+mês 24 clientes         ruim        15 | meio        31 | bom        58
+mês 24 receita/mês      ruim      1065 | meio      2190 | bom      4216
+mês 24 caixa acumulado  ruim    -22606 | meio    -12754 | bom      5707
+mês 24 sobra no mês     ruim      -670 | meio       134 | bom      1601
+novos/mês (meio) 2.6 | comissão por SDR/mês 391
+caixa mais fundo (meio) -13692 (ruim) -22606
+chance no mês 24: sobra>=10k 0% | receita>=10k 0% | caixa no azul 17%
+
+## B: A + 2 SDRs chamando 1.300 leads da base por mês
+mês 12 clientes         ruim        19 | meio        35 | bom        60
+mês 12 receita/mês      ruim      1326 | meio      2486 | bom      4376
+mês 12 caixa acumulado  ruim    -12680 | meio     -9017 | bom     -2436
+mês 12 sobra no mês     ruim      -652 | meio       124 | bom      1390
+mês 24 clientes         ruim        28 | meio        52 | bom        90
+mês 24 receita/mês      ruim      1947 | meio      3703 | bom      6616
+mês 24 caixa acumulado  ruim    -15461 | meio      -111 | bom     27089
+mês 24 sobra no mês     ruim      -123 | meio      1133 | bom      3282
+novos/mês (meio) 4.5 | comissão por SDR/mês 336
+caixa mais fundo (meio) -9495 (ruim) -15856
+chance no mês 24: sobra>=10k 0% | receita>=10k 1% | caixa no azul 50%
+
+## C: R$5.000 anúncio + 2 SDRs + base
+mês 12 clientes         ruim        67 | meio       120 | bom       208
+mês 12 receita/mês      ruim      4567 | meio      8490 | bom     15268
+mês 12 caixa acumulado  ruim    -53183 | meio    -41307 | bom    -18543
+mês 12 sobra no mês     ruim     -2917 | meio      -490 | bom      3879
+mês 24 clientes         ruim        96 | meio       177 | bom       317
+mês 24 receita/mês      ruim      6633 | meio     12565 | bom     23081
+mês 24 caixa acumulado  ruim    -73935 | meio    -21885 | bom     74919
+mês 24 sobra no mês     ruim     -1179 | meio      2925 | bom     10540
+novos/mês (meio) 15.2 | comissão por SDR/mês 1138
+caixa mais fundo (meio) -41980 (ruim) -73935
+chance no mês 24: sobra>=10k 11% | receita>=10k 68% | caixa no azul 36%
+
+# O que mais muda o B
+
+## B com cancela 3%
+mês 12 clientes         ruim        23 | meio        42 | bom        71
+mês 12 receita/mês      ruim      1606 | meio      2996 | bom      5185
+mês 12 caixa acumulado  ruim    -11553 | meio     -7208 | bom       442
+mês 12 sobra no mês     ruim      -400 | meio       543 | bom      2035
+mês 24 clientes         ruim        42 | meio        75 | bom       124
+mês 24 receita/mês      ruim      2908 | meio      5312 | bom      9100
+mês 24 caixa acumulado  ruim     -7831 | meio     12534 | bom     46746
+mês 24 sobra no mês     ruim       716 | meio      2490 | bom      5354
+novos/mês (meio) 4.5 | comissão por SDR/mês 336
+caixa mais fundo (meio) -8494 (ruim) -12157
+chance no mês 24: sobra>=10k 0% | receita>=10k 6% | caixa no azul 76%
+
+## B com cancela 12%
+mês 12 clientes         ruim        15 | meio        28 | bom        47
+mês 12 receita/mês      ruim      1039 | meio      1995 | bom      3453
+mês 12 caixa acumulado  ruim    -13786 | meio    -10953 | bom     -5894
+mês 12 sobra no mês     ruim      -896 | meio      -295 | bom       643
+mês 24 clientes         ruim        19 | meio        35 | bom        59
+mês 24 receita/mês      ruim      1333 | meio      2505 | bom      4337
+mês 24 caixa acumulado  ruim    -21141 | meio    -11080 | bom      6124
+mês 24 sobra no mês     ruim      -636 | meio       131 | bom      1359
+novos/mês (meio) 4.5 | comissão por SDR/mês 336
+caixa mais fundo (meio) -12384 (ruim) -21146
+chance no mês 24: sobra>=10k 0% | receita>=10k 0% | caixa no azul 18%
+
+## B com paga 5%
+mês 12 clientes         ruim         9 | meio        16 | bom        25
+mês 12 receita/mês      ruim       636 | meio      1129 | bom      1830
+mês 12 caixa acumulado  ruim    -14285 | meio    -12574 | bom     -9877
+mês 12 sobra no mês     ruim     -1032 | meio      -649 | bom      -119
+mês 24 clientes         ruim        14 | meio        24 | bom        37
+mês 24 receita/mês      ruim       980 | meio      1684 | bom      2707
+mês 24 caixa acumulado  ruim    -23380 | meio    -16997 | bom     -7020
+mês 24 sobra no mês     ruim      -738 | meio      -190 | bom       623
+novos/mês (meio) 2.0 | comissão por SDR/mês 153
+caixa mais fundo (meio) -17081 (ruim) -23380
+chance no mês 24: sobra>=10k 0% | receita>=10k 0% | caixa no azul 3%
+
+## B com paga 20%
+mês 12 clientes         ruim        43 | meio        64 | bom        92
+mês 12 receita/mês      ruim      2929 | meio      4542 | bom      6868
+mês 12 caixa acumulado  ruim     -9272 | meio     -3498 | bom      5432
+mês 12 sobra no mês     ruim       158 | meio      1298 | bom      2954
+mês 24 clientes         ruim        63 | meio        95 | bom       142
+mês 24 receita/mês      ruim      4249 | meio      6721 | bom     10461
+mês 24 caixa acumulado  ruim      2362 | meio     25418 | bom     61135
+mês 24 sobra no mês     ruim      1263 | meio      3142 | bom      5995
+novos/mês (meio) 8.2 | comissão por SDR/mês 613
+caixa mais fundo (meio) -7640 (ruim) -10040
+chance no mês 24: sobra>=10k 0% | receita>=10k 13% | caixa no azul 93%
+
+## B com ticket 50
+mês 12 clientes         ruim        19 | meio        35 | bom        60
+mês 12 receita/mês      ruim       950 | meio      1750 | bom      3000
+mês 12 caixa acumulado  ruim    -14650 | meio    -13127 | bom    -10838
+mês 12 sobra no mês     ruim     -1006 | meio      -501 | bom       211
+mês 24 clientes         ruim        28 | meio        52 | bom        90
+mês 24 receita/mês      ruim      1400 | meio      2600 | bom      4500
+mês 24 caixa acumulado  ruim    -22336 | meio    -14108 | bom      -714
+mês 24 sobra no mês     ruim      -597 | meio       198 | bom      1452
+novos/mês (meio) 4.5 | comissão por SDR/mês 336
+caixa mais fundo (meio) -15172 (ruim) -22345
+chance no mês 24: sobra>=10k 0% | receita>=10k 0% | caixa no azul 9%
+
+## B com ticket 100
+mês 12 clientes         ruim        19 | meio        35 | bom        60
+mês 12 receita/mês      ruim      1900 | meio      3500 | bom      6000
+mês 12 caixa acumulado  ruim     -8776 | meio     -2811 | bom      6304
+mês 12 sobra no mês     ruim       -83 | meio      1037 | bom      2737
+mês 24 clientes         ruim        28 | meio        52 | bom        90
+mês 24 receita/mês      ruim      2800 | meio      5200 | bom      9000
+mês 24 caixa acumulado  ruim     -3027 | meio     19908 | bom     56523
+mês 24 sobra no mês     ruim       682 | meio      2462 | bom      5327
+novos/mês (meio) 4.5 | comissão por SDR/mês 336
+caixa mais fundo (meio) -6136 (ruim) -9160
+chance no mês 24: sobra>=10k 0% | receita>=10k 6% | caixa no azul 86%
+
+## B com ticket 300 (pacote)
+mês 12 clientes         ruim        19 | meio        35 | bom        60
+mês 12 receita/mês      ruim      5700 | meio     10500 | bom     18000
+mês 12 caixa acumulado  ruim     13763 | meio     38408 | bom     75852
+mês 12 sobra no mês     ruim      3328 | meio      7131 | bom     13115
+mês 24 clientes         ruim        28 | meio        52 | bom        90
+mês 24 receita/mês      ruim      8400 | meio     15600 | bom     27000
+mês 24 caixa acumulado  ruim     73259 | meio    155988 | bom    287789
+mês 24 sobra no mês     ruim      5618 | meio     11575 | bom     21049
+novos/mês (meio) 4.5 | comissão por SDR/mês 336
+caixa mais fundo (meio) -2150 (ruim) -3184
+chance no mês 24: sobra>=10k 62% | receita>=10k 83% | caixa no azul 100%
