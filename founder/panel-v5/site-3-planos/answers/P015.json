@@ -1,0 +1,16 @@
+{
+  "id": "P015",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "Parece simples e posso testar um mês sem dar cartão. Poder baixar a lista quando quiser resolve boa parte do meu medo, e começo no mais barato pra ver se o pessoal do almoço usa.",
+  "objection": "Se a Bicuíra fechar, o cartão do cliente para de funcionar, mesmo eu tendo a lista.",
+  "would_change_my_mind": "Se a exportação da lista não funcionar direito no teste, não sigo.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 90,
+  "price_too_expensive": 150
+}

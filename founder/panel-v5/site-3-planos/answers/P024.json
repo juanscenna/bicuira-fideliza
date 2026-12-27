@@ -1,0 +1,16 @@
+{
+  "id": "P024",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Conheço meus hóspedes pelo nome e chamo no WhatsApp quando quero. Hóspede não volta toda semana para juntar selo, e não vou pôr os dados deles numa empresa que nunca vi.",
+  "objection": "Se a empresa fechar, o cartão some e quem fica explicando para o hóspede sou eu.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 70,
+  "price_too_expensive": 120
+}

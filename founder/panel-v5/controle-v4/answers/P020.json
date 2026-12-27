@@ -1,0 +1,16 @@
+{
+  "id": "P020",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "No movimento minha equipe esquece até de oferecer a sobremesa, imagina registrar visita. Teria que convencer meu sócio e ainda cobrar funcionário todo dia; nem o mês grátis paga essa dor de cabeça.",
+  "objection": "Depende de o funcionário lembrar em toda mesa; se falhar, o cliente reclama comigo.",
+  "would_change_my_mind": "O registro acontecer sozinho no pagamento, sem depender do funcionário.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 130,
+  "price_too_expensive": 200
+}

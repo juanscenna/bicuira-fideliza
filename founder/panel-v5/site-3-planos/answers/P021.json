@@ -1,0 +1,16 @@
+{
+  "id": "P021",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Minha maquininha e o sistema de comanda já têm fidelidade e eu mal uso. Não vou pagar outra mensalidade para o caixa registrar a mesma venda em dois lugares.",
+  "objection": "Não integra com o meu sistema, então vira um passo a mais no caixa na hora do movimento.",
+  "would_change_my_mind": "Integrar com o meu sistema de comanda e registrar a visita sozinho.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 70,
+  "price_too_expensive": 110
+}

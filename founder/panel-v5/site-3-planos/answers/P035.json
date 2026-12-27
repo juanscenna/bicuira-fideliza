@@ -1,0 +1,16 @@
+{
+  "id": "P035",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "profissional",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "need",
+  "reason": "Gosto de testar e hoje não sei quem deixou de vir. Chamar de volta quem sumiu já justifica os R$ 99,90 se trouxer umas poucas mesas, mas fico no mensal pra poder sair.",
+  "objection": "Empresa pequena que nunca ouvi falar; se sumir, o cartão dos meus clientes some junto, mesmo eu tendo a lista.",
+  "would_change_my_mind": "Se a exportação da lista não funcionasse direito no teste, eu não continuava.",
+  "price_too_cheap": 25,
+  "price_cheap": 60,
+  "price_expensive": 130,
+  "price_too_expensive": 200
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P009",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Tenho cartão de papel, os clientes gostam e funciona. Pagar R$ 1 por selo num café, onde a margem de cada venda é pequena, não fecha a conta.",
+  "objection": "Trocar uma coisa que funciona e é barata por outra que custa todo mês.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 5,
+  "price_cheap": 20,
+  "price_expensive": 50,
+  "price_too_expensive": 90
+}

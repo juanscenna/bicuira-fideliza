@@ -1,0 +1,16 @@
+{
+  "id": "P007",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "O cartãozinho de papel resolve para os poucos hóspedes que voltam, e se eu quiser digital procuro um app grátis primeiro. 1,5% em cima de diária vira um valor alto para o que entrega.",
+  "objection": "Por que pagar entrada, mensalidade e porcentagem se existe opção grátis?",
+  "would_change_my_mind": "Mostrar claramente o que isso traz de reserva que um app grátis não traz.",
+  "price_too_cheap": 10,
+  "price_cheap": 35,
+  "price_expensive": 90,
+  "price_too_expensive": 160
+}

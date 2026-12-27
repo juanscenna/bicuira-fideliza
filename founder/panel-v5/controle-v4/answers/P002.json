@@ -1,0 +1,16 @@
+{
+  "id": "P002",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "timing",
+  "reason": "Já vi o trabalho do Juan aqui na região, então testo o mês grátis com a casa cheia. Mas pagar R$ 299,90 de entrada e mensalidade para atravessar o inverno quase vazio eu não seguro.",
+  "objection": "No verão é muito turista que não volta, e no inverno a mensalidade continua com a casa vazia.",
+  "would_change_my_mind": "Poder pausar a cobrança nos meses de baixa temporada, sem entrada.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 80,
+  "price_too_expensive": 140
+}

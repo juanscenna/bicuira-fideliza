@@ -1,0 +1,16 @@
+{
+  "id": "P011",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "Já vi o trabalho do Juan em outra casa, então o mês grátis eu topo depois de falar com meu sócio. Seguir pagando, não: 1,5% do consumo num restaurante vira uma conta que cresce todo mês, e meu sócio não assina isso sem ver retorno.",
+  "objection": "Quanto tempo isso toma no caixa em noite cheia e quanto vai dar a parte variável no fim do mês.",
+  "would_change_my_mind": "Mensalidade fechada, sem porcentagem sobre o consumo.",
+  "price_too_cheap": 25,
+  "price_cheap": 60,
+  "price_expensive": 150,
+  "price_too_expensive": 250
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P019",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "timing",
+  "reason": "No verão a casa enche sozinha e não tenho tempo de mexer nisso; no inverno fica vazia e a mensalidade pesa. O mês grátis cairia bem quando não consigo avaliar se o hóspede volta.",
+  "objection": "Turista que fica três noites vai se cadastrar pra juntar selo?",
+  "would_change_my_mind": "Poder pausar a mensalidade nos meses de baixa temporada.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 90,
+  "price_too_expensive": 150
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P017",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Meu sistema já tem recurso de fidelidade e eu mal uso, porque hóspede não vem toda semana. Outro lugar pra registrar, sem conversar com o que já tenho, é só mais trabalho.",
+  "objection": "Hóspede de passagem não vai querer se cadastrar num cartão de uma pousada que visita uma vez.",
+  "would_change_my_mind": "Integração com o sistema que já uso, sem lançar nada duas vezes.",
+  "price_too_cheap": 25,
+  "price_cheap": 60,
+  "price_expensive": 120,
+  "price_too_expensive": 200
+}

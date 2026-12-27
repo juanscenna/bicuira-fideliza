@@ -1,0 +1,16 @@
+{
+  "id": "P007",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "O dinheiro não pesa, mas o meu cartão impresso dá conta dos poucos hóspedes que voltam. Se um dia eu quiser digital, primeiro procuro um aplicativo grátis.",
+  "objection": "Por que pagar todo mês se deve ter opção grátis que faz parecido?",
+  "would_change_my_mind": "Prova de que faz o hóspede voltar na baixa temporada, coisa que o papel e o grátis não fazem.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 100,
+  "price_too_expensive": 180
+}

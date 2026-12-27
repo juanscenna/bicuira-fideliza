@@ -1,0 +1,16 @@
+{
+  "id": "P019",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "timing",
+  "reason": "Com a casa cheia no verão dá para testar de graça e ver quantos hóspedes se cadastram. Depois vem o inverno, com pouco hóspede e mensalidade correndo, e eu cancelaria antes de pagar a entrada.",
+  "objection": "Se o hóspede de temporada vai se cadastrar e se volta algum dia para usar o prêmio.",
+  "would_change_my_mind": "Poder pausar a mensalidade na baixa temporada e não pagar entrada.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 100,
+  "price_too_expensive": 170
+}

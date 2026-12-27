@@ -1,0 +1,16 @@
+{
+  "id": "P008",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "trust",
+  "reason": "Fico no balcão de manhã à noite e conheço meus hóspedes pelo nome. Até perguntaria como está indo na Sonhos do Rosa, mas não começo agora, na temporada, a guardar dado de cliente num sistema que mal conheço.",
+  "objection": "Se a Bicuíra fechar, quem mantém o cartão no ar? E se já tem uma pousada na região, como fica a tal exclusividade para mim?",
+  "would_change_my_mind": "Conversar com o dono da Sonhos do Rosa e ouvir que vale a pena.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 90,
+  "price_too_expensive": 160
+}

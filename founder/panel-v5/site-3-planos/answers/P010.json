@@ -1,0 +1,16 @@
+{
+  "id": "P010",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Gosto de mexer com ferramenta nova, e montar o cartão eu mesmo sem dar número de cartão de crédito me fez querer testar. Pelo preço do Básico eu manteria no mensal, porque passo a saber quem volta, coisa que o papel não mostra.",
+  "objection": "O limite de 150 clientes no Básico pode encher rápido e me empurrar para o dobro do preço.",
+  "would_change_my_mind": "Se no mês grátis a equipe não registrar as visitas ou os clientes preferirem o papel, eu cancelo.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 80,
+  "price_too_expensive": 130
+}

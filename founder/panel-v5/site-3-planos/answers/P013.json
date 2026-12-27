@@ -1,0 +1,16 @@
+{
+  "id": "P013",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Hóspede meu volta uma vez por ano, quando volta, e eu conheço quase todos pelo nome. Pra chamar de volta eu mando um WhatsApp; cartão de selo não encaixa em pousada.",
+  "objection": "Deixar o cadastro dos meus hóspedes na mão de uma empresa pequena que pode sumir.",
+  "would_change_my_mind": "Ver números da outra pousada que usa mostrando hóspede reservando de novo direto por causa do cartão.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 100,
+  "price_too_expensive": 180
+}

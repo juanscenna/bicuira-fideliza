@@ -1,0 +1,16 @@
+{
+  "id": "P029",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cartãozinho de papel funciona há anos e o freguês gosta. Não vejo motivo para aprender sistema novo e ainda pagar por mês.",
+  "objection": "Muito freguês meu é de idade e não vai querer apontar câmera nem dar o celular.",
+  "would_change_my_mind": "",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 80
+}

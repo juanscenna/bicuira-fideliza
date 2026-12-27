@@ -1,0 +1,16 @@
+{
+  "id": "P009",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "ligacao",
+  "reason_code": "habit",
+  "reason": "Como já vi o trabalho do Juan, ligaria e deixaria montar para experimentar de graça. Mas os meus fregueses estão acostumados com o carimbo, e na hora de pagar eu ficaria com o papel.",
+  "objection": "Muito freguês meu não vai querer apontar câmera nem dar o celular para ganhar um café.",
+  "would_change_my_mind": "Os próprios fregueses pedirem o cartão no celular durante o mês grátis.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 55,
+  "price_too_expensive": 90
+}

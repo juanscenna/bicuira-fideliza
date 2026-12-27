@@ -1,0 +1,16 @@
+{
+  "id": "P022",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "Eu testaria porque não pede cartão, mas quando a casa esvazia no inverno corto tudo que é fixo. Em um mês não dá para provar que isso trouxe gente de volta.",
+  "objection": "Pagar o mesmo valor nos meses em que quase não entra cliente.",
+  "would_change_my_mind": "Poder pausar a mensalidade na baixa temporada sem perder o cadastro dos clientes.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 80,
+  "price_too_expensive": 130
+}

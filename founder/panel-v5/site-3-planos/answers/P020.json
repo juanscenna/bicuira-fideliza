@@ -1,0 +1,16 @@
+{
+  "id": "P020",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "habit",
+  "reason": "Converso com a minha esposa e a gente testa, já que não custa nada. Mas quem fica no caixa é funcionário, em noite cheia ele esquece de registrar, e no fim do mês os números vão estar furados demais pra eu pagar.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita, e aí o cliente reclama comigo.",
+  "would_change_my_mind": "O próprio cliente conseguir marcar a visita, com segurança, sem depender do funcionário.",
+  "price_too_cheap": 25,
+  "price_cheap": 50,
+  "price_expensive": 110,
+  "price_too_expensive": 180
+}

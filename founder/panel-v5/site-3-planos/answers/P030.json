@@ -1,0 +1,16 @@
+{
+  "id": "P030",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "Gosto de testar e esse parece simples: monto sozinha, vejo pronto e não ponho cartão. Se o pessoal do caixa pegar o jeito no mês grátis, R$ 49,90 eu pago para parar de imprimir cartão e saber quem volta.",
+  "objection": "O limite de 150 clientes pode estourar rápido e me empurrar para o plano de R$ 99,90.",
+  "would_change_my_mind": "Se no mês grátis a maioria dos clientes preferisse continuar no papel, eu cancelaria.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 80,
+  "price_too_expensive": 130
+}

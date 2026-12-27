@@ -1,0 +1,16 @@
+{
+  "id": "P039",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Meu hóspede vem de longe no verão e muitos nem voltam. No inverno eu ia ficar pagando mensalidade com a casa vazia, então nem começo.",
+  "objection": "Turista não vai se cadastrar por um selo que talvez nunca complete, e a mensalidade corre na baixa temporada.",
+  "would_change_my_mind": "Poder pausar sem pagar na baixa temporada e ver que hóspede volta mesmo por causa disso.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 100,
+  "price_too_expensive": 180
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P036",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cartão de papel custa quase nada, o cliente entende e eu carimbo na hora. Conheço quase todo mundo pelo nome, não preciso pagar todo mês pra saber quem volta.",
+  "objection": "Pagar mensalidade pra substituir uma coisa que já funciona.",
+  "would_change_my_mind": "Se o cartão de papel começasse a dar problema de verdade, com fraude ou cliente reclamando que perde.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 90
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P003",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Gostei de ser valor fixo e sem porcentagem, mas já paguei sistema que ficou parado e sei como isso acaba. O mês grátis custa o tempo da equipe, e no inverno eu tenho menos gente ainda.",
+  "objection": "Vai ser mais uma mensalidade que ninguém usa depois do segundo mês.",
+  "would_change_my_mind": "Ver um restaurante parecido com o meu, aqui da região, mostrando nos números que o cliente voltou mais.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 110,
+  "price_too_expensive": 200
+}

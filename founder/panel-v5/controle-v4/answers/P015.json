@@ -1,0 +1,16 @@
+{
+  "id": "P015",
+  "starts_trial": true,
+  "buys": true,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "Parece simples, o cliente não baixa nada e eu posso exportar a lista quando quiser. Testo no mês grátis com selos, que num restaurante pesam pouco por conta, e sigo se a turma estiver usando.",
+  "objection": "Se a Bicuíra parar, o cartão para junto; eu exportaria a lista todo mês por garantia.",
+  "would_change_my_mind": "Se no mês grátis pouca gente se cadastrar, eu cancelo antes de pagar a entrada.",
+  "price_too_cheap": 19,
+  "price_cheap": 45,
+  "price_expensive": 130,
+  "price_too_expensive": 220
+}

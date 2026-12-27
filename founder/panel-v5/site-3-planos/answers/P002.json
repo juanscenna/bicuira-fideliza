@@ -1,0 +1,16 @@
+{
+  "id": "P002",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "timing",
+  "reason": "Conheço o trabalho do Juan e testar não custa nada, então eu testaria. Mas no verão é quase tudo turista que não volta, e quando a casa esvazia eu corto toda mensalidade que não provou retorno.",
+  "objection": "Pagar doze meses por uma coisa que só teria movimento em três ou quatro.",
+  "would_change_my_mind": "Poder pausar a mensalidade no inverno sem perder o cartão nem os clientes.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 70,
+  "price_too_expensive": 120
+}

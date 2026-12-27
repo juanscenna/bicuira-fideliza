@@ -1,0 +1,16 @@
+{
+  "id": "P016",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cartãozinho de papel custa quase nada e funciona, e eu mesma carimbo porque estou no balcão. Não vou pagar R$ 1 por carimbo para fazer a mesma coisa no celular.",
+  "objection": "Trocar algo que já funciona por outro que cobra a cada selo.",
+  "would_change_my_mind": "Ver que o papel está me fazendo perder cliente que o celular traria de volta.",
+  "price_too_cheap": 9,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 80
+}

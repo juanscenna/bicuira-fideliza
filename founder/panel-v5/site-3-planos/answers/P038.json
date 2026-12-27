@@ -1,0 +1,16 @@
+{
+  "id": "P038",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "O cartão de papel eu pago uma vez na gráfica e pronto. Já caí em mensalidade de sistema que ficou encostado, não vou começar outra pra fazer a mesma coisa.",
+  "objection": "Virar mais uma cobrança todo mês por algo que o papel já resolve.",
+  "would_change_my_mind": "Uma padaria da minha cidade me mostrar que vendeu mais depois de trocar o papel por isso.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 80
+}

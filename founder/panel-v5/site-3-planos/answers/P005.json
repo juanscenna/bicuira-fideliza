@@ -1,0 +1,16 @@
+{
+  "id": "P005",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "O carimbo de papel custa quase nada e o funcionário já faz sem pensar. Trocar por celular no balcão, com fila de manhã, é pedir para esquecerem.",
+  "objection": "O funcionário não vai registrar a visita na hora do movimento, e quem ouve a reclamação sou eu.",
+  "would_change_my_mind": "Ver o registro funcionando numa padaria cheia sem atrasar a fila.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 90
+}

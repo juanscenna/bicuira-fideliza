@@ -1,0 +1,16 @@
+{
+  "id": "P004",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Hóspede de pousada volta uma vez por ano, quando volta, e eu conheço quase todos pelo nome. Para isso uma lista no WhatsApp me resolve, sem deixar os dados na mão de outra empresa.",
+  "objection": "Selo por visita não combina com quem se hospeda uma vez por ano, e não sei se a empresa dura até lá.",
+  "would_change_my_mind": "Ver que o cartão trouxe reserva direta de hóspede antigo em outra pousada.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 70,
+  "price_too_expensive": 120
+}

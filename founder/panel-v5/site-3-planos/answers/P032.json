@@ -1,0 +1,16 @@
+{
+  "id": "P032",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "Sem pedir cartão eu até testo, mas já paguei sistema que ficou parado. Numa padaria 150 clientes acabam logo, e aí a conta vira R$ 99,90, que eu não pago sem ver resultado.",
+  "objection": "O básico tem limite de 150 clientes; na prática vou ser empurrada pro plano do dobro do preço, com uma empresa que não conheço.",
+  "would_change_my_mind": "Um plano na faixa de R$ 50 que coubesse a clientela toda da padaria.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 70,
+  "price_too_expensive": 100
+}

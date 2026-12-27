@@ -1,0 +1,16 @@
+{
+  "id": "P013",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Hóspede volta uma vez por ano, quando volta, e quem volta eu conheço pelo nome e já dou um agrado direto no WhatsApp. Não preciso de cartão para isso.",
+  "objection": "Hóspede de pousada não volta com frequência suficiente para completar cartão, e a lista ficaria na mão de uma empresa pequena.",
+  "would_change_my_mind": "Ver na Sonhos do Rosa hóspedes que voltaram a reservar por causa do cartão.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 120,
+  "price_too_expensive": 200
+}

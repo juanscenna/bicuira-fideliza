@@ -1,0 +1,16 @@
+{
+  "id": "P014",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "Gosto de testar e, sendo grátis, ponho o QR no balcão para ver se o pessoal se cadastra. Mas com o que eu tiro, R$ 299,90 de entrada mais R$ 1 por selo não fecha para vender café e pão.",
+  "objection": "Se o cliente vai mesmo parar para se cadastrar na fila do café.",
+  "would_change_my_mind": "Tirar a entrada e a cobrança por selo.",
+  "price_too_cheap": 10,
+  "price_cheap": 30,
+  "price_expensive": 70,
+  "price_too_expensive": 110
+}

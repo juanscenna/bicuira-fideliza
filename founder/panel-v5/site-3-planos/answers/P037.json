@@ -1,0 +1,16 @@
+{
+  "id": "P037",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Já uso sistema com recurso de fidelidade e nem esse eu exploro. Mais uma tela separada, sem integração, pra turista que passa uma vez em Paraty, não me serve.",
+  "objection": "Não integra com o que já uso, e hóspede de passagem não vai se cadastrar pra juntar selo.",
+  "would_change_my_mind": "Integrar com o meu sistema e provar que traz reserva direta de quem já se hospedou.",
+  "price_too_cheap": 30,
+  "price_cheap": 70,
+  "price_expensive": 160,
+  "price_too_expensive": 280
+}

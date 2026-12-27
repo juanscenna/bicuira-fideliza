@@ -1,0 +1,16 @@
+{
+  "id": "P040",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "habit",
+  "reason": "Eu tiraria as dúvidas no WhatsApp, falaria com meu sócio e a gente testaria, já que é grátis. Mas no aperto do salão a equipe ia esquecer de registrar, e no fim do mês não teria dado pra justificar pagar.",
+  "objection": "Depende do funcionário lembrar de registrar toda visita, e cliente que fica sem selo reclama comigo.",
+  "would_change_my_mind": "O registro acontecer sozinho ao fechar a conta, sem depender da equipe.",
+  "price_too_cheap": 25,
+  "price_cheap": 60,
+  "price_expensive": 130,
+  "price_too_expensive": 220
+}

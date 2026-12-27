@@ -1,0 +1,23 @@
+
+## controle v4 20 teste 6 compra 2 plano Counter({None: 2}) Counter({'mensal': 2})
+contato Counter({'nenhum': 12, 'whatsapp': 8}) não: Counter({'need': 5, 'price': 5, 'habit': 4, 'timing': 2, 'trust': 1, 'convenience': 1})
+buys sem teste []
+segmento {'Café ou padaria': (0, 1, 6), 'Pousada': (0, 1, 6), 'Restaurante ou bar': (2, 4, 8)}
+comport {'Quem já usa cartão de papel': (0, 3), 'Sazonal': (0, 2), 'Dono que atende no balcão': (0, 4), 'Curioso com tecnologia': (2, 3), 'Que decide com sócio ou família': (0, 2), 'Desconfiado de taxa': (0, 4), 'Que já tem sistema de caixa': (0, 2)}
+preços medianos [15.0, 37.5, 90.0, 160.0]
+
+## site, região 20 teste 8 compra 4 plano Counter({'basico': 3, 'profissional': 1}) Counter({'mensal': 4})
+contato Counter({'nenhum': 14, 'whatsapp': 5, 'ligacao': 1}) não: Counter({'habit': 8, 'need': 5, 'timing': 3})
+buys sem teste []
+segmento {'Café ou padaria': (1, 3, 6), 'Pousada': (0, 0, 6), 'Restaurante ou bar': (3, 5, 8)}
+comport {'Quem já usa cartão de papel': (0, 3), 'Sazonal': (0, 2), 'Dono que atende no balcão': (0, 4), 'Curioso com tecnologia': (3, 3), 'Que decide com sócio ou família': (1, 2), 'Desconfiado de taxa': (0, 4), 'Que já tem sistema de caixa': (0, 2)}
+preços medianos [15.0, 37.5, 85.0, 140.0]
+receita/mês 249.6
+
+## site, fora 20 teste 7 compra 3 plano Counter({'basico': 2, 'profissional': 1}) Counter({'mensal': 3})
+contato Counter({'nenhum': 13, 'whatsapp': 7}) não: Counter({'habit': 7, 'need': 5, 'price': 4, 'convenience': 1})
+buys sem teste []
+segmento {'Café ou padaria': (1, 2, 6), 'Pousada': (0, 1, 6), 'Restaurante ou bar': (2, 4, 8)}
+comport {'Quem já usa cartão de papel': (0, 3), 'Sazonal': (0, 2), 'Dono que atende no balcão': (0, 4), 'Curioso com tecnologia': (3, 3), 'Que decide com sócio ou família': (0, 2), 'Desconfiado de taxa': (0, 4), 'Que já tem sistema de caixa': (0, 2)}
+preços medianos [15.0, 40.0, 80.0, 130.0]
+receita/mês 199.7

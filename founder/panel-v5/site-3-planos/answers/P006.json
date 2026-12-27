@@ -1,0 +1,16 @@
+{
+  "id": "P006",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Já vi o Juan fazer site e não tenho nada contra ele, mas o meu cartão de papel funciona e não vem boleto todo mês. Já paguei por sistema que quase não usei e não quero repetir.",
+  "objection": "O que isso me dá a mais que o papel para valer uma conta fixa todo mês?",
+  "would_change_my_mind": "Uma casa que largou o papel me mostrar quanto a mais vendeu por causa disso.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 90,
+  "price_too_expensive": 160
+}

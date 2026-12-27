@@ -1,0 +1,16 @@
+{
+  "id": "P028",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "need",
+  "reason": "Como é grátis e sem cartão, eu montaria um para ver como fica. Mas na pousada pouca gente voltaria dentro do mês, eu já conheço quem volta, e acabaria não assinando.",
+  "objection": "Não sei se essa empresa vai existir daqui a um ano, e meu hóspede demora esse tempo para voltar.",
+  "would_change_my_mind": "Ver que outras pousadas tiveram mais reserva direta de hóspede antigo por causa do cartão.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 90,
+  "price_too_expensive": 150
+}

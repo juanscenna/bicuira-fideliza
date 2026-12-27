@@ -1,0 +1,16 @@
+{
+  "id": "P033",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Hóspede meu volta uma vez por ano, quando volta, e eu já conheço pelo nome e chamo no WhatsApp. Cartão de selo faz sentido pra café, não pra minha pousada.",
+  "objection": "Selo por visita não combina com quem se hospeda uma vez por ano, e ainda deixaria os dados dos hóspedes com uma empresa que não conheço.",
+  "would_change_my_mind": "Mostrar com números que hóspede de pousada volta a reservar direto por causa do cartão.",
+  "price_too_cheap": 30,
+  "price_cheap": 60,
+  "price_expensive": 150,
+  "price_too_expensive": 250
+}

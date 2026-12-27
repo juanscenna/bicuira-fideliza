@@ -1,0 +1,16 @@
+{
+  "id": "P014",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Eu mesmo monto, vejo pronto na tela e testo sem pôr cartão de crédito, então faço numa tarde parada. Cliente de café vem toda semana, e por R$ 49,90 eu mantenho se o pessoal aderir.",
+  "objection": "Se o cliente vai parar pra pôr nome e celular só por causa de um café.",
+  "would_change_my_mind": "Se no mês grátis quase ninguém se cadastrar, eu cancelo.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 70,
+  "price_too_expensive": 110
+}

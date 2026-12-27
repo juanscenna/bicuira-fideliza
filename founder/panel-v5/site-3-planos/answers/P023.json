@@ -1,0 +1,16 @@
+{
+  "id": "P023",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "Já paguei sistema que ficou parado e só fui perceber meses depois. O preço é fixo, isso é bom, mas ninguém me mostrou quanto isso devolve no caixa.",
+  "objection": "Virar mais uma mensalidade que a equipe para de usar no segundo mês.",
+  "would_change_my_mind": "Ver os números de um restaurante parecido com o meu, com quanto voltou por mês depois de usar.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 110,
+  "price_too_expensive": 180
+}
