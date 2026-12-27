@@ -1,0 +1,16 @@
+{
+  "id": "P024",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cliente quer comer e ir embora, não dar nome e celular para mais um cadastro. Já paguei sistema que ninguém usou e vejo esse indo pelo mesmo caminho.",
+  "objection": "E se quase ninguém se cadastrar e eu ficar pagando à toa?",
+  "would_change_my_mind": "Ver um restaurante parecido com o meu onde a maioria dos clientes se cadastrou mesmo.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 70,
+  "price_too_expensive": 120
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P007",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "O carimbo no papel meu funcionário faz sem pensar e o cliente entende. No digital ele ia ter que abrir o celular e registrar, e eu ia passar o dia cobrando isso dele.",
+  "objection": "Meu funcionário não vai lembrar de registrar a visita e eu vou ficar com dois cartões rodando ao mesmo tempo.",
+  "would_change_my_mind": "Ver na prática, no balcão de outra padaria, que é tão rápido quanto carimbar.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 90
+}

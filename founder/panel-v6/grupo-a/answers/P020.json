@@ -1,0 +1,16 @@
+{
+  "id": "P020",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "Eu mexo por curiosidade no mês grátis, porque é fácil e não pede cartão. Mas café pequeno passa de 150 clientes rápido no verão, e R$ 99,90 por mês não cabe no que eu tiro; aí vou procurar um grátis.",
+  "objection": "Se existe aplicativo grátis para isso, por que pagar todo mês, ainda mais no inverno?",
+  "would_change_my_mind": "O plano de R$ 49,90 aguentar o movimento do verão sem me empurrar para o mais caro.",
+  "price_too_cheap": 10,
+  "price_cheap": 30,
+  "price_expensive": 55,
+  "price_too_expensive": 85
+}

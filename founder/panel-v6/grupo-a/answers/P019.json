@@ -1,0 +1,16 @@
+{
+  "id": "P019",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "O trabalho do Juan eu já vi e não é desconfiança. É que turista não volta, e o cliente da cidade eu atendo no balcão e sei o nome; com o que eu tiro, qualquer mensalidade precisa fazer falta.",
+  "objection": "O turista vai embora e o morador já volta sem cartão; o que eu ganho com isso?",
+  "would_change_my_mind": "Um caso de casa daqui mostrando que o morador passou a vir mais vezes no inverno.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 55,
+  "price_too_expensive": 85
+}

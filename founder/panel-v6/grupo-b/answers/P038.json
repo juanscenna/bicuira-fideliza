@@ -1,0 +1,16 @@
+{
+  "id": "P038",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Dá para montar sozinha e testar um mês sem pôr cartão de crédito, então eu testo. Meu papel funciona, mas o cliente perde; se a freguesia aderir, R$ 49,90 por mês eu pago.",
+  "objection": "Se os clientes mais velhos vão querer usar a câmera ou vão continuar pedindo o de papel.",
+  "would_change_my_mind": "Se no mês grátis pouca gente se cadastrar ou o caixa travar, eu volto para o papel.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 80,
+  "price_too_expensive": 120
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P006",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "De graça a gente testa, depois de eu tirar as dúvidas no WhatsApp e falar com meu marido. Mas em um mês não dá para provar que se paga, e tirando oito mil a gente corta primeiro a mensalidade que não mostra resultado.",
+  "objection": "Mais uma mensalidade todo mês sem eu saber se trouxe cliente ou se ele viria de qualquer jeito.",
+  "would_change_my_mind": "Um período de teste maior, que desse tempo de ver se o cliente voltou mais vezes.",
+  "price_too_cheap": 10,
+  "price_cheap": 30,
+  "price_expensive": 50,
+  "price_too_expensive": 90
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P040",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Eu ia comparar com os grátis, mas esse eu monto e vejo pronto na hora, sem baixar aplicativo. Se rodar bem no mês de teste, R$ 49,90 é pouco para não ter que refazer tudo em outro lugar, e posso pausar no inverno.",
+  "objection": "O limite de 300 clientes ativos: se encher, vou ter que dobrar o valor para R$ 99,90.",
+  "would_change_my_mind": "Achar um app grátis tão simples quanto esse, com a minha logo e sem propaganda.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 80,
+  "price_too_expensive": 130
+}

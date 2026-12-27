@@ -1,0 +1,16 @@
+{
+  "id": "P016",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "Grátis até existe, mas aqui eu monto rápido, fica com a minha logo e sei quem é a pessoa por trás, já vi o Juan fazer site na região. Testo e, se o pessoal do caixa pegar o jeito, fico no de R$ 49,90.",
+  "objection": "O que isso faz que um aplicativo grátis não faz? As mensagens para o cliente, que eu mais queria, só vêm no plano de cem.",
+  "would_change_my_mind": "Achar um grátis em português, tão simples quanto esse e com a minha marca.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 85,
+  "price_too_expensive": 140
+}

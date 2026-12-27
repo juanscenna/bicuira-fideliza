@@ -1,0 +1,16 @@
+{
+  "id": "P031",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Meu sistema de caixa já tem fidelidade, e nem ela eu uso direito. Não vou abrir outra tela ao lado do caixa com fila de gente querendo pão.",
+  "objection": "Não integra com o meu sistema: é um passo a mais em cada venda na hora do movimento.",
+  "would_change_my_mind": "Registrar o ponto sozinho quando eu fecho a venda no sistema que já tenho.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

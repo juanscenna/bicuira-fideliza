@@ -1,0 +1,16 @@
+{
+  "id": "P030",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "trust",
+  "reason": "Gostei de ser valor fixo e de poder exportar a lista, então perguntaria no WhatsApp quem são vocês e faria o teste. Mas já paguei sistema encostado, e sem ver resultado claro em um mês eu não começo a pagar a uma empresa que nunca ouvi falar.",
+  "objection": "Só vi uma pousada usando; e se a empresa fechar e meus clientes perderem os pontos?",
+  "would_change_my_mind": "Conversar com dois ou três restaurantes que usam há mais de um ano.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 110,
+  "price_too_expensive": 200
+}

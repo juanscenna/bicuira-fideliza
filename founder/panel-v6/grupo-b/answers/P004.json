@@ -1,0 +1,16 @@
+{
+  "id": "P004",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "price",
+  "reason": "São cinquenta reais, sem taxa por fora, e no inverno eu pauso e não pago. Já vi o Juan fazer o site de outra casa daqui, então testo e fico no mais simples se não travar a fila.",
+  "objection": "Quanto tempo vou perder no caixa com isso no verão, com fila na porta.",
+  "would_change_my_mind": "Se no mês grátis o registro atrasasse a fila, eu largava.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 70,
+  "price_too_expensive": 110
+}

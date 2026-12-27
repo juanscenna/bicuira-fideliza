@@ -1,0 +1,16 @@
+{
+  "id": "P023",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Antes de levar isso para o meu sócio eu ia procurar uma opção grátis, e ele ia perguntar a mesma coisa. Não vi no site o que esse faz que um gratuito não faz.",
+  "objection": "Pagar todo mês por algo que talvez exista de graça.",
+  "would_change_my_mind": "Uma comparação clara mostrando o que os aplicativos grátis não entregam.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 100,
+  "price_too_expensive": 160
+}

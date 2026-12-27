@@ -1,0 +1,16 @@
+{
+  "id": "P029",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Dá para montar sozinho e testar um mês sem pôr cartão, então eu testo. Padaria tem freguês que volta toda semana, e por cinquenta reais fixos eu mantenho no mensal, exportando a lista de vez em quando.",
+  "objection": "Empresa que eu não conheço: se sumir, o cartão dos clientes para de funcionar mesmo eu tendo a lista.",
+  "would_change_my_mind": "Descobrir no teste que registrar a visita atrasa a fila, ou que passo logo dos 300 clientes.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 90,
+  "price_too_expensive": 150
+}

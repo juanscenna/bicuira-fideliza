@@ -1,0 +1,16 @@
+{
+  "id": "P002",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Eu testaria porque é de graça e não pede cartão, mas conheço quase todo cliente pelo nome. Quando saio do balcão ninguém registra, e no fim do mês eu não veria motivo para pagar.",
+  "objection": "Quando eu não estou no caixa, o funcionário esquece de registrar e o cliente reclama.",
+  "would_change_my_mind": "O cliente conseguir registrar a visita sem depender do meu funcionário lembrar.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

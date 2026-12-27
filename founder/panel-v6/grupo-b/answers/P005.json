@@ -1,0 +1,16 @@
+{
+  "id": "P005",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Sou eu que fico no caixa e em noite cheia não tenho mão para mais uma tela, ainda mais separada do meu sistema. Cliente da casa eu conheço pelo nome e agrado do meu jeito.",
+  "objection": "Cada segundo a mais no caixa em noite cheia vira fila e mesa esperando.",
+  "would_change_my_mind": "A visita ser registrada sozinha quando eu fecho a conta, sem mais um passo.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 90,
+  "price_too_expensive": 150
+}

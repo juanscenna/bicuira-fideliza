@@ -1,0 +1,16 @@
+{
+  "id": "P004",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "timing",
+  "reason": "Já vi o trabalho do Juan, então perguntaria no WhatsApp e testaria o mês grátis. Mas com fila no verão eu ia largar o registro, e no inverno, com a casa vazia, corto toda mensalidade que dá.",
+  "objection": "O tempo que cada registro toma no caixa quando a casa está cheia.",
+  "would_change_my_mind": "Poder pausar a mensalidade nos meses de inverno.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 60,
+  "price_too_expensive": 90
+}

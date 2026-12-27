@@ -1,0 +1,16 @@
+{
+  "id": "P032",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "habit",
+  "reason": "Gostei de ser valor fixo e de não pedir cartão, então eu testaria. Mas na correria o garçom esquece de registrar, e eu já paguei sistema que ficou parado; não pago outro.",
+  "objection": "Se depende do funcionário lembrar, em duas semanas ninguém registra mais.",
+  "would_change_my_mind": "Ver no mês grátis a equipe registrando todo dia sem eu precisar cobrar.",
+  "price_too_cheap": 25,
+  "price_cheap": 50,
+  "price_expensive": 120,
+  "price_too_expensive": 200
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P012",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "Eu mesma monto, testo um mês sem dar cartão e vejo se a equipe usa. Por cinquenta reais, e podendo pausar no inverno, eu deixo rodando no plano menor.",
+  "objection": "Se a empresa sumir, a lista exportada me salva os contatos, mas os selos que o cliente já juntou como ficam?",
+  "would_change_my_mind": "Se no mês de teste os clientes não quisessem se cadastrar ou o caixa travasse por causa disso, eu parava.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 95,
+  "price_too_expensive": 160
+}

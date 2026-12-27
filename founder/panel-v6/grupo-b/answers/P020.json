@@ -1,0 +1,16 @@
+{
+  "id": "P020",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "Gosto de mexer nessas coisas e no café o selo até combina, então eu monto e testo. Mas tirando nove mil por mês, antes de pagar eu vou procurar um grátis e me viro com ele.",
+  "objection": "Existe opção grátis, e a parte que me interessaria, mandar mensagem para quem sumiu, custa R$ 99,90.",
+  "would_change_my_mind": "Um plano grátis ou bem barato para poucos clientes, que eu só pagasse quando crescesse.",
+  "price_too_cheap": 8,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 80
+}

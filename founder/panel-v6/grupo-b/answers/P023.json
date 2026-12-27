@@ -1,0 +1,16 @@
+{
+  "id": "P023",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "Antes de criar qualquer coisa eu ia procurar um aplicativo grátis que faça o mesmo e conversar com meu sócio. O básico é só cartão de selos, e o que me interessa, chamar o cliente de volta, já custa cem reais.",
+  "objection": "Por que pagar todo mês se deve existir opção grátis parecida?",
+  "would_change_my_mind": "Uma comparação clara mostrando o que ele faz que as opções grátis não fazem, para eu levar ao meu sócio.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 90,
+  "price_too_expensive": 150
+}

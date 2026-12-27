@@ -1,0 +1,16 @@
+{
+  "id": "P040",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "Eu criaria o cartão por curiosidade, já que não pede cartão de crédito. Mas passo de 150 clientes fácil, e R$ 99,90 por mês eu só pagaria depois de procurar algo grátis ou mais barato, e provavelmente ficaria por aí.",
+  "objection": "O que ele faz que um aplicativo grátis não faz?",
+  "would_change_my_mind": "O plano de R$ 49,90 aceitar uns 400 clientes ativos.",
+  "price_too_cheap": 10,
+  "price_cheap": 30,
+  "price_expensive": 75,
+  "price_too_expensive": 120
+}

@@ -1,0 +1,22 @@
+
+## grupo-a (proposta v5)
+todos 40 teste 12 compra 6
+região 20 teste 7 compra 4
+fora 20 teste 5 compra 2
+planos Counter({'basico': 3, 'profissional': 3}) Counter({'mensal': 6}) não: Counter({'habit': 11, 'need': 11, 'convenience': 4, 'price': 4, 'timing': 2, 'trust': 2}) contato Counter({'nenhum': 32, 'whatsapp': 8})
+receita/mês 449.4 média 74.9
+{'Café ou padaria': (2, 7, 18), 'Restaurante ou bar': (4, 5, 22)}
+{'Quem já usa cartão de papel': (0, 0, 6), 'Dono que atende no balcão': (1, 3, 8), 'Que decide com sócio ou família': (0, 0, 4), 'Sazonal': (0, 1, 4), 'Desconfiado de taxa': (1, 2, 8), 'Que já tem sistema de caixa': (0, 0, 4), 'Curioso com tecnologia': (4, 6, 6)}
+compra sem teste: []
+
+## grupo-b (proposta v6)
+todos 40 teste 15 compra 6
+região 20 teste 9 compra 3
+fora 20 teste 6 compra 3
+planos Counter({'basico': 6}) Counter({'mensal': 6}) não: Counter({'habit': 12, 'need': 11, 'price': 5, 'trust': 3, 'convenience': 3}) contato Counter({'nenhum': 31, 'whatsapp': 9})
+receita/mês 299.4 média 49.9
+{'Café ou padaria': (4, 8, 18), 'Restaurante ou bar': (2, 7, 22)}
+{'Quem já usa cartão de papel': (0, 0, 6), 'Dono que atende no balcão': (0, 2, 8), 'Que decide com sócio ou família': (0, 1, 4), 'Sazonal': (1, 3, 4), 'Desconfiado de taxa': (0, 3, 8), 'Que já tem sistema de caixa': (0, 0, 4), 'Curioso com tecnologia': (5, 6, 6)}
+compra sem teste: []
+
+mudaram: [('P004', 'Sazonal', False, True), ('P005', 'Dono que atende no balcão', True, False), ('P013', 'Desconfiado de taxa', True, False), ('P040', 'Curioso com tecnologia', False, True)]

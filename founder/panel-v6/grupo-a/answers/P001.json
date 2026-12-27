@@ -1,0 +1,16 @@
+{
+  "id": "P001",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Meu cartão de carimbo já resolve para o pessoal daqui e custa quase nada. O turista toma dois cafés e vai embora, não vou pagar todo mês por isso.",
+  "objection": "O turista não volta, e quem volta já usa o cartão de papel.",
+  "would_change_my_mind": "Ver um café daqui, com movimento parecido, mostrar que trouxe mais gente de volta do que o papel.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 80
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P011",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Quem é daqui eu conheço pelo nome e já agrado do meu jeito. O turista come, vai embora e não volta por causa de um selo no celular.",
+  "objection": "O grosso do meu movimento é turista que não volta; não vejo para quem serviria o cartão.",
+  "would_change_my_mind": "Um dono de restaurante aqui do Rosa, não pousada, me mostrar no caixa dele que morador voltou mais por causa do cartão.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

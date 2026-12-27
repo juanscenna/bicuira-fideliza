@@ -1,0 +1,16 @@
+{
+  "id": "P018",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "timing",
+  "reason": "No verão a casa enche sozinha e não tenho tempo de ensinar equipe a mexer nisso; no inverno, corto toda mensalidade que posso. Se um dia eu quiser cartão, procuro primeiro um grátis.",
+  "objection": "Vou pagar no inverno, com a casa quase vazia, por algo que deve ter de graça por aí.",
+  "would_change_my_mind": "Poder pausar a mensalidade nos meses de baixa sem perder o cartão dos clientes.",
+  "price_too_cheap": 10,
+  "price_cheap": 30,
+  "price_expensive": 65,
+  "price_too_expensive": 100
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P038",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "nenhum",
+  "reason_code": "convenience",
+  "reason": "Consigo montar sozinha, ver pronto e testar sem cartão, e padaria tem freguês que volta toda semana. Se o pessoal aderir no mês grátis, troco o papel e fico no de R$ 49,90, mês a mês.",
+  "objection": "O limite de 150 clientes ativos pode estourar logo numa padaria, e aí a conta dobra para R$ 99,90.",
+  "would_change_my_mind": "Se no mês grátis os fregueses continuarem pedindo o cartão de papel, eu cancelo.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 80,
+  "price_too_expensive": 130
+}

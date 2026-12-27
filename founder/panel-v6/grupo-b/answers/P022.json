@@ -1,0 +1,16 @@
+{
+  "id": "P022",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "habit",
+  "reason": "Na correria a equipe mal dá conta da comanda, imagina lembrar de registrar visita. Eu mandaria o link para o meu sócio, perguntaria uma coisa no WhatsApp e o assunto ia morrer ali.",
+  "objection": "Quem vai garantir que o garçom registra a visita com a casa cheia?",
+  "would_change_my_mind": "O próprio cliente conseguir registrar a visita sem depender do garçom.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 120,
+  "price_too_expensive": 200
+}

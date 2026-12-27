@@ -1,0 +1,16 @@
+{
+  "id": "P016",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "profissional",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "convenience",
+  "reason": "Vou testar porque não pede cartão de crédito e eu mesma monto. Se a equipe usar no caixa, pago pelas mensagens para quem sumiu, que hoje eu teria que fazer uma a uma no WhatsApp.",
+  "objection": "Tem aplicativo grátis que faz algo parecido; o que este faz a mais para valer R$ 99,90?",
+  "would_change_my_mind": "Achar um grátis que também mande mensagem para o cliente sumido e tenha alguém daqui para me atender.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 120,
+  "price_too_expensive": 180
+}

@@ -1,0 +1,16 @@
+{
+  "id": "P019",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Eu estou no caixa o dia todo e sei quem é cliente da casa. O resto é turista de passagem, e com o que eu tiro não vou abrir mais uma conta para isso.",
+  "objection": "Turista não volta para completar cartão, e no inverno já estou cortando hora de funcionário.",
+  "would_change_my_mind": "Ter bastante morador vindo toda semana e ver que ele escolhe o vizinho por causa de prêmio.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 50,
+  "price_too_expensive": 75
+}

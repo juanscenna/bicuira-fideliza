@@ -1,0 +1,16 @@
+{
+  "id": "P033",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "A maior parte do meu movimento é gente de passagem, que janta uma vez e vai embora. Não vou assumir mensalidade fixa que continua vindo no mês em que a casa está vazia.",
+  "objection": "Será que se paga nos meses fracos, com pouca gente voltando?",
+  "would_change_my_mind": "Poder pausar a mensalidade na baixa temporada sem perder os clientes cadastrados.",
+  "price_too_cheap": 15,
+  "price_cheap": 35,
+  "price_expensive": 80,
+  "price_too_expensive": 130
+}

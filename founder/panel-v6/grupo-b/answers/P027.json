@@ -1,0 +1,16 @@
+{
+  "id": "P027",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "No verão a casa enche sem cartão, e esse pessoal vai embora e não volta. A pausa é boa, mas no inverno, quando eu precisaria de cliente, não acredito que selo traga gente.",
+  "objection": "Para que cartão de fidelidade se quem enche a casa é gente de passagem?",
+  "would_change_my_mind": "Prova de que traz o morador da cidade para a mesa no inverno.",
+  "price_too_cheap": 20,
+  "price_cheap": 50,
+  "price_expensive": 110,
+  "price_too_expensive": 180
+}

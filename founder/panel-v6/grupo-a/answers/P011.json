@@ -1,0 +1,16 @@
+{
+  "id": "P011",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "need",
+  "reason": "Quem enche minha casa é turista, e turista vai embora. O pessoal daqui eu conheço pelo nome e, quando quero agradar, dou um café ou uma sobremesa sem precisar de cartão.",
+  "objection": "Para que cartão se o turista não volta e o morador eu já conheço?",
+  "would_change_my_mind": "Ver uma casa aqui do Rosa, com o mesmo tipo de público, mostrando que gente voltou por causa do cartão.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 70,
+  "price_too_expensive": 110
+}

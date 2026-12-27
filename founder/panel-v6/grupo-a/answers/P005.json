@@ -1,0 +1,16 @@
+{
+  "id": "P005",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "nenhum",
+  "reason_code": "value",
+  "reason": "Eu mesmo fico no caixa, então testo sem depender de ninguém. Se levar poucos segundos mesmo, R$ 49,90 é menos que um jantar aqui e ajuda a segurar o morador no inverno.",
+  "objection": "Se travar a fila do caixa numa noite cheia, eu paro de usar.",
+  "would_change_my_mind": "Se no mês de teste o registro atrasar o caixa, eu cancelo.",
+  "price_too_cheap": 20,
+  "price_cheap": 45,
+  "price_expensive": 100,
+  "price_too_expensive": 160
+}

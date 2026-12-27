@@ -1,0 +1,16 @@
+{
+  "id": "P008",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "trust",
+  "reason": "Já paguei sistema que ficou parado e não quero repetir. O mês grátis não me custa dinheiro, mas custa trabalho, e acho que meu cliente não vai querer dar o celular para ganhar um café.",
+  "objection": "Pagar mais uma mensalidade de uma coisa que nem eu nem o cliente vamos usar.",
+  "would_change_my_mind": "Pagar só nos meses em que os clientes usarem de verdade.",
+  "price_too_cheap": 20,
+  "price_cheap": 35,
+  "price_expensive": 70,
+  "price_too_expensive": 110
+}

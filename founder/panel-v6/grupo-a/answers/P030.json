@@ -1,0 +1,16 @@
+{
+  "id": "P030",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "trust",
+  "reason": "Gostei de ser valor fixo e sem taxa, mas não conheço a empresa e só vi uma pousada usando. Já paguei sistema que ficou encostado, então mandava uma pergunta no WhatsApp e deixava para depois.",
+  "objection": "Se a empresa sumir, o cartão para de funcionar e eu é que fico devendo prêmio ao cliente.",
+  "would_change_my_mind": "Conversar com donos de restaurante que já usam há um bom tempo.",
+  "price_too_cheap": 30,
+  "price_cheap": 60,
+  "price_expensive": 120,
+  "price_too_expensive": 200
+}

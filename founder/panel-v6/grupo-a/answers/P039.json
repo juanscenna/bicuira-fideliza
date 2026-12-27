@@ -1,0 +1,16 @@
+{
+  "id": "P039",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "price",
+  "reason": "No inverno eu corto hora de funcionário, não vou criar conta nova todo mês. O cartão de carimbo já atende os moradores que voltam, e turista não junta selo.",
+  "objection": "Mais uma mensalidade que vem igual com a casa vazia.",
+  "would_change_my_mind": "Pagar só nos meses de temporada.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 60,
+  "price_too_expensive": 100
+}

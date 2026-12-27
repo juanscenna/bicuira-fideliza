@@ -1,0 +1,16 @@
+{
+  "id": "P013",
+  "starts_trial": true,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "whatsapp",
+  "reason_code": "habit",
+  "reason": "Já vi o trabalho do Juan e o mês é grátis, então eu testo. Mas já paguei sistema que ficou encostado, e quando a casa enche ninguém vai lembrar de registrar visita; no fechamento do mês eu corto.",
+  "objection": "Virar mais uma mensalidade que a equipe não usa, e ainda depender de uma empresa pequena para guardar meus clientes.",
+  "would_change_my_mind": "Ver no fim do teste, com número da minha própria casa, que gente cadastrada voltou o suficiente para cobrir a mensalidade.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 80,
+  "price_too_expensive": 130
+}

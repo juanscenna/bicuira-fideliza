@@ -1,0 +1,16 @@
+{
+  "id": "P009",
+  "starts_trial": false,
+  "buys": false,
+  "plan": null,
+  "billing": null,
+  "contact_first": "nenhum",
+  "reason_code": "habit",
+  "reason": "Gostei de não ter taxa por venda, mas já paguei mensalidade de sistema que ninguém usava. Com menos gente na equipe no inverno, registrar visita é a primeira coisa que vão esquecer.",
+  "objection": "O funcionário não registra e eu fico pagando por um sistema parado.",
+  "would_change_my_mind": "Ver funcionando algumas semanas numa padaria onde quem registra é o funcionário, não o dono.",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 55,
+  "price_too_expensive": 85
+}

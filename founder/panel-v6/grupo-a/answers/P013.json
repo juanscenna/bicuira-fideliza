@@ -1,0 +1,16 @@
+{
+  "id": "P013",
+  "starts_trial": true,
+  "buys": true,
+  "plan": "basico",
+  "billing": "mensal",
+  "contact_first": "whatsapp",
+  "reason_code": "trust",
+  "reason": "É valor fixo, sem porcentagem e sem multa, e eu já vi o Juan trabalhar para outra casa daqui, então sei com quem reclamar. Começo no mais barato e, se ficar parado como o outro sistema, corto.",
+  "objection": "Já paguei sistema que não usei. E se a Bicuíra sumir, quem me garante os dados?",
+  "would_change_my_mind": "Se no fim do mês grátis pouca gente tiver usado o cartão, não pago.",
+  "price_too_cheap": 15,
+  "price_cheap": 40,
+  "price_expensive": 90,
+  "price_too_expensive": 140
+}
