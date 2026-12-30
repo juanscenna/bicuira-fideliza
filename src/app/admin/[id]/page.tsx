@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { BarChart3, ChevronLeft, Download, ExternalLink, Palette } from "lucide-react";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
+import { formatarDia } from "@/lib/dominio/datas";
+import { NOME_PLANO, planoAtual, type PlanoSaas } from "@/temas/editavel/visual";
 import { temaDo } from "@/temas/config";
 import { anonimizarCliente, atualizarGoogleWalletAgora, criarLoginDono, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
 import { FormEstabelecimento } from "@/components/admin/FormEstabelecimento";
@@ -27,7 +29,7 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
     supabase.rpc("selos_por_mes", { p_estab: id, p_meses: 12 }),
     supabase.rpc("consumo_por_mes", { p_estab: id, p_meses: 12 }),
   ]);
-  const inicial = { ...estab, id: undefined, logo_path: undefined };
+  const inicial = { ...estab, id: undefined, logo_path: undefined, plano: undefined, teste_ate: undefined };
   const urlPublica = `${SITE_URL}/${estab.slug}`;
 
   return (
@@ -56,6 +58,12 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
         <p className="text-sm text-carvao/80">
           Modelo: <strong>{estab.modelo === "pontos" ? "pontos" : "selos"}</strong> · Design da página e do cartão: <strong>{temaDo(estab.slug) === "basico" ? "editor do cartão" : temaDo(estab.slug)}</strong>
         </p>
+        {estab.plano ? (
+          <p className="text-sm text-carvao/80">
+            Plano: <strong>{NOME_PLANO[planoAtual(estab)!]}</strong>
+            {estab.teste_ate && Date.parse(estab.teste_ate) > new Date().getTime() ? ` em teste até ${formatarDia(estab.teste_ate)}; depois, ${NOME_PLANO[estab.plano as PlanoSaas]}` : ""}
+          </p>
+        ) : null}
         {criado ? (
           <p role="status" className="rounded-xl bg-lima px-4 py-3 font-medium">
             Estabelecimento criado. Agora crie o login do dono e baixe o QR Code.
@@ -63,7 +71,7 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
         ) : null}
       </div>
 
-      {estab.modelo === "pontos" ? (
+      {estab.plano ? null : estab.modelo === "pontos" ? (
         <ConsumoDados
           meses={(consumo.data ?? []) as ConsumoMes[]}
           percentual={estab.percentual_consumo}

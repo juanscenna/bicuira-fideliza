@@ -47,7 +47,7 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
     alcanceAvisos(estabelecimento.id),
     supabase.from("planos").select("tipo").eq("ativo", true),
     pontos ? supabase.rpc("consumo_por_mes", { p_estab: estabelecimento.id, p_meses: 6 }) : null,
-    pontos ? supabase.from("estabelecimentos").select("percentual_consumo").eq("id", estabelecimento.id).maybeSingle() : null,
+    supabase.from("estabelecimentos").select("percentual_consumo, plano").eq("id", estabelecimento.id).maybeSingle(),
     supabase.rpc("selos_por_mes", { p_estab: estabelecimento.id, p_meses: 6 }),
     consultaSelos,
     ...([null, "morador", "turista"] as const).map((plano) =>
@@ -178,10 +178,11 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
         </p>
       </section>
 
-      {pontos ? (
+      {/* base da cobrança antiga: quem tem plano paga valor fixo */}
+      {config.data?.plano ? null : pontos ? (
         <ConsumoDados
           meses={(consumo?.data ?? []) as ConsumoMes[]}
-          percentual={Number(config?.data?.percentual_consumo ?? 1.5)}
+          percentual={Number(config.data?.percentual_consumo ?? 1.5)}
           explicacao={t("Soma dos valores registrados nas visitas dos clientes do cartão no mês, sem as removidas.")}
         />
       ) : (

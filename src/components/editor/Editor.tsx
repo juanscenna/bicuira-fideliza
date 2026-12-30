@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Check, ImagePlus, Loader2, Lock, MessageCircle, Trash2, Undo2 } from "lucide-react";
+import { ArrowLeft, Check, Download, ImagePlus, Loader2, Lock, MessageCircle, Trash2, Undo2 } from "lucide-react";
 import { enviarImagem, publicarCartao, salvarRascunho, type TipoImagem } from "@/app/painel/cartao/acoes";
 import { Botao, classesBotao } from "@/components/ui/Botao";
 import { linkWhatsApp } from "@/components/vendas/conteudo";
@@ -262,9 +262,19 @@ export function Editor({ inicial, publicado, plano: planoDaCasa, baseLogos, ende
                 </div>
               ) : null}
               {noAr.visual ? (
-                <a href={enderecoPagina} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center self-start font-semibold text-restinga underline underline-offset-4">
-                  Ver a página dos clientes
-                </a>
+                <div className="flex flex-col gap-3 rounded-2xl bg-white p-4">
+                  <h3 className="font-semibold text-restinga">Mostre aos clientes</h3>
+                  <p>Imprima o QR Code e deixe no balcão ou nas mesas.</p>
+                  <a href={`/admin/${casa.id}/qr/pdf`} download className={classesBotao(mudou ? "secundario" : "principal")}>
+                    <Download aria-hidden className="size-5" /> Folha para imprimir
+                  </a>
+                  <a href={`/admin/${casa.id}/qr/png`} download className={classesBotao("secundario")}>
+                    <Download aria-hidden className="size-5" /> Só o QR Code
+                  </a>
+                  <a href={enderecoPagina} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center self-start font-semibold text-restinga underline underline-offset-4">
+                    Ver a página dos clientes
+                  </a>
+                </div>
               ) : null}
             </section>
           ) : null}

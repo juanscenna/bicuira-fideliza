@@ -53,8 +53,8 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 ## 5. O que falta construir
 
 1. ~~Editor do cartão no painel do dono (visual, prêmios e regras)~~: construído, falta publicar. Ver `docs/EDITOR-CARTAO.md`.
-2. Autocadastro e "esqueci a senha".
-3. Limites e troca de plano; exportação pelo dono.
+2. ~~Autocadastro e "esqueci a senha"~~: construído, falta publicar e ligar o e-mail. Ver `docs/AUTOCADASTRO.md`.
+3. Limites e troca de plano; exportação pelo dono; conta do dono (mudar nome e contato da casa, ligar pousadas, apagar a conta). O teste de 30 dias já começa no cadastro (`teste_ate`), mas **falta tratar o que acontece quando ele acaba**: hoje só o editor passa a bloquear, o que já foi publicado continua.
 4. Cobrança automática (Pix e cartão).
 5. Apple e Google Wallet funcionando para todos, antes de abrir as vendas.
 6. Página de ajuda (é o único suporte do Grátis).

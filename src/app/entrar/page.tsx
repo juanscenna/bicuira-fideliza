@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { inicioDoPerfil, obterSessao } from "@/lib/auth";
+import { inicioDoPerfil, obterSessao, usuarioLogado } from "@/lib/auth";
+import { cadastroAberto, emailAtivo } from "@/lib/email";
+import { LINK_CONTA, TelaConta } from "@/components/conta/Tela";
 import { FormLogin } from "./FormLogin";
 import { sair } from "./acoes";
 import { linkWhatsApp } from "@/components/vendas/conteudo";
@@ -38,30 +39,24 @@ export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
     );
   }
   if (sessao) redirect(inicioDoPerfil(sessao));
+  if (cadastroAberto() && (await usuarioLogado())) redirect("/comecar/casa");
 
   const volta = typeof params.volta === "string" ? params.volta : undefined;
   const erro = typeof params.erro === "string" ? AVISOS[params.erro] : undefined;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-8 px-5 py-10">
-      <div className="flex flex-col items-start gap-6">
-        <Link href="/" className="inline-flex min-h-11 items-center">
-          <Image src="/bicuira/logo-digital.png" alt="Bicuíra Digital: página inicial do Fideliza" width={1914} height={462} priority className="h-10 w-auto" />
-        </Link>
-        <div>
-          <h1 className="font-display text-4xl leading-tight text-restinga">Entrar no painel</h1>
-          <p>O seu programa de fidelidade no Bicuíra Fideliza.</p>
-        </div>
-      </div>
+    <TelaConta titulo="Entrar no painel" texto="O seu programa de fidelidade no Bicuíra Fideliza.">
       <FormLogin volta={volta} avisoInicial={erro} />
-      <a
-        href={linkWhatsApp("Olá! Esqueci a senha do painel do Bicuíra Fideliza.")}
-        target="_blank"
-        rel="noopener"
-        className="inline-flex min-h-11 items-center self-start font-semibold text-restinga underline underline-offset-4"
-      >
-        Esqueci a senha (abre o WhatsApp)
-      </a>
-    </main>
+      <div className="flex flex-col items-start gap-1">
+        {emailAtivo() ? (
+          <Link href="/entrar/esqueci" className={LINK_CONTA}>Esqueci a senha</Link>
+        ) : (
+          <a href={linkWhatsApp("Olá! Esqueci a senha do painel do Bicuíra Fideliza.")} target="_blank" rel="noopener" className={LINK_CONTA}>
+            Esqueci a senha (abre o WhatsApp)
+          </a>
+        )}
+        {cadastroAberto() ? <Link href="/comecar" className={LINK_CONTA}>Criar conta</Link> : null}
+      </div>
+    </TelaConta>
   );
 }

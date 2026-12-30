@@ -13,7 +13,7 @@ import {
 } from "@/lib/dominio/regras";
 import { atualizarCartoesDaCasa } from "@/lib/wallet";
 import { temaDo } from "@/temas/config";
-import { bloqueios, lerVisual, type PlanoSaas } from "@/temas/editavel/visual";
+import { bloqueios, lerVisual, planoAtual } from "@/temas/editavel/visual";
 
 export type Resultado = { ok: true } | { ok: false; erro: string };
 export type TipoImagem = "logo" | "selo" | "foto";
@@ -63,13 +63,13 @@ export async function publicarCartao(casaId: string, visual: unknown, regras: un
   const admin = supabaseAdmin();
   const { data, error: erroLeitura } = await admin
     .from("estabelecimentos")
-    .select(`plano, visual, ${CAMPOS_REGRAS}`)
+    .select(`plano, teste_ate, visual, ${CAMPOS_REGRAS}`)
     .eq("id", id)
     .single();
   if (erroLeitura) return { ok: false, erro: FALHA };
-  const antes = data as unknown as LinhaRegras & { plano: PlanoSaas | null; visual: unknown };
+  const antes = data as unknown as LinhaRegras & { plano: string | null; teste_ate: string | null; visual: unknown };
   // o cadeado da tela é só aviso: quem decide é o servidor
-  const plano = bicuira ? null : antes.plano;
+  const plano = bicuira ? null : planoAtual(antes);
   const fora = [...bloqueios(v, plano), ...bloqueiosRegras(r, plano)];
   if (fora.length) return { ok: false, erro: `Para publicar ${fora[0].oque}, é preciso o plano ${planoNecessario(fora)}.` };
 

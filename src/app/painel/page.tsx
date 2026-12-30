@@ -5,7 +5,9 @@ import { termosDo, traduzir } from "@/temas/vocabulario";
 import { temaDo } from "@/temas/config";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
-import { inicioDoDia } from "@/lib/dominio/datas";
+import { formatarDia, inicioDoDia } from "@/lib/dominio/datas";
+import { classesBotao } from "@/components/ui/Botao";
+import { planoAtual } from "@/temas/editavel/visual";
 import { BuscaCodigo } from "@/components/painel/BuscaCodigo";
 
 export default async function PainelInicio() {
@@ -16,7 +18,7 @@ export default async function PainelInicio() {
   const pontos = estabelecimento.modelo === "pontos";
 
   // O RLS limita tudo ao estabelecimento do login.
-  const [visitas, carimbos, resgates, novos, disponiveis] = await Promise.all([
+  const [visitas, carimbos, resgates, novos, disponiveis, conta, total] = await Promise.all([
     supabase.from("visitas").select("valor_centavos").gte("criado_em", hoje).is("desfeita_em", null),
     pontos
       ? supabase.from("eventos_saldo").select("delta").gte("criado_em", hoje).in("tipo", ["visita", "manual", "ajuste_edicao"])
@@ -24,16 +26,24 @@ export default async function PainelInicio() {
     supabase.from(pontos ? "eventos_saldo" : "eventos_carimbo").select("id", { count: "exact", head: true }).gte("criado_em", hoje).eq("tipo", "resgate"),
     supabase.from("clientes").select("id", { count: "exact", head: true }).gte("criado_em", hoje),
     supabase.from("clientes_resumo").select("id", { count: "exact", head: true }).eq("recompensa_disponivel", true),
+    supabase.from("estabelecimentos").select("plano, teste_ate, visual").eq("id", estabelecimento.id).maybeSingle(),
+    supabase.from("clientes").select("id", { count: "exact", head: true }),
   ]);
 
   const totalVisitas = visitas.data?.length ?? 0;
   const gasto = (visitas.data ?? []).reduce((s, v) => s + v.valor_centavos, 0);
   const carimbosHoje = (carimbos.data ?? []).reduce((s, e) => s + e.delta, 0);
   const cartaoForaDaBarra = estabelecimento.parceiros_ativo && temaDo(estabelecimento.slug) === "basico"; // ver layout.tsx
+  const contaNova = Boolean(conta.data?.plano) && total.count === 0;
+  const teste = conta.data?.teste_ate as string | null | undefined;
+  const emTeste = conta.data ? conta.data.plano !== "profissional" && planoAtual(conta.data) === "profissional" : false;
   const comRecompensa = disponiveis.count ?? 0;
 
   return (
     <div className="flex flex-col gap-8">
+      {contaNova ? <PrimeirosPassos publicado={Boolean(conta.data?.visual)} qr={`/admin/${estabelecimento.id}/qr/pdf`} /> : null}
+      {emTeste ? <p className="rounded-xl bg-white px-4 py-3">Teste do plano Profissional até <strong>{formatarDia(teste!)}</strong>. Depois, a conta passa para o Grátis.</p> : null}
+
       <section className="flex flex-col gap-4">
         <h1 className="font-display text-4xl text-restinga">{t("Registrar visita")}</h1>
         <BuscaCodigo />
@@ -75,6 +85,21 @@ export default async function PainelInicio() {
         ) : null}
       </section>
     </div>
+  );
+}
+
+/** Conta nova, sem nenhum cliente: o que fazer, na ordem. */
+function PrimeirosPassos({ publicado, qr }: { publicado: boolean; qr: string }) {
+  return (
+    <section aria-labelledby="titulo-passos" className="flex flex-col gap-4 rounded-2xl bg-restinga p-5 text-areia">
+      <h2 id="titulo-passos" className="font-display text-3xl">{publicado ? "Cartão publicado" : "Falta publicar o cartão"}</h2>
+      <p>{publicado ? "Imprima o QR Code e faça o primeiro cadastro com o seu celular, para testar." : "Os clientes só entram depois que você publicar."}</p>
+      {publicado ? (
+        <a href={qr} download className={classesBotao("principal", true)}>Baixar o QR Code</a>
+      ) : (
+        <Link href="/painel/cartao" className={classesBotao("principal", true)}>Montar o cartão</Link>
+      )}
+    </section>
   );
 }
 

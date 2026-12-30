@@ -31,6 +31,12 @@ export const obterSessao = cache(async (): Promise<Sessao | null> => {
   return carregarPerfil(supabase, userId, String(claims.claims.email ?? ""));
 });
 
+/** Login válido, mesmo que ainda não tenha casa (parou no meio do cadastro). */
+export const usuarioLogado = cache(async () => {
+  const { data } = await (await supabaseServidor()).auth.getClaims();
+  return data?.claims?.sub ? { id: data.claims.sub, email: String(data.claims.email ?? "") } : null;
+});
+
 /** Busca o perfil do login com o próprio cliente da requisição (o RLS só deixa ler o seu). */
 export async function carregarPerfil(supabase: SupabaseClient, userId: string, email: string): Promise<Sessao | null> {
   const { data: perfil } = await supabase

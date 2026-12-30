@@ -28,6 +28,9 @@ export type Visual = {
 };
 
 export type PlanoSaas = "gratis" | "essencial" | "profissional";
+/** Plano que vale agora: durante o teste, o Profissional. `null` = acordo antigo, sem limites. */
+export const planoAtual = (e: { plano: string | null; teste_ate: string | null }, agora = Date.now()): PlanoSaas | null =>
+  e.plano && e.teste_ate && Date.parse(e.teste_ate) > agora ? "profissional" : (e.plano as PlanoSaas | null);
 export const NOME_PLANO: Record<PlanoSaas, string> = { gratis: "Grátis", essencial: "Essencial", profissional: "Profissional" };
 
 export const NOMES_MODELO: Record<ModeloVisual, { nome: string; descricao: string }> = {

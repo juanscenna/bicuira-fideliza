@@ -74,6 +74,8 @@ export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: F
   });
   if (permitidoTel !== true) return { mensagem: "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." };
 
+  if ((await estabelecimentoPorSlug(slug))?.emMontagem) return { mensagem: "O cartão desta casa ainda está sendo montado. Tente mais tarde." };
+
   const { data, error } = await admin.rpc("cadastrar_cliente", {
     p_slug: slug,
     p_nome: nome,

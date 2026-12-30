@@ -7,6 +7,8 @@ import type { DadosEstabelecimento } from "@/lib/dominio/estabelecimento";
 export type EstabelecimentoCompleto = DadosEstabelecimento & {
   id: string;
   logo_path: string | null;
+  plano: string | null;
+  teste_ate: string | null;
 };
 
 /** Estabelecimento com os dois planos (lido com o login do super admin). */
@@ -36,6 +38,8 @@ export async function carregarEstabelecimento(id: string): Promise<Estabelecimen
     parceiros_ativo: Boolean(e.parceiros_ativo),
     premios: ((e.premios ?? []) as { id: string; nome: string; pontos: number; ativo: boolean }[]).sort((a, b) => a.pontos - b.pontos),
     logo_path: e.logo_path,
+    plano: e.plano,
+    teste_ate: e.teste_ate,
     gasto_minimo_centavos: e.gasto_minimo_centavos,
     dias_inatividade: e.dias_inatividade,
     max_personalizadas_semana: e.max_personalizadas_semana,

@@ -69,9 +69,11 @@ export default async function PaginaCadastro({ params }: PageProps<"/[slug]">) {
         </div>
       ) : (
         <div className="flex flex-col gap-3 rounded-2xl border-2 border-neutral-900 bg-white p-6 text-center">
-          <h1 className="text-2xl font-bold">Programa pausado</h1>
+          <h1 className="text-2xl font-bold">{estab.emMontagem ? "Em breve" : "Programa pausado"}</h1>
           <p className="text-lg text-neutral-700">
-            O cartão fidelidade do {estab.nome} não está recebendo cadastros no momento. Pergunte no balcão!
+            {estab.emMontagem
+              ? `O cartão fidelidade ${estab.nome} está sendo montado.`
+              : `O cartão fidelidade do ${estab.nome} não está recebendo cadastros no momento. Pergunte no balcão!`}
           </p>
         </div>
       )}

@@ -2,6 +2,7 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { estabelecimentoParaQr } from "../dados";
 import { qrPng } from "@/lib/qr";
 import { SITE_URL } from "@/lib/env";
+import { walletVisivel } from "@/lib/wallet/config";
 
 const MM = 72 / 25.4;
 
@@ -24,11 +25,13 @@ export async function GET(_req: Request, { params }: RouteContext<"/admin/[id]/q
     const largura = fonte.widthOfTextAtSize(texto, tamanho);
     pagina.drawText(texto, { x: (width - largura) / 2, y, size: tamanho, font: fonte, color: cor });
   };
+  // a fonte do PDF não tem emoji nem outros alfabetos
+  const nome = estab.nome.normalize("NFC").replace(/[^\x20-\x7E\u00A0-\u00FF–—‘’“”•…€]/g, "").replace(/\s+/g, " ").trim() || "Cartão fidelidade";
   // nomes longos: reduz a fonte até caber
   let tamanhoNome = 26;
-  while (negrito.widthOfTextAtSize(estab.nome, tamanhoNome) > width - 20 * MM && tamanhoNome > 12) tamanhoNome -= 1;
+  while (negrito.widthOfTextAtSize(nome, tamanhoNome) > width - 20 * MM && tamanhoNome > 12) tamanhoNome -= 1;
 
-  centro(estab.nome, height - 28 * MM, tamanhoNome, negrito);
+  centro(nome, height - 28 * MM, tamanhoNome, negrito);
   centro("Ganhe seu cartão fidelidade", height - 42 * MM, 18, negrito);
   centro("Aponte a câmera do celular para o código", height - 50 * MM, 12);
 
@@ -37,7 +40,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/admin/[id]/q
   pagina.drawImage(imagem, { x: (width - lado) / 2, y: height - 56 * MM - lado, width: lado, height: lado });
 
   centro(url.replace(/^https?:\/\//, ""), 30 * MM, 12, negrito);
-  centro("Sem aplicativo: o cartão fica no Apple Wallet, Google Wallet ou no navegador.", 22 * MM, 9);
+  centro(walletVisivel() ? "Sem aplicativo: o cartão fica no Apple Wallet, Google Wallet ou no navegador." : "Sem aplicativo: o cartão abre no navegador do celular.", 22 * MM, 9);
   centro("por Bicuíra Digital", 10 * MM, 8);
 
   const bytes = await pdf.save();

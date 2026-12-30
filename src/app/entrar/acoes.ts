@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { carregarPerfil, inicioDoPerfil, obterSessao } from "@/lib/auth";
+import { cadastroAberto } from "@/lib/email";
 import { createHash } from "node:crypto";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { origemDaRequisicao, registrarAuditoria } from "@/lib/auditoria";
@@ -41,6 +42,8 @@ export async function entrar(_anterior: EstadoLogin, form: FormData): Promise<Es
 
   const sessao = await carregarPerfil(supabase, data.user.id, email);
   if (!sessao) {
+    // criou a conta e parou antes de criar a casa: continua de onde estava
+    if (cadastroAberto()) redirect("/comecar/casa");
     await supabase.auth.signOut();
     return { erro: "Este login ainda não está ligado a nenhum estabelecimento. Fale com a Bicuíra.", email };
   }
