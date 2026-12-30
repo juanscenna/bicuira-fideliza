@@ -4,6 +4,8 @@ Objetivo: cobrir o custo fixo do Fideliza e gerar lucro nos primeiros meses, com
 
 ## 1. Modelo comercial (decidido)
 
+> **Mudou em 30/12/2026:** clientes novos entram nos planos de mensalidade fixa de `docs/PLANOS-SAAS.md`. O modelo abaixo e as contas das seções 3 e 4 valem só para os acordos já fechados.
+
 - **Implantação:** R$ 299,90, uma vez por estabelecimento. Inclui a Apple Wallet.
 - **Mensalidade:** R$ 39,90.
 - **Pontos e cashback:** 1,5% sobre o consumo registrado no cartão no mês (percentual configurável por estabelecimento).
