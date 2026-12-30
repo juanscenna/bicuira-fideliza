@@ -32,7 +32,7 @@ Um cliente (restaurante) pediu **pontos em vez de cartão de selos**: R$ 1 = 1 p
 - Ideia: cashback curto funciona bem para turista (volta na mesma temporada).
 
 ## 5. Cobrança (proposta do Juan)
-> **Mudou em 30/12/2026:** clientes novos entram nos planos de mensalidade fixa de `docs/PLANOS-SAAS.md`. O texto abaixo vale só para os acordos já fechados.
+> **Mudou em 30/12/2026:** clientes novos entram nos planos (Grátis, Essencial e Profissional) de `docs/PLANOS-SAAS.md`. O texto abaixo vale só para os acordos já fechados.
 
 - **Implantação R$ 299,90** (ajuda a pagar o Apple Developer; Apple Wallet passa a ser **incluído**).
 - **Mensalidade R$ 39,90**.
