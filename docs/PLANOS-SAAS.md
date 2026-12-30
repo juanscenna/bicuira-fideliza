@@ -57,7 +57,7 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 3. ~~Limites, fim do teste, troca de plano, exportação e conta do dono~~: construído, falta publicar. Ver a seção 7.
 4. Cobrança automática (Pix e cartão).
 5. Apple e Google Wallet funcionando para todos, antes de abrir as vendas.
-6. Página de ajuda (é o único suporte do Grátis).
+6. ~~Página de ajuda (é o único suporte do Grátis)~~: construída em `/ajuda`, falta publicar. Textos em `src/components/ajuda/conteudo.ts`; um teste confere se os botões citados existem no sistema.
 
 ## 6. Em aberto
 

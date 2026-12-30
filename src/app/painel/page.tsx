@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Gift, Palette } from "lucide-react";
+import { ChevronRight, CircleHelp, Gift, Palette } from "lucide-react";
 import { exigirDono } from "@/lib/auth";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 import { temaDo } from "@/temas/config";
@@ -82,6 +82,12 @@ export default async function PainelInicio() {
           </Link>
         ) : null}
       </section>
+
+      <Link href="/ajuda" className="toque flex min-h-14 items-center gap-3 rounded-2xl bg-white px-4 font-semibold text-restinga">
+        <CircleHelp aria-hidden className="size-6 shrink-0" />
+        <span className="flex-1">Ajuda</span>
+        <ChevronRight aria-hidden className="size-5 shrink-0" />
+      </Link>
     </div>
   );
 }

@@ -33,7 +33,7 @@ const PARTES: [string, string[]][] = [
     "O sistema usa empresas de hospedagem, banco de dados e envio de e-mail para funcionar.",
   ]],
   ["Sair ou parar", [
-    "Você pode parar quando quiser. Para apagar a conta e os dados, fale com a gente.",
+    "Você pode parar quando quiser. Para apagar a conta e os dados, entre no painel e abra a Conta.",
     "Podemos pausar uma conta usada para enganar pessoas ou contra a lei.",
     "Se estes termos mudarem, avisamos antes de valer.",
   ]],

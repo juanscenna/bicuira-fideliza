@@ -59,6 +59,7 @@ export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
           </a>
         )}
         {cadastroAberto() ? <Link href="/comecar" className={LINK_CONTA}>Criar conta</Link> : null}
+        <Link href="/ajuda" className={LINK_CONTA}>Ajuda</Link>
       </div>
     </TelaConta>
   );

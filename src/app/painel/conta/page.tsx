@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Download } from "lucide-react";
+import { ChevronRight, CircleHelp, Download } from "lucide-react";
 import { exigirDono } from "@/lib/auth";
 import { temPousadas } from "@/lib/dominio/planos";
 import { emailAtivo } from "@/lib/email";
@@ -26,6 +26,11 @@ export default async function Conta() {
         <span className="flex-1">Plano: {casa.plano ? NOME_PLANO[casa.plano] : "acordo com a Bicuíra"}</span>
         <ChevronRight aria-hidden className="size-5 shrink-0" />
       </Link>
+      <Link href="/ajuda" className="toque -mt-5 flex min-h-14 items-center gap-3 rounded-2xl bg-white px-4 font-semibold text-restinga">
+        <CircleHelp aria-hidden className="size-6 shrink-0" />
+        <span className="flex-1">Ajuda</span>
+        <ChevronRight aria-hidden className="size-5 shrink-0" />
+      </Link>
 
       <section className="flex flex-col gap-4">
         <h2 className={H2}>Sua casa</h2>
@@ -35,6 +40,15 @@ export default async function Conta() {
           contato={data?.contato_privacidade ?? ""}
           pousadas={casa.plano ? (temPousadas(casa.plano) ? Boolean(data?.parceiros_ativo) : "preso") : null}
         />
+      </section>
+
+      <section id="qr" className="flex scroll-mt-4 flex-col items-start gap-3">
+        <h2 className={H2}>QR Code</h2>
+        <p>Imprima e deixe no balcão ou nas mesas. É por ele que o cliente cria o cartão.</p>
+        <div className="flex flex-wrap gap-3">
+          <a href={`/admin/${casa.id}/qr/pdf`} download className={classesBotao("secundario")}><Download aria-hidden className="size-5" /> Folha para imprimir</a>
+          <a href={`/admin/${casa.id}/qr/png`} download className={classesBotao("secundario")}><Download aria-hidden className="size-5" /> Só o QR Code</a>
+        </div>
       </section>
 
       <section className="flex flex-col items-start gap-3">
