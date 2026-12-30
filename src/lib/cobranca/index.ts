@@ -119,14 +119,13 @@ async function cancelarSobras(casaId: string) {
 
 async function emitirPix(c: Cobranca, email: string, venceEm: number): Promise<Cobranca> {
   const p = await mp.criarPix({ ref: c.id, nome: nomeDaCobranca(c.plano), valor: c.valor_centavos, email, venceEm });
-  const codigo = p.point_of_interaction?.transaction_data?.qr_code;
-  if (!codigo) throw new Error("Pix sem código");
-  return linha(await banco().from("cobrancas").update({ mp_pagamento_id: String(p.id), pix_codigo: codigo, vence_em: new Date(venceEm).toISOString() }).eq("id", c.id).select("*").single());
+  if (!p.codigo) throw new Error("Pix sem código");
+  return linha(await banco().from("cobrancas").update({ mp_pagamento_id: p.id, pix_codigo: p.codigo, vence_em: new Date(venceEm).toISOString() }).eq("id", c.id).select("*").single());
 }
 
 async function cancelarPix(c: Cobranca) {
   certo(await banco().from("cobrancas").update({ status: "cancelada" }).eq("id", c.id).eq("status", "aberta"));
-  if (c.mp_pagamento_id) await mp.cancelarPagamento(c.mp_pagamento_id).catch(avisarErro("cancelar pix"));
+  if (c.mp_pagamento_id) await mp.cancelarPix(c.mp_pagamento_id).catch(avisarErro("cancelar pix"));
 }
 
 async function novoPix(casaId: string, plano: PlanoPago, email: string, venceEm: number, assinatura: string | null) {
@@ -155,16 +154,16 @@ export async function iniciarPix(casa: Casa, plano: PlanoPago, email: string): P
 export async function conferirPix(c: Cobranca): Promise<Cobranca> {
   if (!c.mp_pagamento_id) return c;
   const p = await mp.lerPagamento(c.mp_pagamento_id);
-  if (p.status === "approved" && c.status !== "paga" && c.status !== "devolvida") {
-    if (Math.round(p.transaction_amount * 100) < c.valor_centavos) throw new Error(`Pix ${c.id} veio com valor menor`);
-    const contou = certo(await banco().rpc("pagar_pix", { p_cobranca: c.id, p_pago_em: p.date_approved ?? new Date().toISOString() }));
+  if (p.situacao === "pago" && c.status !== "paga" && c.status !== "devolvida") {
+    if (p.valor < c.valor_centavos) throw new Error(`Pix ${c.id} veio com valor menor`);
+    const contou = certo(await banco().rpc("pagar_pix", { p_cobranca: c.id, p_pago_em: p.pagoEm ?? new Date().toISOString() }));
     if (contou && c.estabelecimento_id) {
       await registrarAuditoria({ acao: "plano.pagar", userId: null, estabelecimentoId: c.estabelecimento_id, depois: { plano: c.plano, forma: "pix" } });
       await cancelarSobras(c.estabelecimento_id);
     }
-  } else if (p.status === "refunded" || p.status === "charged_back") {
+  } else if (p.situacao === "devolvido") {
     await devolver(c);
-  } else if ((p.status === "cancelled" || p.status === "rejected") && c.status === "aberta") {
+  } else if (p.situacao === "cancelado" && c.status === "aberta") {
     certo(await banco().from("cobrancas").update({ status: "vencida" }).eq("id", c.id).eq("status", "aberta"));
   }
   return linha(await banco().from("cobrancas").update({ conferido_em: new Date().toISOString() }).eq("id", c.id).select("*").single());
@@ -219,7 +218,7 @@ export async function pararTudo(casaId: string) {
 
 /** O aviso só diz "olha este número". O que vale é o que o Mercado Pago responde quando a gente pergunta. */
 export async function receberAviso(tipo: string, id: string) {
-  if (tipo === "payment") {
+  if (tipo === "payment" || tipo === "order") {
     const c = certo(await banco().from("cobrancas").select("*").eq("mp_pagamento_id", id).maybeSingle()) as Cobranca | null;
     if (c) await conferirPix(c); // no cartão, só percebe devolução; o pagamento entra pelos outros dois avisos
     return;

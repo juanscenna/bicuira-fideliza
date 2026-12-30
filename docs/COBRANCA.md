@@ -33,18 +33,22 @@ Arquivos: `src/lib/cobranca/`, `src/lib/dominio/cobranca.ts`, `supabase/migratio
 1. No Mercado Pago, conferir se os dados da conta estão verificados.
 2. Em **Suas integrações**, criar uma aplicação de assinaturas/pagamentos.
 3. **Testar primeiro:** em "Contas de teste", criar um vendedor e um comprador do Brasil. Usar as credenciais do vendedor de teste numa versão de teste do site.
-4. Em **Webhooks**, cadastrar `https://bicuirafideliza.com.br/api/mercadopago` com os eventos **Pagamentos** e **Planos e assinaturas**, e copiar a assinatura secreta.
+4. Em **Webhooks**, cadastrar `https://bicuirafideliza.com.br/api/mercadopago` com os eventos **Order**, **Pagamentos** e **Planos e assinaturas**, e copiar a assinatura secreta.
 5. Na Vercel, criar `MERCADOPAGO_ACCESS_TOKEN` e `MERCADOPAGO_WEBHOOK_SECRET`. Nunca no código nem em mensagens.
 6. Conferir que a tarefa de 5 minutos (`CRON_SECRET` + pg_cron) está rodando: sem ela, o Pix do mês seguinte não sai na hora certa.
 7. Fazer uma assinatura de verdade em cada forma, conferir no admin e devolver o dinheiro.
 
 Ligar **antes** de abrir o autocadastro: a página de ajuda e os termos já falam de cartão e Pix.
 
-## Ainda não confirmado com o Mercado Pago de verdade
+## Testado no Mercado Pago de verdade (contas de teste, 30/12/2026)
 
-- Tudo foi testado contra uma imitação feita a partir da documentação deles, não contra a conta real.
-- Se o Pix precisa do CPF de quem paga (a documentação não marca como obrigatório).
-- Se os avisos de assinatura chegam pela configuração de Webhooks (duas páginas deles se contradizem). Sem o aviso, o sistema percebe pela volta do dono ao painel ou pela tarefa agendada, em até 1 hora.
+- **Pix: passou.** Gerar, pagar, renovar, devolver e a volta para o Grátis, pelas telas do sistema. Não precisa do CPF de quem paga. Usa a API de ordens (`/v1/orders`): a antiga (`/v1/payments`) recusa contas de teste. No teste, o Pix só é aprovado sozinho se o primeiro nome do pagador for `APRO`.
+- **Cartão: falta.** O e-mail do pagador tem que ser de um comprador de teste do Brasil que exista; inventado é recusado.
+
+## Ainda não confirmado
+
+- Cancelar um Pix aberto: lá a resposta foi "em análise". Se alguém pagar um código já trocado, o sistema aceita o dinheiro e conta o mês.
+- Se os avisos (Webhooks) chegam no endereço publicado: só dá para ver com o site no ar. Sem o aviso, o sistema percebe pela tela aberta ou pela tarefa agendada, em até 1 hora.
 - Quantas vezes eles tentam de novo um cartão recusado.
 
 ## Depois
