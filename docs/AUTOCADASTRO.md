@@ -32,4 +32,5 @@ O domínio está na Resend (região São Paulo) e os quatro registros (`resend._
 - [ ] Limites dos planos e fim do teste funcionando (`docs/PLANOS-SAAS.md`, seção 5).
 - [x] Botão "Criar conta" e preços nas páginas de vendas: aparecem sozinhos com `CADASTRO_ABERTO=true` e um **Redeploy**.
 - [ ] Cobrança ligada antes (`docs/COBRANCA.md`): o site anuncia Pix e cartão.
-- [ ] Testar com e-mail de verdade (Gmail e Outlook), vendo se cai no spam.
+- [x] E-mail de verdade no Gmail: cadastro completo feito em 30/12/2026, chegou na caixa de entrada.
+- [ ] Conferir no Outlook ou Hotmail.

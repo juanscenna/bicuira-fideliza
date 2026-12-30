@@ -56,7 +56,7 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 2. ~~Autocadastro e "esqueci a senha"~~: construído, falta publicar e ligar o e-mail. Ver `docs/AUTOCADASTRO.md`.
 3. ~~Limites, fim do teste, troca de plano, exportação e conta do dono~~: construído, falta publicar. Ver a seção 7.
 4. ~~Cobrança automática (Pix e cartão)~~: construída com o Mercado Pago, falta testar na conta de verdade e publicar. Ver `docs/COBRANCA.md`.
-5. Apple e Google Wallet funcionando para todos, antes de abrir as vendas.
+5. Wallet. **Google:** ligado e configurado no site no ar (conferido em 30/12/2026); casa nova entra sozinha. Falta confirmar no console se a conta já tem acesso de publicação (sem ele, só contas de teste salvam o cartão, com "[TEST ONLY]"). **Apple:** não configurado (conta paga); decidir com o Juan se fica para depois das primeiras vendas.
 6. ~~Página de ajuda (é o único suporte do Grátis)~~: construída em `/ajuda`, falta publicar. Textos em `src/components/ajuda/conteudo.ts`; um teste confere se os botões citados existem no sistema.
 
 ## 6. Em aberto
