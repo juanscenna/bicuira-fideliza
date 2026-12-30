@@ -6,10 +6,12 @@ import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dad
 import { formatarDia, formatarIso } from "@/lib/dominio/datas";
 import { NOME_PLANO, planoAtual, type PlanoSaas } from "@/temas/editavel/visual";
 import { temaDo } from "@/temas/config";
-import { anonimizarCliente, atualizarGoogleWalletAgora, criarLoginDono, mudarPlano, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
+import { anonimizarCliente, atualizarGoogleWalletAgora, criarLoginDono, mudarPlano, cancelarMensalidade, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
 import { FormEstabelecimento } from "@/components/admin/FormEstabelecimento";
-import { FormAnonimizar, FormAtualizarGoogle, FormCriarDono, FormPlano, FormRedefinirSenha, FormRemoverDono } from "@/components/admin/Secoes";
+import { FormAnonimizar, FormCancelarMensalidade, FormAtualizarGoogle, FormCriarDono, FormPlano, FormRedefinirSenha, FormRemoverDono } from "@/components/admin/Secoes";
 import { classesBotao } from "@/components/ui/Botao";
+import { assinaturaDaCasa } from "@/lib/cobranca";
+import { formatarReais } from "@/lib/dominio/dinheiro";
 import { clientesAtivos } from "@/lib/plano";
 import { qrSvg } from "@/lib/qr";
 import { SITE_URL } from "@/lib/env";
@@ -24,12 +26,14 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
   if (!estab) notFound();
 
   const supabase = await supabaseServidor();
-  const [donos, qrPagina, selos, consumo, ativos] = await Promise.all([
+  const [donos, qrPagina, selos, consumo, ativos, assinatura, pagos] = await Promise.all([
     donosDoEstabelecimento(id),
     qrSvg(`${SITE_URL}/${estab.slug}`),
     supabase.rpc("selos_por_mes", { p_estab: id, p_meses: 12 }),
     supabase.rpc("consumo_por_mes", { p_estab: id, p_meses: 12 }),
     clientesAtivos(id),
+    assinaturaDaCasa(id),
+    supabase.from("cobrancas").select("id, plano, forma, valor_centavos, status, pago_em, mp_pagamento_id").eq("estabelecimento_id", id).in("status", ["paga", "devolvida"]).order("pago_em", { ascending: false }).limit(24),
   ]);
   const emTeste = estab.plano !== null && estab.teste_ate !== null && Date.parse(estab.teste_ate) > new Date().getTime();
   const inicial = { ...estab, id: undefined, logo_path: undefined, plano: undefined, teste_ate: undefined, plano_novo: undefined, plano_muda_em: undefined };
@@ -134,6 +138,26 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
           {estab.plano_novo ? ` O dono pediu ${NOME_PLANO[estab.plano_novo as PlanoSaas]} a partir de ${formatarDia(estab.plano_muda_em!)}.` : ""}
         </p>
         <FormPlano acao={mudarPlano.bind(null, id)} plano={estab.plano ?? ""} testeAte={emTeste ? formatarIso(estab.teste_ate!) : ""} />
+        {assinatura ? (
+          <p>
+            Mensalidade no {assinatura.forma === "pix" ? "Pix" : "cartão"}: <strong>{NOME_PLANO[assinatura.plano]}</strong>,{" "}
+            {assinatura.status === "cancelada" ? "cancelada, vale até" : "paga até"} {formatarDia(assinatura.pago_ate!)}.
+          </p>
+        ) : null}
+        {assinatura?.status === "ativa" ? <FormCancelarMensalidade acao={cancelarMensalidade.bind(null, id)} /> : null}
+        {pagos.data?.length ? (
+          <details>
+            <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-restinga underline underline-offset-4">Pagamentos ({pagos.data.length})</summary>
+            <ul className="divide-y divide-restinga/20">
+              {pagos.data.map((c) => (
+                <li key={c.id} className="flex flex-wrap justify-between gap-x-4 py-2">
+                  <span>{formatarDia(c.pago_em!)} · {NOME_PLANO[c.plano as PlanoSaas]} · {c.forma === "pix" ? "Pix" : "cartão"} · nº {c.mp_pagamento_id}</span>
+                  <strong className="tabular-nums">{formatarReais(c.valor_centavos)}{c.status === "devolvida" ? " (devolvido)" : ""}</strong>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
       </section>
 
       <FormEstabelecimento

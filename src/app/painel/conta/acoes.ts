@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import type { EstadoForm } from "@/app/admin/acoes";
 import { exigirDono } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
+import { pararTudo } from "@/lib/cobranca";
 import { lerNomeCasa } from "@/lib/dominio/conta";
 import { temPousadas } from "@/lib/dominio/planos";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/env";
@@ -56,6 +57,12 @@ export async function apagarConta(_a: EstadoForm, form: FormData): Promise<Estad
   const { error: senhaErrada } = await conferir.auth.signInWithPassword({ email, password: String(form.get("senha") ?? "") });
   if (senhaErrada) return { erros: { senha: "Senha incorreta." } };
 
+  try {
+    await pararTudo(casa.id);
+  } catch (erro) {
+    console.error("[conta] cobrança", erro instanceof Error ? erro.message : erro);
+    return { mensagem: "Não deu para cancelar a mensalidade no Mercado Pago agora. Tente de novo em alguns minutos." };
+  }
   const admin = supabaseAdmin();
   const [{ data: donos }, { data: passes }, { data: imagens }] = await Promise.all([
     admin.from("perfis").select("user_id").eq("estabelecimento_id", casa.id),

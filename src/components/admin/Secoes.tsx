@@ -156,3 +156,21 @@ export function FormPlano({ acao, plano, testeAte }: { acao: Acao; plano: string
     </FormAcao>
   );
 }
+
+export function FormCancelarMensalidade({ acao }: { acao: Acao }) {
+  const [perguntando, setPerguntando] = useState(false);
+  if (!perguntando) return <Botao type="button" variante="secundario" className="self-start" onClick={() => setPerguntando(true)}>Cancelar a mensalidade</Botao>;
+  return (
+    <FormAcao acao={acao}>
+      {(_, enviando) => (
+        <>
+          <p>O Mercado Pago para de cobrar. O plano vale até o fim do que a casa já pagou.</p>
+          <div className="flex flex-wrap gap-3">
+            <Botao type="submit" disabled={enviando}>{enviando ? "Cancelando…" : "Confirmar o cancelamento"}</Botao>
+            <Botao type="button" variante="secundario" onClick={() => setPerguntando(false)}>Voltar</Botao>
+          </div>
+        </>
+      )}
+    </FormAcao>
+  );
+}

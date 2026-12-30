@@ -55,7 +55,7 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 1. ~~Editor do cartão no painel do dono (visual, prêmios e regras)~~: construído, falta publicar. Ver `docs/EDITOR-CARTAO.md`.
 2. ~~Autocadastro e "esqueci a senha"~~: construído, falta publicar e ligar o e-mail. Ver `docs/AUTOCADASTRO.md`.
 3. ~~Limites, fim do teste, troca de plano, exportação e conta do dono~~: construído, falta publicar. Ver a seção 7.
-4. Cobrança automática (Pix e cartão).
+4. ~~Cobrança automática (Pix e cartão)~~: construída com o Mercado Pago, falta testar na conta de verdade e publicar. Ver `docs/COBRANCA.md`.
 5. Apple e Google Wallet funcionando para todos, antes de abrir as vendas.
 6. ~~Página de ajuda (é o único suporte do Grátis)~~: construída em `/ajuda`, falta publicar. Textos em `src/components/ajuda/conteudo.ts`; um teste confere se os botões citados existem no sistema.
 
@@ -78,6 +78,6 @@ Números e regras: `src/lib/dominio/planos.ts` (telas) e a migration `2026123000
 | Métricas | Grátis: clientes e visitas. Essencial: últimos 30 dias. Profissional: tudo |
 
 - **Fim do teste e troca marcada:** a tarefa agendada (`/api/cron/notificacoes`, a cada 5 minutos) aplica a troca, conta os 15 dias e atualiza os cartões salvos. As telas já mudam no segundo em que o teste acaba.
-- **Subir:** o botão abre o WhatsApp da Bicuíra; o Juan muda em Admin → casa → Plano. Quando houver cobrança automática, será sozinho.
-- **Descer:** o dono marca em Conta → Plano; vale no dia 1º do mês seguinte e dá para desistir até lá.
+- **Subir:** com a cobrança ligada, o dono paga no painel e o plano muda sozinho (`docs/COBRANCA.md`). Sem ela, o botão abre o WhatsApp e o Juan muda em Admin → casa → Plano.
+- **Descer:** o dono marca em Conta → Plano; vale quando acaba o período pago (sem mensalidade, no dia 1º do mês seguinte) e dá para desistir até lá.
 - **Conta (engrenagem no topo):** nome e contato da casa, pousadas, baixar a lista, trocar a senha e apagar a conta (pede APAGAR e a senha; apaga casa, clientes, imagens e login). Casa com acordo antigo não apaga sozinha: fala com a Bicuíra.

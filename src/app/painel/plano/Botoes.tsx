@@ -7,16 +7,16 @@ import { descerPlano, ficarNoPlano } from "./acoes";
 
 const FALHA = "Não foi possível agora. Tente de novo.";
 
-export function BotaoDescer({ plano, nome, em }: { plano: PlanoSaas; nome: string; em: string }) {
+export function BotaoDescer({ plano, nome, em, pagando }: { plano: PlanoSaas; nome: string; em: string; pagando: boolean }) {
   const [perguntando, setPerguntando] = useState(false);
   const [erro, setErro] = useState(false);
   const [pendente, iniciar] = useTransition();
   if (!perguntando) return <Botao type="button" variante="secundario" onClick={() => setPerguntando(true)}>Passar para o {nome}</Botao>;
   return (
     <div className="flex flex-col gap-3">
-      <p>A troca vale a partir de {em}. Até lá, tudo continua igual.</p>
+      <p>{pagando && plano === "gratis" ? "A mensalidade para de ser cobrada. " : ""}A troca vale a partir de {em}. Até lá, tudo continua igual.</p>
       <Botao type="button" disabled={pendente} onClick={() => iniciar(async () => setErro(!(await descerPlano(plano))))}>{pendente ? "Marcando…" : "Confirmar a troca"}</Botao>
-      <Botao type="button" variante="secundario" onClick={() => setPerguntando(false)}>Cancelar</Botao>
+      <Botao type="button" variante="secundario" onClick={() => setPerguntando(false)}>Voltar</Botao>
       {erro ? <p role="alert" className="font-medium">{FALHA}</p> : null}
     </div>
   );

@@ -15,6 +15,8 @@ const PARTES: [string, string[]][] = [
   ["Teste e planos", [
     "A conta começa com 30 dias do plano Profissional, sem cartão de crédito.",
     "No fim do teste, sem escolher um plano pago, a conta passa para o Grátis. Nada é cobrado sozinho e nada é apagado.",
+    "Os planos pagos são cobrados por mês, no cartão ou no Pix, pelo Mercado Pago. Você cancela no painel quando quiser e usa até o fim do que já pagou.",
+    "Sem o pagamento, o plano ainda vale 7 dias depois do vencimento. Depois, a conta passa para o Grátis.",
     "Cada plano tem limites. O que ficar fora do seu plano fica guardado e desligado.",
   ]],
   ["O que é com você", [
@@ -30,7 +32,7 @@ const PARTES: [string, string[]][] = [
   ]],
   ["Seus dados", [
     "Guardamos o seu e-mail, o nome e o contato da casa e um registro do que é feito no painel, para dar acesso, proteger a conta e avisar sobre o serviço.",
-    "O sistema usa empresas de hospedagem, banco de dados e envio de e-mail para funcionar.",
+    "O sistema usa empresas de hospedagem, banco de dados, envio de e-mail e pagamento para funcionar. O número do seu cartão fica só com o Mercado Pago.",
   ]],
   ["Sair ou parar", [
     "Você pode parar quando quiser. Para apagar a conta e os dados, entre no painel e abra a Conta.",

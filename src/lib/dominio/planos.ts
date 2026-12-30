@@ -8,6 +8,10 @@ export const ehPlano = (v: unknown): v is PlanoSaas => PLANOS.includes(v as Plan
 /** Iguais a limite_de_clientes() no banco, que é quem decide. */
 export const LIMITE_CLIENTES: Record<PlanoSaas, number> = { gratis: 50, essencial: 300, profissional: 2000 };
 export const PRECO_MENSAL: Record<PlanoSaas, string> = { gratis: "R$ 0", essencial: "R$ 49,90", profissional: "R$ 99,90" };
+/** Igual a preco_do_plano() no banco. */
+export const PRECO_CENTAVOS = { essencial: 4990, profissional: 9990 } as const;
+export type PlanoPago = keyof typeof PRECO_CENTAVOS;
+export const ehPlanoPago = (v: unknown): v is PlanoPago => v === "essencial" || v === "profissional";
 /** Dias entre passar do limite e parar de receber clientes novos. */
 export const DIAS_DE_FOLGA = 15;
 

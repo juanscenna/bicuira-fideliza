@@ -254,11 +254,29 @@ export const TEMAS_AJUDA: Tema[] = [
         tela: { nome: "Ver os planos", href: "/painel/plano" },
       },
       {
+        id: "pagar-plano",
+        pergunta: "Como pago a mensalidade?",
+        texto: [
+          "No cartão, o Mercado Pago cobra sozinho todo mês. O número do cartão fica só com eles.",
+          "No Pix, o código aparece em “Plano” 5 dias antes do vencimento e avisamos por e-mail. É só copiar e pagar no app do seu banco.",
+        ],
+        tela: { nome: "Ver o meu plano", href: "/painel/plano" },
+      },
+      {
+        id: "pagamento-atrasou",
+        pergunta: "Atrasei o pagamento. O que acontece?",
+        texto: [
+          "O plano continua por 7 dias depois do vencimento. Se o cartão não passou, abra “Plano” e use outro cartão ou pague com Pix.",
+          "Depois disso, a conta passa para o Grátis. Nada é apagado, e tudo volta quando você assinar de novo.",
+        ],
+        tela: { nome: "Ver o meu plano", href: "/painel/plano" },
+      },
+      {
         id: "mudar-plano",
         pergunta: "Como mudo ou cancelo o plano?",
         texto: [
-          "Na Conta, toque em “Plano”. Para um plano maior, toque em “Quero este plano” e a gente faz a troca pelo WhatsApp.",
-          "Para um plano menor, a troca vale no dia 1º do mês seguinte. Até lá, dá para desistir. Para cancelar, passe para o Grátis.",
+          "Na Conta, toque em “Plano”. Para um plano maior, toque em “Quero este plano” e escolha cartão ou Pix. O que você já pagou vira dias no plano novo.",
+          "Para um plano menor, a troca vale quando acabar o período que você já pagou. Até lá, dá para desistir. Para cancelar, passe para o Grátis.",
         ],
         tela: { nome: "Ver os planos", href: "/painel/plano" },
       },

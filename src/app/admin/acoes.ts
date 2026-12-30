@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { atualizarCartoesDaCasa, sincronizarGoogleDoEstabelecimento } from "@/lib/wallet";
 import { redirect } from "next/navigation";
 import { exigirSuperAdmin } from "@/lib/auth";
+import { assinaturaDaCasa, cancelarAssinatura } from "@/lib/cobranca";
 import { registrarAuditoria } from "@/lib/auditoria";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { apagarClientePorId } from "@/lib/lgpd";
@@ -323,6 +324,9 @@ export async function mudarPlano(estabelecimentoId: string, _a: EstadoForm, form
   if (teste && Number.isNaN(teste.getTime())) return { erros: { teste_ate: "Data inválida." } };
   const antes = await carregarEstabelecimento(estabelecimentoId);
   if (!antes) return { mensagem: "Estabelecimento não encontrado." };
+  const assinatura = await assinaturaDaCasa(estabelecimentoId);
+  if (assinatura?.status === "ativa") return { mensagem: "Esta casa paga pelo Mercado Pago. Cancele a mensalidade antes de mudar o plano à mão." };
+  if (assinatura) await supabaseAdmin().from("assinaturas").update({ status: "encerrada" }).eq("id", assinatura.id);
 
   const depois = { plano: escolhido || null, teste_ate: teste?.toISOString() ?? null, plano_novo: null, plano_muda_em: null, limite_passou_em: null };
   const { error } = await supabaseAdmin().from("estabelecimentos").update(depois).eq("id", estabelecimentoId);
@@ -339,4 +343,15 @@ export async function mudarPlano(estabelecimentoId: string, _a: EstadoForm, form
   after(() => atualizarCartoesDaCasa(estabelecimentoId).catch((erro) => console.error("[admin] cartões", erro)));
   revalidatePath(`/admin/${estabelecimentoId}`);
   return { ok: true, mensagem: "Plano mudado." };
+}
+
+/** Para a mensalidade de uma casa. O plano vale até o fim do que ela já pagou. */
+export async function cancelarMensalidade(estabelecimentoId: string): Promise<EstadoForm> {
+  const sessao = await exigirSuperAdmin();
+  const a = await assinaturaDaCasa(estabelecimentoId);
+  if (a?.status !== "ativa") return { mensagem: "Não há mensalidade ativa." };
+  await cancelarAssinatura(a);
+  await registrarAuditoria({ acao: "plano.cancelar", userId: sessao.userId, estabelecimentoId, antes: { plano: a.plano, forma: a.forma } });
+  revalidatePath(`/admin/${estabelecimentoId}`);
+  return { ok: true, mensagem: "Mensalidade cancelada." };
 }

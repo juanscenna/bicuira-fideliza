@@ -2,6 +2,7 @@
 // Chamada a cada 5 min pelo pg_cron do Supabase (e uma vez por dia pelo Vercel Cron, como reserva).
 // Protegida por CRON_SECRET (cabeçalho "Authorization: Bearer <segredo>").
 import { timingSafeEqual } from "node:crypto";
+import { rotinaDeCobranca } from "@/lib/cobranca";
 import { processarCampanhasVencidas } from "@/lib/notificacoes/campanhas";
 import { processarAutomaticasDiarias } from "@/lib/notificacoes/automaticas";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -20,6 +21,8 @@ function autorizado(req: Request) {
 
 async function executar(req: Request) {
   if (!autorizado(req)) return new Response("Não autorizado", { status: 401 });
+  // mensalidades (docs/COBRANCA.md): antes de conferir os planos, para um pagamento de agora já valer
+  await rotinaDeCobranca().catch((erro) => console.error("[cron] cobrança", erro));
   // plano trocado, fim do teste e limite de clientes (docs/PLANOS-SAAS.md)
   const { data: mudaram, error: erroPlanos } = await supabaseAdmin().rpc("conferir_planos");
   if (erroPlanos) console.error("[cron] planos", erroPlanos.message);
