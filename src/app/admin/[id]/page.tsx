@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BarChart3, ChevronLeft, Download, ExternalLink } from "lucide-react";
+import { BarChart3, ChevronLeft, Download, ExternalLink, Palette } from "lucide-react";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
 import { temaDo } from "@/temas/config";
@@ -31,7 +31,7 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
   const urlPublica = `${SITE_URL}/${estab.slug}`;
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex min-w-0 flex-col gap-10 [overflow-wrap:anywhere]">
       <div className="flex flex-col gap-3">
         <Link href="/admin" className="flex min-h-11 items-center gap-1 self-start font-semibold text-restinga">
           <ChevronLeft aria-hidden className="size-5" /> Estabelecimentos
@@ -42,14 +42,19 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
             {estab.ativo ? "Ativo" : "Inativo"}
           </span>
         </div>
-        <a href={urlPublica} target="_blank" rel="noreferrer" className="flex items-center gap-1 self-start font-semibold text-restinga underline underline-offset-4">
-          {urlPublica.replace(/^https?:\/\//, "")} <ExternalLink aria-hidden className="size-4" />
+        <a href={urlPublica} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1 self-start font-semibold text-restinga underline underline-offset-4">
+          {urlPublica.replace(/^https?:\/\//, "")} <ExternalLink aria-hidden className="size-4 shrink-0" />
         </a>
         <Link href={`/admin/${id}/clientes`} className={`${classesBotao("principal")} self-start`}>
           <BarChart3 aria-hidden className="size-5" /> Clientes e métricas
         </Link>
+        {temaDo(estab.slug) === "basico" ? (
+          <Link href={`/admin/${id}/cartao`} className={`${classesBotao("secundario")} self-start`}>
+            <Palette aria-hidden className="size-5" /> Montar o cartão
+          </Link>
+        ) : null}
         <p className="text-sm text-carvao/80">
-          Modelo: <strong>{estab.modelo === "pontos" ? "pontos" : "selos"}</strong> · Design da página e do cartão: <strong>{temaDo(estab.slug) === "basico" ? "básico (preto e branco)" : temaDo(estab.slug)}</strong>
+          Modelo: <strong>{estab.modelo === "pontos" ? "pontos" : "selos"}</strong> · Design da página e do cartão: <strong>{temaDo(estab.slug) === "basico" ? "editor do cartão" : temaDo(estab.slug)}</strong>
         </p>
         {criado ? (
           <p role="status" className="rounded-xl bg-lima px-4 py-3 font-medium">
@@ -71,7 +76,7 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
         />
       )}
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
         <section aria-labelledby="titulo-qr" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
           <h2 id="titulo-qr" className="font-display text-2xl text-restinga">QR Code</h2>
           <div className="flex items-center gap-4">

@@ -5,6 +5,7 @@ import { estabelecimentoPorSlug } from "@/lib/publico";
 import { carregarCartao, novidadesAceitas } from "@/lib/cartao";
 import { qrSvg } from "@/lib/qr";
 import { formatarReais } from "@/lib/dominio/dinheiro";
+import { formatarDia } from "@/lib/dominio/datas";
 import { appleConfigurado, googleConfigurado, walletVisivel } from "@/lib/wallet/config";
 import { MolduraPublica } from "@/components/publico/MolduraPublica";
 import { CartaoAoVivo } from "@/components/publico/CartaoAoVivo";
@@ -48,7 +49,6 @@ export default async function PaginaCartao({ params, searchParams }: P) {
   const cartao = await carregarCartao(estab.id, token);
   if (!cartao) notFound();
 
-  const plano = estab.planos.find((p) => p.tipo === cartao.plano);
   const svg = await qrSvg(cartao.codigo);
   const chavePush = pushConfigurado() ? process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY! : null;
   const novidades = await novidadesAceitas(estab.id, token);
@@ -124,8 +124,8 @@ export default async function PaginaCartao({ params, searchParams }: P) {
         regras={{
           codigo: cartao.codigo,
           gastoMinimo: formatarReais(estab.gasto_minimo_centavos),
-          meta: plano?.carimbos_meta ?? null,
-          recompensa: plano?.recompensa_texto ?? null,
+          meta: cartao.meta,
+          recompensa: cartao.recompensa || null,
           pontos: pontos ? { porReal, premios: cartao.premios } : null,
         }}
         privacidadeHref={`/${slug}/privacidade`}
@@ -161,6 +161,19 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           qrSvg={svg}
           visualPontos={visualPontos}
         />
+
+        {cartao.mudancas.length ? (
+          <ul className="flex flex-col gap-1 rounded-2xl border-2 border-neutral-900 bg-white p-4" aria-label="Mudanças nos prêmios">
+            {cartao.mudancas.map((m) => (
+              <li key={m.nome}>
+                <strong>{m.nome}</strong>{" "}
+                {m.para === null
+                  ? `sai da lista em ${formatarDia(m.em)}. Troque antes dessa data.`
+                  : `passa de ${m.de.toLocaleString("pt-BR")} para ${m.para.toLocaleString("pt-BR")} pontos em ${formatarDia(m.em)}.`}
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         {chavePush ? <AtivarAvisos token={token} slug={slug} chavePublica={chavePush} titulo={tituloAvisos} /> : null}
 
@@ -203,9 +216,12 @@ export default async function PaginaCartao({ params, searchParams }: P) {
                     ? `Visitas a partir de ${formatarReais(estab.gasto_minimo_centavos)} ganham 1 selo.`
                     : "Cada visita ganha 1 selo."}
               </li>
-              {plano ? (
+              <li>
+                Com {cartao.meta} selos você ganha: <strong>{cartao.recompensa}</strong>.
+              </li>
+              {cartao.proximaRegra ? (
                 <li>
-                  Com {plano.carimbos_meta} selos você ganha: <strong>{plano.recompensa_texto}</strong>.
+                  A regra mudou, mas este cartão continua igual. No próximo, {cartao.proximaRegra.meta} selos valem: <strong>{cartao.proximaRegra.recompensa}</strong>.
                 </li>
               ) : null}
               <li>A recompensa é entregue {estab.porEstadia ? "na recepção" : "no balcão"} e o cartão começa de novo.</li>

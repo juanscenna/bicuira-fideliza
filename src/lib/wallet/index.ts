@@ -1,5 +1,6 @@
 import "server-only";
 import { avisarAparelhosApple } from "./apple";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { walletVisivel } from "./config";
 import { dadosPorCliente } from "./dados";
 import { atualizarClasseGoogle, atualizarObjetoGoogle, type ResultadoGoogle } from "./google";
@@ -44,4 +45,15 @@ export async function sincronizarGoogleDoEstabelecimento(clienteIds: string[]) {
     else if (r) erros.push(`${d.codigo}: ${r.status} ${r.erro}`);
   }
   return { classe, cartoes, erros };
+}
+
+/** Visual, regra ou prêmio da casa mudou: marca versão nova em todos os cartões salvos e avisa Apple e Google. */
+export async function atualizarCartoesDaCasa(estabelecimentoId: string) {
+  const admin = supabaseAdmin();
+  const { data: passes, error } = await admin.from("passes").select("cliente_id, versao").eq("estabelecimento_id", estabelecimentoId);
+  if (error) throw new Error(error.message);
+  for (const p of passes ?? []) {
+    await admin.from("passes").update({ versao: p.versao + 1, atualizado_em: new Date().toISOString() }).eq("cliente_id", p.cliente_id);
+  }
+  await atualizarWalletDoEstabelecimento((passes ?? []).map((p) => p.cliente_id));
 }

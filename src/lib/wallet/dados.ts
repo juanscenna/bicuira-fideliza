@@ -43,7 +43,7 @@ export type DadosPass = {
 };
 
 const CAMPOS =
-  "id, nome, codigo, plano_tipo, carimbos_atuais, saldo, token_cartao, anonimizado_em, estabelecimento_id, " +
+  "id, nome, codigo, plano_tipo, carimbos_atuais, regra_meta, regra_recompensa, saldo, token_cartao, anonimizado_em, estabelecimento_id, " +
   "estabelecimentos (slug, nome, logo_path, cor_primaria, cor_secundaria, gasto_minimo_centavos, tipo_negocio, ativo, modelo, pontos_por_real, visual), " +
   "passes (serial, apple_auth_token, google_object_id, versao, atualizado_em, mensagem_atual)";
 
@@ -53,6 +53,8 @@ type Linha = {
   codigo: string;
   plano_tipo: "morador" | "turista";
   carimbos_atuais: number;
+  regra_meta: number | null;
+  regra_recompensa: string | null;
   saldo: number;
   token_cartao: string;
   anonimizado_em: string | null;
@@ -74,7 +76,8 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
       ? supabaseAdmin().from("premios").select("id, nome, pontos").eq("estabelecimento_id", linha.estabelecimento_id).eq("ativo", true).order("pontos")
       : Promise.resolve({ data: [] as { id: string; nome: string; pontos: number }[] }),
   ]);
-  const meta = plano?.carimbos_meta ?? 10;
+  // quem estava juntando quando a regra mudou termina na antiga
+  const meta = linha.regra_meta ?? plano?.carimbos_meta ?? 10;
   const tema = TEMAS[temaDo(e.slug)];
   const visual = temaDo(e.slug) === "basico" ? lerVisual(e.visual, linha.estabelecimento_id) : null;
   const estilo = visual ? estiloDo(visual) : null;
@@ -93,7 +96,7 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
     plano: linha.plano_tipo,
     carimbos: Math.min(linha.carimbos_atuais, meta),
     meta,
-    recompensa: plano?.recompensa_texto ?? "",
+    recompensa: linha.regra_recompensa ?? plano?.recompensa_texto ?? "",
     gastoMinimoCentavos: e.gasto_minimo_centavos,
     porEstadia: e.tipo_negocio === "pousada",
     modelo: pontos ? "pontos" : "selos",

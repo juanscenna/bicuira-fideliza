@@ -61,7 +61,7 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
       className="flex max-w-3xl flex-col gap-8"
     >
       <div className="flex flex-col gap-8">
-        <Secao titulo="Informações básicas" descricao="O visual da página e do cartão é feito sob medida pela Bicuíra, fora deste formulário.">
+        <Secao titulo="Informações básicas" descricao="O visual do cartão é montado em “Montar o cartão”, fora deste formulário.">
           <Campo
             id="nome"
             name="nome"
@@ -169,7 +169,7 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
           ) : null}
         </Secao>
 
-        <Secao titulo="Planos e regras" descricao="O dono vê estas regras, mas não pode mudá-las.">
+        <Secao titulo="Planos e regras" descricao="Meta ou recompensa nova vale no próximo cartão: quem já está juntando termina na antiga.">
           {erros.planos ? <Aviso>{erros.planos}</Aviso> : null}
           <div className="grid gap-4 sm:grid-cols-2">
             <EditorPlano tipo="morador" titulo="Moradores" plano={morador} onChange={setMorador} erros={erros} soAtivo={pontos} />

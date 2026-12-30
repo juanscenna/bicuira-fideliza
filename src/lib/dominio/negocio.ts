@@ -1,14 +1,17 @@
 // Tipo de negócio: define a configuração inicial e o vocabulário do painel.
-// Restaurante, café e bar dão selo por gasto mínimo; pousada dá selo por estadia (valor opcional).
+// Todos dão selo por visita, com gasto mínimo opcional; pousada dá selo por estadia (valor opcional).
 import type { DadosEstabelecimento } from "./estabelecimento";
 
-export type TipoNegocio = "restaurante" | "cafe" | "bar" | "pousada";
+export type TipoNegocio = "restaurante" | "cafe" | "bar" | "pousada" | "sorveteria" | "beleza" | "loja";
 
 export const TIPOS_NEGOCIO: Record<TipoNegocio, string> = {
   restaurante: "Restaurante",
   cafe: "Café ou padaria",
   bar: "Bar",
   pousada: "Pousada",
+  sorveteria: "Sorveteria ou açaí",
+  beleza: "Salão ou barbearia",
+  loja: "Loja ou outro",
 };
 
 export const ehTipoNegocio = (v: unknown): v is TipoNegocio => typeof v === "string" && Object.hasOwn(TIPOS_NEGOCIO, v);
@@ -44,5 +47,24 @@ export const PADRAO_POR_NEGOCIO: Record<TipoNegocio, Padrao> = {
     dias_inatividade: null,
     morador: { ativo: false, carimbos_meta: 3, recompensa_texto: "1 café da manhã" },
     turista: { ativo: true, carimbos_meta: 3, recompensa_texto: "1 café da manhã" },
+  },
+  sorveteria: {
+    gasto_minimo_centavos: 1000,
+    dias_inatividade: 30,
+    morador: { ativo: true, carimbos_meta: 10, recompensa_texto: "1 casquinha" },
+    turista: { ativo: true, carimbos_meta: 5, recompensa_texto: "1 casquinha" },
+  },
+  // cada atendimento conta: sem gasto mínimo
+  beleza: {
+    gasto_minimo_centavos: 0,
+    dias_inatividade: 60,
+    morador: { ativo: true, carimbos_meta: 10, recompensa_texto: "1 corte" },
+    turista: { ativo: true, carimbos_meta: 5, recompensa_texto: "1 corte" },
+  },
+  loja: {
+    gasto_minimo_centavos: 5000,
+    dias_inatividade: 60,
+    morador: { ativo: true, carimbos_meta: 10, recompensa_texto: "1 brinde" },
+    turista: { ativo: true, carimbos_meta: 5, recompensa_texto: "1 brinde" },
   },
 };

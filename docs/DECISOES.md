@@ -191,3 +191,4 @@ Decisões que não estavam no documento original (`prompt-bicuira-fideliza.md`).
    - **Botões afundam ao toque** (regra em `globals.css`; link com cara de botão usa a classe `toque`).
    - Página não encontrada, erro e carregamento têm tela própria, em português.
    - Mudança no painel se confere também nos temas dos clientes: as cores são trocadas por CSS e um texto pode sumir no fundo.
+109. **Editor do cartão com regras (30/12/2026):** quatro passos (Modelo, Cores, Regras, Conferir) e sete tipos de negócio (entraram sorveteria, salão e loja). Regra nova de selos vale no próximo cartão, inclusive quando mudada pelo `/admin`. Prêmio de pontos mais caro ou retirado espera 30 dias (sugestão nossa, a confirmar com o Juan). Detalhes em `docs/EDITOR-CARTAO.md`. O Juan decidiu publicar tudo de uma vez, no fim.

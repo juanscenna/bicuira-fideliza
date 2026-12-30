@@ -7,6 +7,7 @@ import { googleConfigurado } from "./config";
 import { listaPremios, progresso, regras, statusRecompensa } from "./conteudo";
 import type { DadosPass } from "./dados";
 import { TEMAS, temaDo } from "@/temas/config";
+import { assinatura } from "./assinatura";
 
 const API = "https://walletobjects.googleapis.com/walletobjects/v1";
 
@@ -39,12 +40,6 @@ async function chamar<T>(metodo: "GET" | "POST" | "PATCH" | "PUT", caminho: stri
 
 /** Muda quando a escada de prêmios muda (a imagem da barra fica em cache por 1 ano). */
 const assinaturaPremios = (d: Pick<DadosPass, "premios">) => assinatura(d.premios.map((p) => `${p.nome}:${p.pontos}`).join("|"));
-
-function assinatura(texto: string) {
-  let h = 0;
-  for (const c of texto) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return h.toString(36);
-}
 
 /** Muda a cada publicação no editor; vazio para os temas do código (os endereços deles não mudam). */
 const assinaturaVisual = (d: Pick<DadosPass, "visual">) => (d.visual ? `-${assinatura(JSON.stringify(Object.entries(d.visual).sort()))}` : "");

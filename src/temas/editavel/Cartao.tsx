@@ -1,6 +1,7 @@
 import { Check, Gift } from "lucide-react";
 import { situacaoPontos } from "@/lib/dominio/pontos";
 import type { PropsCartao, EstabTema } from "../tipos";
+import { urlLogo } from "@/lib/logo";
 import { DESENHO_SELO } from "./icones";
 import { FONTES_EDITAVEL } from "./fontes";
 import { estiloDo, type Estilo, type ModeloVisual, type Visual } from "./visual";
@@ -79,7 +80,9 @@ function Quadro({ compacto, estab, visual: v, cliente, qrSvg, titulo, numero, ch
   const e = estiloDo(v);
   const praia = v.modelo === "praia";
   const cafe = v.modelo === "cafe";
-  const topo = praia ? { background: e.acento, color: e.sobreAcento } : undefined;
+  // no mar da Praia ou sobre foto, os textos do topo usam uma cor só
+  const corTopo = v.foto ? "#FFFFFF" : praia ? e.sobreAcento : null;
+  const topo = corTopo ? { background: v.foto ? "#1C1C1C" : e.acento, color: corTopo } : undefined;
   return (
     <article
       aria-label={`${titulo} ${estab.nome}`}
@@ -88,18 +91,25 @@ function Quadro({ compacto, estab, visual: v, cliente, qrSvg, titulo, numero, ch
     >
       {v.modelo === "limpo" ? <div aria-hidden className="h-2" style={{ background: e.destaque }} /> : null}
       {cafe ? <div aria-hidden className="pointer-events-none absolute inset-2 rounded-2xl border-2 border-dashed" style={{ borderColor: `${e.acento}59` }} /> : null}
-      <header className={`relative px-6 pt-6 ${praia ? "pb-14" : "pb-1"}`} style={topo}>
-        {praia ? <Mar sol={v.destaque ?? "#F6B24A"} areia={e.fundo} onda={e.sobreAcento} /> : null}
+      <header className={`relative px-6 pt-6 ${v.foto ? "pb-6" : praia ? "pb-14" : "pb-1"}`} style={topo}>
+        {v.foto ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={urlLogo(v.foto)!} alt="" className="absolute inset-0 size-full object-cover" />
+            {/* véu que mantém 4,5:1 no texto branco até sobre foto branca */}
+            <span aria-hidden className="absolute inset-0 bg-black/55" />
+          </>
+        ) : praia ? <Mar sol={v.destaque ?? "#F6B24A"} areia={e.fundo} onda={e.sobreAcento} /> : null}
         <div className="relative flex items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <Logo estab={estab} v={v} e={e} />
-            <p className={`mt-2 text-xl leading-tight [overflow-wrap:anywhere] ${FONTE[v.modelo]}`}>{estab.nome}</p>
-            <p className="text-xs" style={praia ? undefined : { color: e.suave }}>{titulo}</p>
           </div>
-          <p className={`shrink-0 leading-none tabular-nums ${v.modelo === "escuro" ? "text-7xl" : "text-5xl"} ${FONTE[v.modelo]}`} style={praia ? undefined : { color: e.acento }}>
-            <NumeroPraia ativo={praia} cor={e.sobreAcento}>{numero}</NumeroPraia>
+          <p className={`shrink-0 leading-none tabular-nums ${v.modelo === "escuro" ? "text-7xl" : "text-5xl"} ${FONTE[v.modelo]}`} style={corTopo ? undefined : { color: e.acento }}>
+            <NumeroTopo cor={corTopo}>{numero}</NumeroTopo>
           </p>
         </div>
+        <p className={`relative mt-2 text-xl leading-tight [overflow-wrap:anywhere] ${FONTE[v.modelo]}`}>{estab.nome}</p>
+        <p className="relative text-xs" style={corTopo ? undefined : { color: e.suave }}>{titulo}</p>
       </header>
       <div className={`relative px-6 ${praia ? "pt-2" : "pt-5"} ${compacto ? "pb-6" : ""}`}>{children}</div>
       {compacto ? null : <div className="relative m-6 mt-5 flex items-center gap-4 rounded-2xl bg-white p-3 text-[#111]">
@@ -114,16 +124,16 @@ function Quadro({ compacto, estab, visual: v, cliente, qrSvg, titulo, numero, ch
   );
 }
 
-/** Na praia o número fica sobre a cor da casa: a parte apagada ("/10") acompanha o texto do topo. */
-function NumeroPraia({ ativo, cor, children }: { ativo: boolean; cor: string; children: React.ReactNode }) {
-  return ativo ? <span className="[&>span]:!text-current" style={{ color: cor }}>{children}</span> : <>{children}</>;
+/** Sobre a cor da casa ou sobre a foto, a parte apagada do número ("/10") acompanha o texto do topo. */
+function NumeroTopo({ cor, children }: { cor: string | null; children: React.ReactNode }) {
+  return cor ? <span className="[&>span]:!text-current" style={{ color: cor }}>{children}</span> : <>{children}</>;
 }
 
 function Logo({ estab, v, e }: { estab: EstabTema; v: Visual; e: Estilo }) {
   if (estab.logoUrl)
     return (
       // placa branca: a logo aparece em qualquer fundo, mesmo com transparência
-      <span className={`inline-flex h-16 max-w-44 items-center rounded-xl ${v.modelo === "limpo" ? "" : "bg-white px-2.5 py-1.5"}`}>
+      <span className={`inline-flex h-16 max-w-44 items-center rounded-xl ${v.modelo === "limpo" && !v.foto ? "" : "bg-white px-2.5 py-1.5"}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={estab.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
       </span>
@@ -149,7 +159,10 @@ function Selo({ v, e, feito, ultimo, novo, giro }: { v: Visual; e: Estilo; feito
       : { border: `2px dashed ${e.suave}80`, color: e.suave };
   return (
     <span className={`flex aspect-square w-full max-w-14 items-center justify-center ${forma} ${novo ? "animate-[carimbo_600ms_ease-out]" : ""}`} style={estilo}>
-      {feito ? <Icone aria-hidden className="size-[56%]" strokeWidth={2.2} /> : ultimo ? <Gift aria-hidden className="size-1/2" /> : null}
+      {feito && v.selo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={urlLogo(v.selo)!} alt="" className="size-4/5 object-contain" />
+      ) : feito ? <Icone aria-hidden className="size-[56%]" strokeWidth={2.2} /> : ultimo ? <Gift aria-hidden className="size-1/2" /> : null}
     </span>
   );
 }

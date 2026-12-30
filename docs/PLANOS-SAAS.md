@@ -52,7 +52,7 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 
 ## 5. O que falta construir
 
-1. Editor do cartão no painel do dono (visual, prêmios e regras): ver `docs/EDITOR-CARTAO.md`.
+1. ~~Editor do cartão no painel do dono (visual, prêmios e regras)~~: construído, falta publicar. Ver `docs/EDITOR-CARTAO.md`.
 2. Autocadastro e "esqueci a senha".
 3. Limites e troca de plano; exportação pelo dono.
 4. Cobrança automática (Pix e cartão).

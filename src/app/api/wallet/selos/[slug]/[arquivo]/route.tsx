@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/lib/env";
 import { visualDoSlug } from "@/lib/visual";
 import { estiloDo, faixaDo } from "@/temas/editavel/visual";
+import { assinatura } from "@/lib/wallet/assinatura";
+import { logoEmbutida, urlLogo } from "@/lib/logo";
 import { iconeSvg } from "@/temas/editavel/tracos";
 import { TEMAS, temaDo } from "@/temas/config";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -15,7 +17,7 @@ const BARRA = 10;
  * Mostra os selos, o contador, quanto falta e a recompensa por extenso (na frente do cartão o Google corta textos longos).
  * O visual vem de `faixa` no tema (src/temas/config.ts), copiado do cartão web: o cliente vê o mesmo cartão nos dois lugares.
  */
-export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/selos/[slug]/[arquivo]">) {
+export async function GET(req: Request, { params }: RouteContext<"/api/wallet/selos/[slug]/[arquivo]">) {
   const { slug, arquivo } = await params;
   const m = /^(\d{1,2})-(\d{1,2})(?:-(morador|turista))?\.png$/.exec(arquivo);
   if (!m || !/^[a-z0-9-]{3,60}$/.test(slug)) return new Response("Não encontrado", { status: 404 });
@@ -24,15 +26,19 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/s
 
   const tema = TEMAS[temaDo(slug)];
   let f = tema.faixa;
+  let tamanhoIcone = 0.56;
   let icone: string | null = null; // selo do editor: ícone sobre a cor da casa
   let recompensa: string | null, imgFeito: string | null, imgVazio: string | null, fonte: ArrayBuffer;
   try {
     const visual = await visualDoSlug(slug);
     if (visual) {
       f = faixaDo(visual);
-      icone = iconeSvg(visual.icone, estiloDo(visual).sobreDestaque);
+      const proprio = visual.selo ? await logoEmbutida(urlLogo(visual.selo)) : null;
+      if (visual.selo && !proprio) throw new Error("selo próprio indisponível");
+      icone = proprio ?? iconeSvg(visual.icone, estiloDo(visual).sobreDestaque);
+      tamanhoIcone = proprio ? 0.8 : 0.56;
     }
-    recompensa = m[3] ? await recompensaDo(slug, m[3]) : null;
+    recompensa = m[3] ? await recompensaDo(slug, m[3], new URL(req.url).searchParams.get("v")?.split("-")[1]) : null;
     // as imagens vão embutidas (data URI): o gerador não busca endereços do próprio servidor
     [imgFeito, imgVazio] = tema.selos ? await Promise.all([embutir(tema.selos.feito), embutir(tema.selos.vazio)]) : [null, null];
     // fonte pesada (Montserrat 900, licença OFL), a mesma família dos cartões web
@@ -88,7 +94,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/s
                         <img src={(feito ? imgFeito : imgVazio)!} alt="" width={lado} height={lado} style={{ opacity: feito ? 1 : f.vazio.opacidadeSelo }} />
                       ) : feito && icone ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={icone} alt="" width={Math.round(lado * 0.56)} height={Math.round(lado * 0.56)} />
+                        <img src={icone} alt="" width={Math.round(lado * tamanhoIcone)} height={Math.round(lado * tamanhoIcone)} style={{ objectFit: "contain" }} />
                       ) : null}
                     </div>
                   );
@@ -143,15 +149,21 @@ function Presente({ cor, lado }: { cor: string; lado: number }) {
 }
 
 /** Texto da recompensa do plano (o mesmo do cartão web). Curto o bastante para 2 linhas. */
-async function recompensaDo(slug: string, plano: string) {
+async function recompensaDo(slug: string, plano: string, codigo: string | undefined) {
   const { data, error } = await supabaseAdmin()
     .from("planos")
-    .select("recompensa_texto, estabelecimentos!inner(slug)")
+    .select("recompensa_texto, estabelecimento_id, estabelecimentos!inner(slug)")
     .eq("estabelecimentos.slug", slug)
     .eq("tipo", plano)
     .maybeSingle();
   if (error) throw new Error(error.message);
-  const texto = (data?.recompensa_texto as string | undefined)?.trim();
+  let texto = (data?.recompensa_texto as string | undefined)?.trim();
+  // cartão que termina na regra antiga: o endereço traz o código da recompensa dele (nunca o texto)
+  if (data && codigo && codigo !== assinatura(data.recompensa_texto)) {
+    const antigas = await supabaseAdmin().from("clientes").select("regra_recompensa").eq("estabelecimento_id", data.estabelecimento_id).not("regra_recompensa", "is", null);
+    if (antigas.error) throw new Error(antigas.error.message);
+    texto = antigas.data.find((c) => assinatura(c.regra_recompensa) === codigo)?.regra_recompensa.trim() ?? texto;
+  }
   if (!texto) return null;
   if (texto.length <= 45) return texto;
   // corta numa palavra inteira (nunca "pess…")

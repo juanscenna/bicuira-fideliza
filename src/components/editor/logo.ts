@@ -1,20 +1,21 @@
-// Preparo da logo no navegador: reduz, converte em PNG (fotos do celular vêm com vários MB) e sugere cores.
+// Preparo das imagens no navegador: reduz e converte (fotos do celular vêm com vários MB); da logo, sugere cores.
 
-const LADO_MAX = 800;
+const LADO_MAX = { logo: 800, selo: 300, foto: 1000 };
 
-export async function prepararLogo(arquivo: File): Promise<{ png: Blob; cores: string[] }> {
-  const imagem = await createImageBitmap(arquivo);
-  const escala = Math.min(1, LADO_MAX / Math.max(imagem.width, imagem.height));
+export async function prepararImagem(arquivo: File, tipo: "logo" | "selo" | "foto"): Promise<{ imagem: Blob; cores: string[] }> {
+  const foto = tipo === "foto";
+  const original = await createImageBitmap(arquivo);
+  const escala = Math.min(1, LADO_MAX[tipo] / Math.max(original.width, original.height));
   const tela = document.createElement("canvas");
-  tela.width = Math.max(1, Math.round(imagem.width * escala));
-  tela.height = Math.max(1, Math.round(imagem.height * escala));
+  tela.width = Math.max(1, Math.round(original.width * escala));
+  tela.height = Math.max(1, Math.round(original.height * escala));
   const ctx = tela.getContext("2d", { willReadFrequently: true })!;
-  ctx.drawImage(imagem, 0, 0, tela.width, tela.height);
-  imagem.close();
-  const cores = coresPrincipais(ctx.getImageData(0, 0, tela.width, tela.height).data);
-  const png = await new Promise<Blob | null>((r) => tela.toBlob(r, "image/png"));
-  if (!png) throw new Error("conversão falhou");
-  return { png, cores };
+  ctx.drawImage(original, 0, 0, tela.width, tela.height);
+  original.close();
+  const cores = tipo === "logo" ? coresPrincipais(ctx.getImageData(0, 0, tela.width, tela.height).data) : [];
+  const imagem = await new Promise<Blob | null>((r) => tela.toBlob(r, foto ? "image/jpeg" : "image/png", 0.8));
+  if (!imagem) throw new Error("conversão falhou");
+  return { imagem, cores };
 }
 
 /** Até 4 cores marcantes da imagem, sem branco, preto e cinza. */

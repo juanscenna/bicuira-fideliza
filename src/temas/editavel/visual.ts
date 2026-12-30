@@ -21,6 +21,10 @@ export type Visual = {
   icone: IconeSelo;
   /** arquivo no bucket "logos" (sempre `<id do estabelecimento>/<nome>.png`) */
   logo: string | null;
+  /** selo desenhado para a casa (Profissional); com ele, o ícone não aparece */
+  selo: string | null;
+  /** foto no topo do cartão (Profissional), .jpg no mesmo bucket */
+  foto: string | null;
 };
 
 export type PlanoSaas = "gratis" | "essencial" | "profissional";
@@ -43,11 +47,11 @@ export const CORES_INICIAIS: Record<ModeloVisual, { cor: string; destaque: strin
 
 /** Ícone sugerido pelo tipo de negócio: o nicho muda ícone e textos, nunca o modelo. */
 export function iconeDoNegocio(tipo: string): IconeSelo {
-  return ({ cafe: "cafe", bar: "cerveja", pousada: "cama", restaurante: "prato" } as Record<string, IconeSelo>)[tipo] ?? "estrela";
+  return ({ cafe: "cafe", bar: "cerveja", pousada: "cama", restaurante: "prato", sorveteria: "sorvete", beleza: "tesoura" } as Record<string, IconeSelo>)[tipo] ?? "estrela";
 }
 
 export function visualInicial(tipo: string): Visual {
-  return { modelo: "limpo", cor: CORES_INICIAIS.limpo.cor, destaque: null, icone: iconeDoNegocio(tipo), logo: null };
+  return { modelo: "limpo", cor: CORES_INICIAIS.limpo.cor, destaque: null, icone: iconeDoNegocio(tipo), logo: null, selo: null, foto: null };
 }
 
 /** Lê um visual vindo do banco ou do navegador. `null` se algum campo não for válido. */
@@ -57,18 +61,30 @@ export function lerVisual(v: unknown, estabelecimentoId: string): Visual | null 
   const hex = (x: unknown): x is string => typeof x === "string" && /^#[0-9A-Fa-f]{6}$/.test(x);
   if (!MODELOS.includes(o.modelo as ModeloVisual) || !hex(o.cor) || !ICONES_SELO.includes(o.icone as IconeSelo)) return null;
   if (o.destaque !== null && !hex(o.destaque)) return null;
-  // a logo só pode ser um arquivo do próprio estabelecimento
-  if (o.logo !== null && !(typeof o.logo === "string" && o.logo.startsWith(`${estabelecimentoId}/`) && /^[0-9a-f-]{36}\/[0-9a-f-]{36}\.png$/.test(o.logo))) return null;
-  return { modelo: o.modelo as ModeloVisual, cor: o.cor, destaque: o.destaque as string | null, icone: o.icone as IconeSelo, logo: o.logo as string | null };
+  // imagens só podem ser arquivos do próprio estabelecimento; campo que ainda não existia no visual guardado = vazio
+  const arquivo = (x: unknown, tipo: "png" | "jpg") =>
+    x === null || x === undefined || (typeof x === "string" && x.startsWith(`${estabelecimentoId}/`) && new RegExp(`^[0-9a-f-]{36}/[0-9a-f-]{36}\\.${tipo}$`).test(x));
+  if (!arquivo(o.logo, "png") || !arquivo(o.selo, "png") || !arquivo(o.foto, "jpg")) return null;
+  const texto = (x: unknown) => (x as string | null | undefined) ?? null;
+  return { modelo: o.modelo as ModeloVisual, cor: o.cor, destaque: o.destaque as string | null, icone: o.icone as IconeSelo, logo: texto(o.logo), selo: texto(o.selo), foto: texto(o.foto) };
 }
 
 /** O que este visual usa e o plano não inclui (docs/PLANOS-SAAS.md). `null` = acordo antigo, sem limites. */
 export function bloqueios(v: Visual, plano: PlanoSaas | null): { oque: string; plano: PlanoSaas }[] {
-  if (plano !== "gratis") return [];
   const b: { oque: string; plano: PlanoSaas }[] = [];
-  if (v.modelo !== "limpo") b.push({ oque: `o modelo ${NOMES_MODELO[v.modelo].nome}`, plano: "essencial" });
-  if (v.destaque) b.push({ oque: "outra cor nos selos", plano: "essencial" });
+  if (plano === "gratis" && v.modelo !== "limpo") b.push({ oque: `o modelo ${NOMES_MODELO[v.modelo].nome}`, plano: "essencial" });
+  if (plano === "gratis" && v.destaque) b.push({ oque: "outra cor nos selos", plano: "essencial" });
+  if (plano === "gratis" || plano === "essencial") {
+    if (v.selo) b.push({ oque: "selo com desenho próprio", plano: "profissional" });
+    if (v.foto) b.push({ oque: "foto no cartão", plano: "profissional" });
+  }
   return b;
+}
+
+/** O mesmo visual, só com o que o plano inclui. */
+export function visualNoPlano(v: Visual, plano: PlanoSaas): Visual {
+  const semExtras = plano === "profissional" ? v : { ...v, selo: null, foto: null };
+  return plano === "gratis" ? { ...semExtras, modelo: "limpo", destaque: null } : semExtras;
 }
 
 /** Mistura duas cores (0 = a, 1 = b). */

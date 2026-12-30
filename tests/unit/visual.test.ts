@@ -3,10 +3,10 @@ import { contraste } from "@/lib/tema";
 import { tamanhoPng } from "@/lib/dominio/png";
 import { DESENHO_SELO } from "@/temas/editavel/icones";
 import { iconeSvg } from "@/temas/editavel/tracos";
-import { bloqueios, estiloDo, faixaDo, ICONES_SELO, lerVisual, MODELOS, visualInicial, type Visual } from "@/temas/editavel/visual";
+import { bloqueios, estiloDo, faixaDo, ICONES_SELO, lerVisual, MODELOS, visualInicial, visualNoPlano, type Visual } from "@/temas/editavel/visual";
 
 const ID = "e0000000-0000-4000-8000-000000000001";
-const base: Visual = { modelo: "limpo", cor: "#1F6F5C", destaque: null, icone: "cafe", logo: null };
+const base: Visual = { modelo: "limpo", cor: "#1F6F5C", destaque: null, icone: "cafe", logo: null, selo: null, foto: null };
 
 describe("visual do editor", () => {
   it("mantém os textos legíveis com qualquer cor, em todos os modelos", () => {
@@ -43,6 +43,21 @@ describe("visual do editor", () => {
     expect(bloqueios(base, "gratis")).toEqual([]);
     expect(bloqueios(completo, "gratis").map((b) => b.plano)).toEqual(["essencial", "essencial"]);
     for (const plano of ["essencial", "profissional", null] as const) expect(bloqueios(completo, plano)).toEqual([]);
+  });
+
+  it("selo próprio e foto são do Profissional, e saem ao usar só o que o plano inclui", () => {
+    const criado: Visual = { ...base, modelo: "praia", selo: `${ID}/a0000000-0000-4000-8000-00000000000a.png`, foto: `${ID}/a0000000-0000-4000-8000-00000000000b.jpg` };
+    expect(lerVisual(criado, ID)).toEqual(criado);
+    expect(lerVisual({ ...criado, foto: criado.selo }, ID)).toBeNull();
+    expect(bloqueios(criado, "essencial").map((b) => b.plano)).toEqual(["profissional", "profissional"]);
+    for (const plano of ["profissional", null] as const) expect(bloqueios(criado, plano)).toEqual([]);
+    for (const plano of ["gratis", "essencial"] as const) expect(bloqueios(visualNoPlano(criado, plano), plano)).toEqual([]);
+    expect(visualNoPlano(criado, "essencial").modelo).toBe("praia");
+  });
+
+  it("lê visual guardado antes de existirem selo e foto", () => {
+    const antigo = { modelo: base.modelo, cor: base.cor, destaque: base.destaque, icone: base.icone, logo: base.logo };
+    expect(lerVisual(antigo, ID)).toEqual(base);
   });
 
   it("tem desenho para todos os ícones, no cartão e no Wallet", () => {

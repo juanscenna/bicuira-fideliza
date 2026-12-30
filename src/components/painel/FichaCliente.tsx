@@ -546,7 +546,7 @@ function TrocarPlano({
         <Dialogo aberto={aberto} aoFechar={() => setAberto(false)} titulo={`Trocar para ${t(NOME_PLANO[outro.tipo as Plano])}?`}>
           <ul className="list-disc pl-6 text-lg">
             <li>
-              Nova regra: {outro.carimbos_meta} carimbos = {outro.recompensa_texto}.
+              Nova regra: {outro.carimbos_meta} selos = {outro.recompensa_texto}.
             </li>
             <li>
               Selos: {Math.min(cliente.carimbos, cliente.meta)} → {Math.min(cliente.carimbos, outro.carimbos_meta)}

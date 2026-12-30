@@ -1,4 +1,4 @@
-// Vocabulário do painel do dono por tipo de negócio (restaurante, café, bar, pousada), com ajustes
+// Vocabulário do painel do dono por tipo de negócio (restaurante, café, bar, pousada, sorveteria, salão, loja), com ajustes
 // opcionais por tema. Ex.: pousada: visita → hospedagem, caixa → recepção, sem valor gasto.
 import { AUTOMATICAS, AUTOMATICAS_PONTOS, textoAutomatico, type TipoAutomatica } from "@/lib/notificacoes/regras";
 import type { TipoNegocio } from "@/lib/dominio/negocio";
@@ -86,6 +86,20 @@ const POR_NEGOCIO: Record<TipoNegocio, Partial<Termos>> = {
     exemploMensagem: "Ex.: Hoje tem happy hour até as 20h!",
   },
   pousada: POUSADA,
+  sorveteria: {
+    trocas: { "do restaurante": "da sorveteria", "o restaurante": "a sorveteria", restaurante: "sorveteria" },
+    exemploMensagem: "Ex.: Hoje tem sabor novo na vitrine!",
+  },
+  beleza: {
+    trocas: { "do restaurante": "do salão", "o restaurante": "o salão", restaurante: "salão" },
+    descricao: "O que foi feito",
+    exemploMensagem: "Ex.: Temos horários livres nesta semana. Marque o seu!",
+  },
+  loja: {
+    trocas: { "do restaurante": "da loja", "o restaurante": "a loja", restaurante: "loja" },
+    descricao: "O que foi comprado",
+    exemploMensagem: "Ex.: Chegou novidade na loja!",
+  },
 };
 
 /** Ajustes de um tema em cima do tipo de negócio (ex.: citar a praia da pousada). */

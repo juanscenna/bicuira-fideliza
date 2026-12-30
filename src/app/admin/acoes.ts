@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { atualizarWalletDoEstabelecimento, sincronizarGoogleDoEstabelecimento } from "@/lib/wallet";
+import { atualizarCartoesDaCasa, sincronizarGoogleDoEstabelecimento } from "@/lib/wallet";
 import { redirect } from "next/navigation";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
@@ -128,12 +128,7 @@ export async function salvarEstabelecimento(
 
   if (id) {
     // nome ou regras mudaram: os cartões no Wallet precisam ser atualizados
-    const admin = supabaseAdmin();
-    const { data: passes } = await admin.from("passes").select("cliente_id, versao").eq("estabelecimento_id", id);
-    for (const p of passes ?? []) {
-      await admin.from("passes").update({ versao: p.versao + 1, atualizado_em: new Date().toISOString() }).eq("cliente_id", p.cliente_id);
-    }
-    after(() => atualizarWalletDoEstabelecimento((passes ?? []).map((p) => p.cliente_id)));
+    after(() => atualizarCartoesDaCasa(id).catch((erro) => console.error("[admin] cartões", erro)));
   }
 
   revalidatePath("/admin");
@@ -154,7 +149,7 @@ async function salvarPremios(supabase: Awaited<ReturnType<typeof supabaseServido
     if (r.error) return r.error.message;
   }
   for (const p of premios) {
-    const linha = { estabelecimento_id: estabelecimentoId, nome: p.nome.trim(), pontos: p.pontos, ativo: p.ativo };
+    const linha = { estabelecimento_id: estabelecimentoId, nome: p.nome.trim(), pontos: p.pontos, ativo: p.ativo, pontos_novo: null, mudanca_em: null };
     const r = p.id && (atuais ?? []).some((a) => a.id === p.id)
       ? await supabase.from("premios").update(linha).eq("id", p.id).eq("estabelecimento_id", estabelecimentoId)
       : await supabase.from("premios").insert(linha);
