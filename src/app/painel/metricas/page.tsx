@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { Info } from "lucide-react";
+import { BellRing, Info } from "lucide-react";
 import { exigirDono } from "@/lib/auth";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
@@ -7,7 +6,7 @@ import { formatarReais } from "@/lib/dominio/dinheiro";
 import { diasAtras } from "@/lib/dominio/datas";
 import { alcanceAvisos } from "@/lib/alcance-avisos";
 import { walletVisivel } from "@/lib/wallet/config";
-import { BellRing } from "lucide-react";
+import { Indicadores, Segmentado } from "@/components/painel/Indicadores";
 import { ConsumoDados, SelosDados, type ConsumoMes, type SelosMes } from "@/components/painel/SelosDados";
 
 type M = {
@@ -24,6 +23,8 @@ type M = {
 
 const PERIODOS = { "7": "7 dias", "30": "30 dias", "90": "90 dias", tudo: "Tudo" } as const;
 const PUBLICOS = { todos: "Todos", morador: "Moradores", turista: "Turistas" } as const;
+/** soTabela: já aparece no destaque do topo, então só entra na comparação */
+type Linha = { rotulo: string; explicacao: string; valor: (x: M) => string; soTabela?: boolean };
 type Periodo = keyof typeof PERIODOS;
 type Publico = keyof typeof PUBLICOS;
 
@@ -61,14 +62,16 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
 
   const link = (mudar: Record<string, string>) => `/painel/metricas?${new URLSearchParams({ periodo, publico, ...mudar })}`;
 
-  const indicadores: { rotulo: string; explicacao: string; valor: (x: M) => string }[] = ([
+  const indicadores: Linha[] = ([
     { rotulo: "Clientes cadastrados", explicacao: "Novos cartões criados no período.", valor: (x) => String(x.clientes_cadastrados) },
     {
+      soTabela: true,
       rotulo: "Clientes que retornaram",
       explicacao: "Clientes com uma visita registrada no período que não foi a primeira deles.",
       valor: (x) => String(x.clientes_que_retornaram),
     },
     {
+      soTabela: true,
       rotulo: "Taxa de retorno",
       explicacao: "Dos clientes com visita registrada no período, quantos já tinham vindo antes.",
       valor: (x) => pct(x.clientes_que_retornaram, x.clientes_com_visita),
@@ -93,27 +96,71 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
       explicacao: "Sem visita há mais dias que o limite do programa. Não depende do período.",
       valor: (x) => String(x.clientes_inativos),
     },
-  ] as { rotulo: string; explicacao: string; valor: (x: M) => string }[]).map((i) => ({ ...i, rotulo: t(i.rotulo), explicacao: t(i.explicacao) }));
+  ] as Linha[]).map((i) => ({ ...i, rotulo: t(i.rotulo), explicacao: t(i.explicacao) }));
 
   return (
     <div className="flex flex-col gap-6">
       <h1 className="font-display text-4xl text-restinga">Métricas</h1>
 
-      {pontos ? (
-        <ConsumoDados
-          meses={(consumo?.data ?? []) as ConsumoMes[]}
-          percentual={Number(config?.data?.percentual_consumo ?? 1.5)}
-          explicacao={t("Soma dos valores registrados nas visitas dos clientes do cartão no mês, sem as removidas.")}
-        />
-      ) : (
-        <SelosDados
-          meses={(selos.data ?? []) as SelosMes[]}
-          explicacao={t("Selos ganhos pelos clientes no mês (visitas e +1 manual), já descontados os desfeitos e removidos. Base da cobrança mensal.")}
-        />
-      )}
+      <div className="flex flex-col gap-3">
+        <Segmentado rotulo="Período" itens={PERIODOS} atual={periodo} href={(k) => link({ periodo: k })} />
+        {doisPlanos ? <Segmentado rotulo="Público" itens={PUBLICOS} atual={publico} href={(k) => link({ publico: k })} /> : null}
+      </div>
+
+      <section aria-label={t("Clientes que retornaram")} className="flex flex-col gap-1 rounded-2xl bg-restinga p-5 text-areia">
+        <p className="font-display text-6xl leading-none tabular-nums">{m.clientes_que_retornaram}</p>
+        <p className="text-xl font-semibold">{m.clientes_que_retornaram === 1 ? "cliente voltou" : "clientes voltaram"}</p>
+        <p>
+          {m.clientes_com_visita > 0
+            ? `${pct(m.clientes_que_retornaram, m.clientes_com_visita)} de quem veio no período já tinha vindo antes.`
+            : t("Ainda não há visitas neste período.")}
+        </p>
+      </section>
+
+      <Indicadores
+        itens={[
+          ...indicadores.filter((i) => !i.soTabela).map((i) => ({ ...i, valor: i.valor(m) })),
+          // selos dados no período (todos os clientes; base da cobrança). Pontos: a base é o consumo, no bloco abaixo
+          ...(pontos
+            ? []
+            : [{ rotulo: "Selos dados", valor: String(selosNoPeriodo), explicacao: t("Selos ganhos no período por todos os clientes, já descontados os desfeitos e removidos.") }]),
+        ]}
+      />
+
+      {doisPlanos ? (
+        <section aria-labelledby="titulo-comparacao" className="flex flex-col gap-3">
+          <h2 id="titulo-comparacao" className="font-display text-2xl text-restinga">
+            Moradores × turistas
+          </h2>
+          <div className="overflow-x-auto rounded-2xl bg-white">
+            <table className="w-full text-left text-sm sm:text-base">
+              <caption className="sr-only">Indicadores separados por plano, período {PERIODOS[periodo]}</caption>
+              <thead>
+                <tr className="border-b border-carvao/10 text-sm text-carvao/80">
+                  <th scope="col" className="p-3 font-semibold">Indicador</th>
+                  <th scope="col" className="p-3 text-right font-semibold">Moradores</th>
+                  <th scope="col" className="p-3 text-right font-semibold">Turistas</th>
+                  <th scope="col" className="hidden p-3 text-right font-semibold sm:table-cell">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {indicadores.map((i) => (
+                  <tr key={i.rotulo} className="border-b border-carvao/5 last:border-0">
+                    <th scope="row" className="p-3 font-medium">{i.rotulo}</th>
+                    <td className="p-3 text-right whitespace-nowrap tabular-nums">{i.valor(morador)}</td>
+                    <td className="p-3 text-right whitespace-nowrap tabular-nums">{i.valor(turista)}</td>
+                    <td className="hidden p-3 text-right font-semibold whitespace-nowrap tabular-nums sm:table-cell">{i.valor(todos)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-carvao/80">O plano considerado é o atual de cada cliente.</p>
+        </section>
+      ) : null}
 
       <section aria-labelledby="titulo-alcance" className="flex flex-col gap-2 rounded-2xl bg-white p-5">
-        <h2 id="titulo-alcance" className="flex items-center gap-2 font-semibold text-restinga">
+        <h2 id="titulo-alcance" className="flex items-start gap-2 font-semibold text-restinga">
           <BellRing aria-hidden className="size-5 shrink-0" /> Clientes que recebem avisos no celular (agora)
         </h2>
         <p className="flex flex-wrap items-baseline gap-x-2">
@@ -131,62 +178,20 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
         </p>
       </section>
 
-      <div className="flex flex-col gap-3">
-        <Segmentado rotulo="Período" itens={PERIODOS} atual={periodo} href={(k) => link({ periodo: k })} />
-        {doisPlanos ? <Segmentado rotulo="Público" itens={PUBLICOS} atual={publico} href={(k) => link({ publico: k })} /> : null}
-      </div>
+      {pontos ? (
+        <ConsumoDados
+          meses={(consumo?.data ?? []) as ConsumoMes[]}
+          percentual={Number(config?.data?.percentual_consumo ?? 1.5)}
+          explicacao={t("Soma dos valores registrados nas visitas dos clientes do cartão no mês, sem as removidas.")}
+        />
+      ) : (
+        <SelosDados
+          meses={(selos.data ?? []) as SelosMes[]}
+          explicacao={t("Selos ganhos pelos clientes no mês (visitas e +1 manual), já descontados os desfeitos e removidos. Base da cobrança mensal.")}
+        />
+      )}
 
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {indicadores.map((i) => (
-          <div key={i.rotulo} className="flex flex-col gap-1 rounded-2xl bg-white p-4 sm:p-5">
-            <dt className="text-sm leading-snug font-semibold text-restinga sm:text-base">{i.rotulo}</dt>
-            <dd className="order-first font-display text-2xl leading-tight text-carvao tabular-nums sm:text-4xl">{i.valor(m)}</dd>
-            <dd className="text-[13px] leading-snug text-carvao/80 sm:text-sm">{i.explicacao}</dd>
-          </div>
-        ))}
-        {/* selos dados no período (todos os clientes; base da cobrança). Pontos: a base é o consumo, no bloco acima */}
-        {pontos ? null : (
-          <div className="flex flex-col gap-1 rounded-2xl bg-white p-4 sm:p-5">
-            <dt className="text-sm leading-snug font-semibold text-restinga sm:text-base">Selos dados</dt>
-            <dd className="order-first font-display text-2xl leading-tight text-carvao tabular-nums sm:text-4xl">{selosNoPeriodo}</dd>
-            <dd className="text-[13px] leading-snug text-carvao/80 sm:text-sm">{t("Selos ganhos no período, já descontados os desfeitos e removidos. Base da cobrança.")}</dd>
-          </div>
-        )}
-      </dl>
-
-      {doisPlanos ? (
-        <section aria-labelledby="titulo-comparacao" className="flex flex-col gap-3">
-          <h2 id="titulo-comparacao" className="font-display text-2xl text-restinga">
-            Moradores × turistas
-          </h2>
-          <div className="overflow-x-auto rounded-2xl bg-white">
-            <table className="w-full min-w-[30rem] text-left">
-              <caption className="sr-only">Indicadores separados por plano, período {PERIODOS[periodo]}</caption>
-              <thead>
-                <tr className="border-b border-carvao/10 text-sm text-carvao/80">
-                  <th scope="col" className="p-3 font-semibold">Indicador</th>
-                  <th scope="col" className="p-3 text-right font-semibold">Moradores</th>
-                  <th scope="col" className="p-3 text-right font-semibold">Turistas</th>
-                  <th scope="col" className="p-3 text-right font-semibold">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                {indicadores.map((i) => (
-                  <tr key={i.rotulo} className="border-b border-carvao/5 last:border-0">
-                    <th scope="row" className="p-3 font-medium">{i.rotulo}</th>
-                    <td className="p-3 text-right tabular-nums">{i.valor(morador)}</td>
-                    <td className="p-3 text-right tabular-nums">{i.valor(turista)}</td>
-                    <td className="p-3 text-right font-semibold tabular-nums">{i.valor(todos)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm text-carvao/80">O plano considerado é o atual de cada cliente.</p>
-        </section>
-      ) : null}
-
-      <p className="flex items-start gap-2 rounded-2xl border-2 border-restinga/20 bg-white/60 p-4">
+      <p className="flex items-start gap-2 rounded-2xl border-2 border-restinga/20 bg-white p-4">
         <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-restinga" />
         <span>
           Os valores são os <strong>registrados no painel</strong> {t("a cada visita. Não representam o faturamento do restaurante.")} Os números mostram o que
@@ -194,37 +199,5 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
         </span>
       </p>
     </div>
-  );
-}
-
-function Segmentado<K extends string>({
-  rotulo,
-  itens,
-  atual,
-  href,
-}: {
-  rotulo: string;
-  itens: Record<K, string>;
-  atual: K;
-  href: (k: K) => string;
-}) {
-  return (
-    <nav aria-label={rotulo} className="flex items-center gap-3">
-      <span className="w-16 shrink-0 text-sm font-semibold text-carvao/80">{rotulo}</span>
-      <div className="flex flex-1 rounded-2xl bg-white p-1 sm:flex-none">
-        {(Object.keys(itens) as K[]).map((k) => (
-          <Link
-            key={k}
-            href={href(k)}
-            aria-current={atual === k ? "true" : undefined}
-            className={`flex min-h-11 flex-1 items-center justify-center rounded-xl px-3 text-sm font-semibold whitespace-nowrap sm:flex-none sm:px-4 ${
-              atual === k ? "bg-restinga text-areia" : "text-restinga"
-            }`}
-          >
-            {itens[k]}
-          </Link>
-        ))}
-      </div>
-    </nav>
   );
 }

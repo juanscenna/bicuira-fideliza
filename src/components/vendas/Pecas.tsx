@@ -29,7 +29,7 @@ export function BotaoWhatsApp({
       href={linkWhatsApp(mensagem)}
       target="_blank"
       rel="noopener"
-      className={`inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 lg:min-h-12 lg:px-6 lg:text-base transition-colors sm:w-auto ${cor}`}
+      className={`toque inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 lg:min-h-12 lg:px-6 lg:text-base transition-[scale,background-color] duration-150 sm:w-auto ${cor}`}
     >
       {children}
       <ArrowRight aria-hidden className="size-5 shrink-0" />

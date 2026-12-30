@@ -39,7 +39,7 @@ export default async function Pousadas() {
 
       <section aria-labelledby="titulo-lista" className="flex flex-col gap-3">
         <h2 id="titulo-lista" className="font-display text-2xl text-restinga">
-          <span className="capitalize">{formatarMes(inicio.slice(0, 10))}</span>
+          <span className="inline-block first-letter:uppercase">{formatarMes(inicio.slice(0, 10))}</span>
         </h2>
         {lista.length === 0 ? (
           <p className="rounded-2xl bg-white p-5">Nenhuma pousada ainda. Crie a primeira abaixo.</p>

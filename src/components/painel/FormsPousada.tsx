@@ -52,8 +52,8 @@ export function LancarGasto({ acao, focar = false }: { acao: Acao; focar?: boole
             erro={estado.erros?.valor}
           />
           <Campo id="descricao" name="descricao" rotulo="Observação (opcional)" maxLength={200} ajuda="Ex.: nome do hóspede ou quarto." />
-          <Botao type="submit" grande disabled={enviando} className="self-start">
-            {enviando ? "Lançando…" : "Lançar no cartão da pousada"}
+          <Botao type="submit" grande disabled={enviando}>
+            {enviando ? "Lançando…" : "Lançar gasto"}
           </Botao>
         </>
       )}
@@ -85,8 +85,11 @@ export function EditarPousada({
           />
           <Campo id="contato" name="contato" rotulo="Responsável e WhatsApp (opcional)" defaultValue={inicial.contato} maxLength={120} />
           <label className="flex min-h-12 items-center gap-3 font-semibold">
-            <input type="checkbox" name="ativo" defaultChecked={inicial.ativo} className="size-5 accent-restinga" />
-            Pousada ativa (desativada: não recebe lançamentos; o histórico continua)
+            <input type="checkbox" name="ativo" defaultChecked={inicial.ativo} className="size-6 shrink-0 accent-restinga" />
+            <span>
+              Pousada ativa
+              <span className="block text-sm font-normal text-carvao/80">Desativada, não recebe lançamentos. O histórico continua.</span>
+            </span>
           </label>
           <Botao type="submit" variante="secundario" disabled={enviando} className="self-start">
             {enviando ? "Salvando…" : "Salvar"}

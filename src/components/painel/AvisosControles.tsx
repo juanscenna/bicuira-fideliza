@@ -26,7 +26,7 @@ export function InterruptorAutomacao({ tipo, plano, ativa }: { tipo: TipoAutomat
       className="flex min-h-12 items-center gap-3 rounded-xl border-2 border-restinga/20 px-3 font-semibold"
     >
       <span aria-hidden className={`relative h-7 w-12 rounded-full transition ${ligada ? "bg-restinga" : "bg-carvao/25"}`}>
-        <span className={`absolute top-1 size-5 rounded-full bg-white transition-all ${ligada ? "left-6" : "left-1"}`} />
+        <span className={`absolute top-1 left-1 size-5 rounded-full bg-white transition-transform duration-200 ease-out ${ligada ? "translate-x-5" : ""}`} />
       </span>
       {rotulo}: {ligada ? "ligada" : "desligada"}
     </button>

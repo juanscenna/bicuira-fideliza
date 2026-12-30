@@ -144,7 +144,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           </p>
         ) : recuperado ? (
           <p role="status" className="rounded-2xl border-2 border-neutral-900 bg-white p-4 text-lg font-semibold">
-            Este telefone já tinha um cartão: aqui está ele, com seus {pontos ? "pontos" : "carimbos"}.
+            Este telefone já tinha um cartão: aqui está ele, com seus {pontos ? "pontos" : "selos"}.
           </p>
         ) : null}
 
@@ -164,13 +164,14 @@ export default async function PaginaCartao({ params, searchParams }: P) {
 
         {chavePush ? <AtivarAvisos token={token} slug={slug} chavePublica={chavePush} titulo={tituloAvisos} /> : null}
 
+        {novo ? null : <PreferenciaNovidades inicial={novidades} nomeEstabelecimento={estab.nome} acao={acaoNovidades} />}
+
         {walletAcima ? null : wallet}
 
         <section aria-labelledby="titulo-wallet" className="flex flex-col gap-3">
           <h2 id="titulo-wallet" className="text-xl font-bold">
             Guarde no celular
           </h2>
-          {novo ? null : <PreferenciaNovidades inicial={novidades} nomeEstabelecimento={estab.nome} acao={acaoNovidades} />}
           <SalvarNaTelaInicial />
         </section>
 
@@ -197,14 +198,14 @@ export default async function PaginaCartao({ params, searchParams }: P) {
               </li>
               <li>
                 {estab.porEstadia
-                  ? "Cada hospedagem ganha 1 carimbo."
+                  ? "Cada hospedagem ganha 1 selo."
                   : estab.gasto_minimo_centavos > 0
-                    ? `Visitas a partir de ${formatarReais(estab.gasto_minimo_centavos)} ganham 1 carimbo.`
-                    : "Cada visita ganha 1 carimbo."}
+                    ? `Visitas a partir de ${formatarReais(estab.gasto_minimo_centavos)} ganham 1 selo.`
+                    : "Cada visita ganha 1 selo."}
               </li>
               {plano ? (
                 <li>
-                  Com {plano.carimbos_meta} carimbos você ganha: <strong>{plano.recompensa_texto}</strong>.
+                  Com {plano.carimbos_meta} selos você ganha: <strong>{plano.recompensa_texto}</strong>.
                 </li>
               ) : null}
               <li>A recompensa é entregue {estab.porEstadia ? "na recepção" : "no balcão"} e o cartão começa de novo.</li>
@@ -213,10 +214,10 @@ export default async function PaginaCartao({ params, searchParams }: P) {
           <p className="mt-2 text-sm text-neutral-600">
             Guarde este link: é o seu cartão. Trocou de celular? Abra de novo com o mesmo celular e o seu primeiro nome.
           </p>
-          <Link href={`/${slug}/privacidade`} className="mt-2 self-start text-sm font-semibold underline underline-offset-2">
+          <Link href={`/${slug}/privacidade`} className="mt-2 inline-flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-2">
             Política de privacidade
           </Link>
-          <Link href={`/${slug}?novo=1`} className="self-start text-sm underline underline-offset-2">
+          <Link href={`/${slug}?novo=1`} className="inline-flex min-h-11 items-center self-start text-sm underline underline-offset-2">
             Não é o seu cartão? Criar outro
           </Link>
         </section>

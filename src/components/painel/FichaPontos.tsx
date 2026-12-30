@@ -112,7 +112,7 @@ export function FichaPontos({
     <div className="flex flex-col gap-6">
       {/* Identificação */}
       <header className="flex flex-col gap-1">
-        <h1 className="font-display text-4xl leading-tight text-restinga">{cliente.nome}</h1>
+        <h1 className="font-display text-3xl leading-tight break-words text-restinga sm:text-4xl">{cliente.nome}</h1>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
           <span className="font-mono font-semibold tracking-wider">{cliente.codigo}</span>
           <span aria-hidden className="text-carvao/40">·</span>
@@ -304,7 +304,7 @@ export function FichaPontos({
       {aviso ? (
         <div
           role="status"
-          className={`fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-lg items-center gap-3 rounded-2xl px-4 py-3 shadow-lg md:bottom-6 ${
+          className={`fixed inset-x-3 bottom-[calc(1rem+var(--barra))] z-40 mx-auto flex max-w-lg items-center gap-3 rounded-2xl px-4 py-3 shadow-lg md:bottom-6 ${
             aviso.tipo === "ok" ? "bg-carvao text-areia" : "border-2 border-sol bg-white text-carvao"
           }`}
         >

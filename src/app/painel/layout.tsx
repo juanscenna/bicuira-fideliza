@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { exigirDono } from "@/lib/auth";
 import { Moldura } from "@/components/painel/Moldura";
 import type { ItemMenu } from "@/components/painel/Navegacao";
@@ -11,6 +11,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const { estabelecimento } = await exigirDono();
   return { title: "Painel", icons: iconesDo(estabelecimento.slug) };
 }
+
+// o menu de baixo desconta a barra do iPhone (env(safe-area-inset-bottom) só vale com "cover")
+export const viewport: Viewport = { viewportFit: "cover" };
 
 const MENU: ItemMenu[] = [
   { href: "/painel", rotulo: "Início", icone: "inicio" },
@@ -28,8 +31,11 @@ export default async function PainelLayout({ children }: LayoutProps<"/painel">)
   // casas com tema feito no código não usam o editor
   const itens = [...MENU, ...(tema === "basico" ? [CARTAO] : []), ...(estabelecimento.parceiros_ativo ? [POUSADAS] : [])];
 
+  // barra do celular: até 5 itens. Com Pousadas ligada, o Cartão sai dela e fica como atalho no Início
+  const itensCelular = itens.length > 5 ? itens.filter((i) => i !== CARTAO) : itens;
+
   return (
-    <Moldura titulo={estabelecimento.nome} subtitulo="Painel do estabelecimento" itens={itens} raiz="/painel" tema={PAINEIS[tema]}>
+    <Moldura titulo={estabelecimento.nome} subtitulo="Painel do estabelecimento" itens={itens} itensCelular={itensCelular} raiz="/painel" tema={PAINEIS[tema]}>
       {estabelecimento.ativo ? (
         <ProvedorTermos termos={termosDo(estabelecimento)}>{children}</ProvedorTermos>
       ) : (

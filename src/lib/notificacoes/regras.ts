@@ -27,7 +27,7 @@ export function decidirEnvio(origem: Origem, h: HistoricoCliente, maxSemana: num
 export type TipoAutomatica = "falta_pouco" | "recompensa_disponivel" | "sentimos_falta" | "recompensa_esquecida";
 
 export const AUTOMATICAS: Record<TipoAutomatica, { titulo: string; quando: string }> = {
-  falta_pouco: { titulo: "Falta pouco", quando: "Quando o cliente fica a 1 carimbo da recompensa." },
+  falta_pouco: { titulo: "Falta pouco", quando: "Quando o cliente fica a 1 selo da recompensa." },
   recompensa_disponivel: { titulo: "Recompensa disponível", quando: "Quando o cartão completa." },
   sentimos_falta: {
     titulo: "Sentimos sua falta",
@@ -49,11 +49,11 @@ export const AUTOMATICAS_PONTOS: Partial<Record<TipoAutomatica, { titulo: string
 export function textoAutomatico(tipo: TipoAutomatica, c: { recompensa: string; carimbos: number; meta: number }) {
   switch (tipo) {
     case "falta_pouco":
-      return `Falta só 1 carimbo para você ganhar ${c.recompensa}!`;
+      return `Falta só 1 selo para você ganhar ${c.recompensa}!`;
     case "recompensa_disponivel":
       return `Cartão completo! Mostre no caixa para ganhar ${c.recompensa}.`;
     case "sentimos_falta":
-      return `Sentimos sua falta! Seus carimbos continuam no cartão: ${c.carimbos} de ${c.meta}.`;
+      return `Sentimos sua falta! Seus selos continuam no cartão: ${c.carimbos} de ${c.meta}.`;
     case "recompensa_esquecida":
       return `Sua recompensa (${c.recompensa}) está esperando por você. É só mostrar o cartão no caixa.`;
   }

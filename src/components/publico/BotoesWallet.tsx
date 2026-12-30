@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Smartphone } from "lucide-react";
+import { ChevronDown, Smartphone } from "lucide-react";
 import { detectarAparelho, type Aparelho } from "@/lib/aparelho";
 
 const semAssinatura = () => () => {};
@@ -48,8 +48,11 @@ export function BotoesWallet({ token, slug, apple, google }: { token: string; sl
 export function SalvarNaTelaInicial({ className }: { className?: string } = {}) {
   const aparelho = useAparelho();
   return (
-    <details className={`rounded-2xl p-4 [&_li]:mt-1 ${className ?? "border-2 border-neutral-900 bg-white"}`} >
-      <summary className="min-h-11 cursor-pointer content-center text-lg font-semibold">Salvar este cartão na tela inicial</summary>
+    <details className={`group rounded-2xl p-4 [&_li]:mt-1 ${className ?? "border-2 border-neutral-900 bg-white"}`} >
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 text-lg leading-snug font-semibold [&::-webkit-details-marker]:hidden">
+        <span className="flex-1">Salvar este cartão na tela inicial</span>
+        <ChevronDown aria-hidden className="size-6 shrink-0 transition-transform duration-200 ease-out group-open:rotate-180" />
+      </summary>
       <div className="mt-2 flex flex-col gap-4 text-base">
         {aparelho !== "android" ? (
           <div>

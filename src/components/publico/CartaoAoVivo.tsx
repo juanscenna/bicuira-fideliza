@@ -53,7 +53,7 @@ export function CartaoAoVivo({ token, slug, estab, inicial, qrSvg, classes, visu
           else if (ganhou < 0) setAviso("Pontos trocados. Bom proveito!");
         } else if (novo.carimbos > antes.carimbos) {
           setCarimboNovo(novo.carimbos - 1);
-          setAviso(novo.recompensaDisponivel ? "Cartão completo! Recompensa disponível." : "+1 carimbo!");
+          setAviso(novo.recompensaDisponivel ? "Cartão completo! Recompensa disponível." : "+1 selo!");
         } else if (antes.recompensaDisponivel && novo.carimbos === 0) {
           setCarimboNovo(null);
           setAviso("Recompensa resgatada. Novo cartão começando!");

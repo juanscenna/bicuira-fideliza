@@ -184,3 +184,10 @@ Decisões que não estavam no documento original (`prompt-bicuira-fideliza.md`).
 
 106. **Três planos: Grátis, Essencial (R$ 49,90) e Profissional (R$ 99,90)**, com mensalidade fixa, sem implantação, sem valor por selo e sem percentual. O Juan descartou o plano de R$ 199,90 e pediu o gratuito (30/12/2026). Vale para clientes novos; os atuais mantêm o acordo. Substitui a decisão 59 para quem entrar nos planos. Limites, regras e o que falta construir em `docs/PLANOS-SAAS.md`. O preço continua fora do site até o autocadastro existir.
 107. **No Profissional (R$ 99,90), a Bicuíra cria o cartão inteiro** (pedido do Juan, 30/12/2026); no Grátis e no Essencial, o dono monta sozinho. Desenho do editor em `docs/EDITOR-CARTAO.md`.
+108. **Revisão geral das telas (30/12/2026, com as skills ui-ux-pro-max, taste, Emil Kowalski e impeccable):** refinamento, sem mudar a identidade nem as páginas de vendas. O que passa a valer:
+   - **Métricas abre com quantos clientes voltaram**; a base da cobrança (selos dados ou consumo) desce para o fim da página. Os números ficam em linhas (`components/painel/Indicadores.tsx`), porque em quadradinhos os valores em reais vazavam no celular.
+   - **Menu do celular com no máximo 5 itens.** Com Pousadas ligada, "Cartão" sai da barra e vira atalho no Início. No admin (1 item só), a barra não aparece.
+   - **A palavra é sempre "selo"** no painel, no cartão e nos avisos automáticos (antes misturava com "carimbo"). O texto do aceite e a política de privacidade não mudaram, por serem textos legais com versão.
+   - **Botões afundam ao toque** (regra em `globals.css`; link com cara de botão usa a classe `toque`).
+   - Página não encontrada, erro e carregamento têm tela própria, em português.
+   - Mudança no painel se confere também nos temas dos clientes: as cores são trocadas por CSS e um texto pode sumir no fundo.

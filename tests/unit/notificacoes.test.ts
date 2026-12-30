@@ -24,7 +24,7 @@ describe("limite de notificações", () => {
 
 describe("textos e horário", () => {
   it("textos automáticos usam a recompensa do plano", () => {
-    expect(textoAutomatico("falta_pouco", { recompensa: "1 prato", carimbos: 9, meta: 10 })).toBe("Falta só 1 carimbo para você ganhar 1 prato!");
+    expect(textoAutomatico("falta_pouco", { recompensa: "1 prato", carimbos: 9, meta: 10 })).toBe("Falta só 1 selo para você ganhar 1 prato!");
     expect(textoAutomatico("sentimos_falta", { recompensa: "1 prato", carimbos: 3, meta: 10 })).toContain("3 de 10");
   });
 

@@ -114,7 +114,7 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
 
         <Secao
           titulo="Modelo de fidelidade"
-          descricao="Um modelo por estabelecimento. Selos: cartão com N carimbos e uma recompensa. Pontos: cada real vira ponto e o cliente troca por prêmios de uma escada."
+          descricao="Um modelo por estabelecimento. Selos: cartão com N selos e uma recompensa. Pontos: cada real vira ponto e o cliente troca por prêmios de uma escada."
         >
           {erros.modelo ? <Aviso>{erros.modelo}</Aviso> : null}
           <div role="radiogroup" aria-label="Modelo de fidelidade" className="grid gap-3 sm:grid-cols-2">
@@ -258,7 +258,7 @@ export function FormEstabelecimento({ acao, inicial, novo, urlBase }: Props) {
           </div>
         </Secao>
 
-        <div className="sticky bottom-20 z-10 flex flex-col gap-3 rounded-2xl bg-areia/95 py-3 md:bottom-0">
+        <div className="sticky bottom-[var(--barra)] z-10 flex flex-col gap-3 rounded-2xl bg-areia/95 py-3 md:bottom-0">
           {estado.mensagem ? (
             <p role="status" className={`flex items-center gap-2 rounded-xl px-4 py-3 font-medium ${estado.ok ? "bg-lima" : "border-2 border-sol bg-white"}`}>
               {estado.ok ? <CheckCircle2 aria-hidden className="size-5 shrink-0" /> : <AlertTriangle aria-hidden className="size-5 shrink-0 text-sol" />}
@@ -343,7 +343,7 @@ function EditorPlano({
       <Campo
         id={`${tipo}_meta`}
         name={`${tipo}_meta`}
-        rotulo="Carimbos para a recompensa"
+        rotulo="Selos para a recompensa"
         inputMode="numeric"
         value={Number.isNaN(plano.carimbos_meta) ? "" : String(plano.carimbos_meta)}
         onChange={(e) => onChange({ ...plano, carimbos_meta: e.target.value === "" ? NaN : Number(e.target.value.replace(/\D/g, "")) })}

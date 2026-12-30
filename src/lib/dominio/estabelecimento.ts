@@ -101,7 +101,7 @@ export function validarEstabelecimento(d: DadosEstabelecimento): ErrosForm {
   for (const tipo of ["morador", "turista"] as const) {
     const p = d[tipo];
     if (!Number.isInteger(p.carimbos_meta) || p.carimbos_meta < 1 || p.carimbos_meta > 30)
-      erros[`${tipo}_meta`] = "Entre 1 e 30 carimbos.";
+      erros[`${tipo}_meta`] = "Entre 1 e 30 selos.";
     const t = p.recompensa_texto.trim();
     if (t.length < 2 || t.length > 60) erros[`${tipo}_recompensa`] = "Descreva a recompensa (2 a 60 caracteres).";
   }

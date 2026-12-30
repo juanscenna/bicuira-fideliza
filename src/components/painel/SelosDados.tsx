@@ -15,8 +15,14 @@ const mesCurto = (mes: string) => {
   return `${nome.charAt(0).toUpperCase()}${nome.slice(1)} ${d.getUTCFullYear()}`;
 };
 
+/** Tira do fim da lista os meses de antes do programa começar (todos zerados). */
+function desdeOInicio<T>(meses: T[], temDado: (m: T) => boolean) {
+  return meses.slice(0, meses.findLastIndex(temDado) + 1);
+}
+
 export function SelosDados({ meses, explicacao }: { meses: SelosMes[]; explicacao: string }) {
-  const [atual, ...anteriores] = meses;
+  const [atual, ...resto] = meses;
+  const anteriores = desdeOInicio(resto, (m) => m.selos !== 0);
   if (!atual) return null;
   return (
     <section aria-labelledby="titulo-selos-dados" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
@@ -64,7 +70,8 @@ export type ConsumoMes = { mes: string; visitas: number; gasto_centavos: number 
  * em letra pequena. Base da cobrança variável. Usado no painel do dono e no admin.
  */
 export function ConsumoDados({ meses, percentual, explicacao }: { meses: ConsumoMes[]; percentual: number; explicacao: string }) {
-  const [atual, ...anteriores] = meses;
+  const [atual, ...resto] = meses;
+  const anteriores = desdeOInicio(resto, (m) => m.visitas > 0 || Number(m.gasto_centavos) > 0);
   if (!atual) return null;
   const rotuloPct = formatarPercentual(percentual);
   const gasto = (m: ConsumoMes) => Number(m.gasto_centavos);
@@ -77,7 +84,7 @@ export function ConsumoDados({ meses, percentual, explicacao }: { meses: Consumo
         <p className="text-sm text-carvao/80">{explicacao}</p>
       </div>
       <p className="flex flex-col items-start gap-1">
-        <span className="font-display text-5xl leading-none text-carvao tabular-nums sm:text-6xl">{formatarReais(gasto(atual))}</span>
+        <span className="font-display text-4xl leading-none text-carvao tabular-nums sm:text-6xl">{formatarReais(gasto(atual))}</span>
         <span className="text-sm font-semibold text-restinga first-letter:uppercase">
           {nomeMes(atual.mes)} (até agora) · {atual.visitas} {atual.visitas === 1 ? "visita" : "visitas"}
         </span>

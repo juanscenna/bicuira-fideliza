@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { LogOut } from "lucide-react";
 import { sair } from "@/app/entrar/acoes";
 import type { TemaPainel } from "@/temas/paineis";
@@ -9,6 +9,7 @@ export function Moldura({
   titulo,
   subtitulo,
   itens,
+  itensCelular = itens,
   raiz,
   tema,
   children,
@@ -16,13 +17,16 @@ export function Moldura({
   titulo: string;
   subtitulo: string;
   itens: ItemMenu[];
+  /** barra de baixo no celular: no máximo 5; com 1 item só, a barra não aparece */
+  itensCelular?: ItemMenu[];
   raiz: string;
   /** identidade do restaurante (src/temas/paineis.ts); sem tema, fica com a da Bicuíra */
   tema?: TemaPainel;
   children: ReactNode;
 }) {
+  const barra = itensCelular.length > 1;
   return (
-    <div className={`flex min-h-dvh flex-col ${tema?.classe ?? ""}`}>
+    <div style={{ "--barra": barra ? "calc(4rem + env(safe-area-inset-bottom))" : "env(safe-area-inset-bottom)" } as CSSProperties} className={`flex min-h-dvh flex-col ${tema?.classe ?? ""}`}>
       <header
         className={`relative isolate flex items-center justify-between gap-4 overflow-hidden bg-restinga px-4 py-3 text-areia md:px-6 ${
           tema ? "!bg-[var(--painel-topo)] py-3 md:py-7" : ""
@@ -70,12 +74,14 @@ export function Moldura({
         <div className={`hidden md:flex ${tema ? "md:border-r md:border-[var(--painel-lateral-linha)] md:bg-[var(--painel-lateral)]" : "md:bg-restinga"}`}>
           <Navegacao itens={itens} raiz={raiz} />
         </div>
-        <main className="w-full flex-1 px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-10">
+        <main className="w-full flex-1 px-4 pt-5 pb-[calc(2rem+var(--barra))] md:px-8 md:pt-6 md:pb-10">
           <div className="mx-auto max-w-4xl">{children}</div>
         </main>
-        <div className="md:hidden">
-          <Navegacao itens={itens} raiz={raiz} />
-        </div>
+        {barra ? (
+          <div className="md:hidden">
+            <Navegacao itens={itensCelular} raiz={raiz} />
+          </div>
+        ) : null}
       </div>
     </div>
   );

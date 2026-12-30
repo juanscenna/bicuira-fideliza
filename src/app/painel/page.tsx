@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Gift } from "lucide-react";
+import { ChevronRight, Gift, Palette } from "lucide-react";
 import { exigirDono } from "@/lib/auth";
 import { termosDo, traduzir } from "@/temas/vocabulario";
+import { temaDo } from "@/temas/config";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
 import { inicioDoDia } from "@/lib/dominio/datas";
@@ -28,6 +29,7 @@ export default async function PainelInicio() {
   const totalVisitas = visitas.data?.length ?? 0;
   const gasto = (visitas.data ?? []).reduce((s, v) => s + v.valor_centavos, 0);
   const carimbosHoje = (carimbos.data ?? []).reduce((s, e) => s + e.delta, 0);
+  const cartaoForaDaBarra = estabelecimento.parceiros_ativo && temaDo(estabelecimento.slug) === "basico"; // ver layout.tsx
   const comRecompensa = disponiveis.count ?? 0;
 
   return (
@@ -53,12 +55,22 @@ export default async function PainelInicio() {
         {comRecompensa > 0 ? (
           <Link
             href="/painel/clientes?filtro=recompensa"
-            className="flex min-h-14 items-center gap-3 rounded-2xl border-2 border-restinga bg-white px-4 font-semibold text-restinga"
+            className="toque flex min-h-14 items-center gap-3 rounded-2xl border-2 border-restinga bg-white px-4 py-2 font-semibold text-restinga"
           >
             <Gift aria-hidden className="size-6 shrink-0" />
+            <span className="flex-1">
             {pontos
               ? comRecompensa === 1 ? "1 cliente com pontos para trocar" : `${comRecompensa} clientes com pontos para trocar`
               : comRecompensa === 1 ? "1 cliente com recompensa disponível" : `${comRecompensa} clientes com recompensa disponível`}
+            </span>
+            <ChevronRight aria-hidden className="size-5 shrink-0" />
+          </Link>
+        ) : null}
+        {cartaoForaDaBarra ? (
+          <Link href="/painel/cartao" className="toque flex min-h-14 items-center gap-3 rounded-2xl bg-white px-4 font-semibold text-restinga md:hidden">
+            <Palette aria-hidden className="size-6 shrink-0" />
+            <span className="flex-1">Mudar o visual do cartão</span>
+            <ChevronRight aria-hidden className="size-5 shrink-0" />
           </Link>
         ) : null}
       </section>
@@ -70,7 +82,7 @@ function Numero({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="rounded-2xl bg-white p-4">
       <dt className="text-sm text-carvao/80">{rotulo}</dt>
-      <dd className="mt-1 text-2xl font-semibold tabular-nums">{valor}</dd>
+      <dd className="mt-1 text-xl font-semibold whitespace-nowrap tabular-nums sm:text-2xl">{valor}</dd>
     </div>
   );
 }

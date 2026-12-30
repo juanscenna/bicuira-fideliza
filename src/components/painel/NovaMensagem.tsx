@@ -79,12 +79,15 @@ export function NovaMensagem({ limite, publicos }: { limite: number; publicos: R
         {PASSOS.map((p, i) => (
           <li key={p} aria-current={i === passo ? "step" : undefined} className="flex flex-1 flex-col gap-1">
             <span className={`h-1.5 rounded-full ${i <= passo ? "bg-restinga" : "bg-carvao/15"}`} />
-            <span className={`text-xs font-semibold sm:text-sm ${i === passo ? "text-restinga" : "text-carvao/70"}`}>
+            <span className={`sr-only font-semibold sm:not-sr-only sm:text-sm ${i === passo ? "text-restinga" : "text-carvao/70"}`}>
               {i + 1}. {p}
             </span>
           </li>
         ))}
       </ol>
+      <p aria-hidden className="-mt-3 text-sm font-semibold text-restinga sm:hidden">
+        Passo {passo + 1} de {PASSOS.length}: {PASSOS[passo]}
+      </p>
 
       {passo === 0 ? (
         <div className="flex flex-col gap-2">

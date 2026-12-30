@@ -9,6 +9,7 @@ import { formatarReais } from "@/lib/dominio/dinheiro";
 import { diasAtras, formatarDia } from "@/lib/dominio/datas";
 import { formatarTelefone } from "@/lib/dominio/telefone";
 import { classesBotao } from "@/components/ui/Botao";
+import { Indicadores, Segmentado } from "@/components/painel/Indicadores";
 import { ConsumoDados, SelosDados, type ConsumoMes, type SelosMes } from "@/components/painel/SelosDados";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 
@@ -102,15 +103,7 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
           <h2 id="titulo-metricas" className="font-display text-2xl text-restinga">Métricas</h2>
           <Segmentado rotulo="Período" itens={PERIODOS} atual={periodo} href={(k) => link({ periodo: k })} />
         </div>
-        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {cards.map((c) => (
-            <div key={c.rotulo} className="flex flex-col gap-1 rounded-2xl bg-white p-4">
-              <dt className="text-sm font-semibold text-restinga">{c.rotulo}</dt>
-              <dd className="font-display text-3xl leading-tight tabular-nums">{c.valor}</dd>
-              <dd className="text-xs text-carvao/80">{c.nota}</dd>
-            </div>
-          ))}
-        </dl>
+        <Indicadores itens={cards.map((c) => ({ ...c, explicacao: c.nota }))} />
         {pontos ? (
           <ConsumoDados
             meses={(consumo?.data ?? []) as ConsumoMes[]}
@@ -196,7 +189,7 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
         )}
       </section>
 
-      <p className="flex items-start gap-2 rounded-2xl border-2 border-restinga/20 bg-white/60 p-4 text-sm">
+      <p className="flex items-start gap-2 rounded-2xl border-2 border-restinga/20 bg-white p-4 text-sm">
         <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-restinga" />
         <span>
           Valores <strong>registrados no painel</strong> {t("a cada visita (não são o faturamento do restaurante).")} Visitas removidas não contam. Telefones são
@@ -204,22 +197,5 @@ export default async function ClientesDoEstabelecimento({ params, searchParams }
         </span>
       </p>
     </div>
-  );
-}
-
-function Segmentado<K extends string>({ rotulo, itens, atual, href }: { rotulo: string; itens: Record<K, string>; atual: K; href: (k: K) => string }) {
-  return (
-    <nav aria-label={rotulo} className="flex rounded-2xl bg-white p-1">
-      {(Object.keys(itens) as K[]).map((k) => (
-        <Link
-          key={k}
-          href={href(k)}
-          aria-current={atual === k ? "true" : undefined}
-          className={`flex min-h-11 items-center justify-center rounded-xl px-3 text-sm font-semibold whitespace-nowrap ${atual === k ? "bg-restinga text-areia" : "text-restinga"}`}
-        >
-          {itens[k]}
-        </Link>
-      ))}
-    </nav>
   );
 }

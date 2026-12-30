@@ -105,7 +105,7 @@ export function FichaCliente({
     <div className="flex flex-col gap-6">
       {/* Identificação */}
       <header className="flex flex-col gap-1">
-        <h1 className="font-display text-4xl leading-tight text-restinga">{cliente.nome}</h1>
+        <h1 className="font-display text-3xl leading-tight break-words text-restinga sm:text-4xl">{cliente.nome}</h1>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
           <span className="font-mono font-semibold tracking-wider">{cliente.codigo}</span>
           <span aria-hidden className="text-carvao/40">·</span>
@@ -126,7 +126,7 @@ export function FichaCliente({
       </header>
 
       {/* Progresso */}
-      <section aria-label="Carimbos" className="rounded-2xl bg-white p-5">
+      <section aria-label="Selos" className="rounded-2xl bg-white p-5">
         <div className="flex items-end justify-between gap-4">
           <p className="font-display text-5xl leading-none text-restinga tabular-nums">
             {Math.min(cliente.carimbos, cliente.meta)}
@@ -209,9 +209,9 @@ export function FichaCliente({
                     : t("Visita registrada") + ` — ${primeiroNome} agora tem ${e.carimbos} de ${e.meta}.`,
                 });
               } else if (e.motivo === "abaixo_minimo") {
-                setVisitaFeita({ tipo: "atencao", desfazer, texto: t(`Abaixo do mínimo de ${formatarReais(gastoMinimo)} — visita registrada sem carimbo.`) });
+                setVisitaFeita({ tipo: "atencao", desfazer, texto: t(`Abaixo do mínimo de ${formatarReais(gastoMinimo)} — visita registrada sem selo.`) });
               } else {
-                setVisitaFeita({ tipo: "atencao", desfazer, texto: t("Visita registrada sem carimbo: o cartão já está completo. Resgate a recompensa.") });
+                setVisitaFeita({ tipo: "atencao", desfazer, texto: t("Visita registrada sem selo: o cartão já está completo. Resgate a recompensa.") });
               }
             })
           }
@@ -225,7 +225,7 @@ export function FichaCliente({
         aoAjustar={(delta, motivo) =>
           executar(() => ajustarCarimbos(cliente.id, delta, motivo), (r) =>
             setAviso({
-              texto: `${delta > 0 ? "+1" : "−1"} carimbo. ${primeiroNome} tem ${r.estado.carimbos} de ${r.estado.meta}.`,
+              texto: `${delta > 0 ? "+1" : "−1"} selo. ${primeiroNome} tem ${r.estado.carimbos} de ${r.estado.meta}.`,
               tipo: "ok",
               desfazer: () => desfazerAjuste(r.estado.evento_id!),
             }),
@@ -245,9 +245,9 @@ export function FichaCliente({
               tipo: e.aviso ? "atencao" : "ok",
               texto:
                 e.aviso === "resgate_posterior"
-                  ? t("Visita removida. O cartão não mudou porque esse carimbo já foi usado num resgate.")
+                  ? t("Visita removida. O cartão não mudou porque esse selo já foi usado num resgate.")
                   : e.delta === -1
-                    ? t("Visita removida e carimbo retirado.") + ` ${primeiroNome} tem ${e.carimbos} de ${e.meta}.`
+                    ? t("Visita removida e selo retirado.") + ` ${primeiroNome} tem ${e.carimbos} de ${e.meta}.`
                     : t("Visita removida."),
             });
           })
@@ -260,13 +260,13 @@ export function FichaCliente({
               tipo: e.aviso ? "atencao" : "ok",
               texto:
                 e.aviso === "resgate_posterior"
-                  ? t("Valor corrigido. O carimbo não mudou porque já houve um resgate depois desta visita.")
+                  ? t("Valor corrigido. O selo não mudou porque já houve um resgate depois desta visita.")
                   : e.aviso === "cartao_cheio"
-                    ? "Valor corrigido. Não ganhou carimbo porque o cartão já está completo."
+                    ? "Valor corrigido. Não ganhou selo porque o cartão já está completo."
                     : e.delta === 1
-                      ? t("Valor corrigido: a visita passou a ganhar carimbo.")
+                      ? t("Valor corrigido: a visita passou a ganhar selo.")
                       : e.delta === -1
-                        ? t("Valor corrigido: a visita ficou abaixo do mínimo e perdeu o carimbo.")
+                        ? t("Valor corrigido: a visita ficou abaixo do mínimo e perdeu o selo.")
                         : t("Visita corrigida."),
             });
           })
@@ -277,7 +277,7 @@ export function FichaCliente({
       {aviso ? (
         <div
           role="status"
-          className={`fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-lg items-center gap-3 rounded-2xl px-4 py-3 shadow-lg md:bottom-6 ${
+          className={`fixed inset-x-3 bottom-[calc(1rem+var(--barra))] z-40 mx-auto flex max-w-lg items-center gap-3 rounded-2xl px-4 py-3 shadow-lg md:bottom-6 ${
             aviso.tipo === "ok" ? "bg-carvao text-areia" : "border-2 border-sol bg-white text-carvao"
           }`}
         >
@@ -325,16 +325,16 @@ function RegistrarVisita({
   const cheio = cliente.carimbos >= cliente.meta;
 
   let dica: { texto: string; ok: boolean } | null = null;
-  if (cheio) dica = { texto: t("Cartão completo: a visita é registrada, mas sem carimbo."), ok: false };
+  if (cheio) dica = { texto: t("Cartão completo: a visita é registrada, mas sem selo."), ok: false };
   else if (termos.porEstadia)
     dica =
       valor && centavos === null
         ? { texto: "Digite só o valor. Ex.: 420,00", ok: false }
         : { texto: `1 selo por estadia (o valor é opcional) — fica ${cliente.carimbos + 1} de ${cliente.meta}.`, ok: true };
   else if (centavos === null)
-    dica = valor ? { texto: "Digite só o valor. Ex.: 42,50", ok: false } : { texto: `Gasto mínimo para carimbo: ${formatarReais(gastoMinimo)}`, ok: true };
-  else if (centavos < gastoMinimo) dica = { texto: `Abaixo do mínimo de ${formatarReais(gastoMinimo)}: será registrada sem carimbo.`, ok: false };
-  else dica = { texto: `Gera carimbo — fica ${cliente.carimbos + 1} de ${cliente.meta}.`, ok: true };
+    dica = valor ? { texto: "Digite só o valor. Ex.: 42,50", ok: false } : { texto: `Gasto mínimo para selo: ${formatarReais(gastoMinimo)}`, ok: true };
+  else if (centavos < gastoMinimo) dica = { texto: `Abaixo do mínimo de ${formatarReais(gastoMinimo)}: será registrada sem selo.`, ok: false };
+  else dica = { texto: `Gera selo — fica ${cliente.carimbos + 1} de ${cliente.meta}.`, ok: true };
 
   return (
     <form
@@ -394,7 +394,7 @@ function RegistrarVisita({
         </button>
       )}
 
-      <Botao type="submit" grande disabled={pendente} className={cheio ? "!bg-white border-2 border-restinga" : ""}>
+      <Botao type="submit" grande disabled={pendente} variante={cheio ? "secundario" : "principal"}>
         {pendente ? "Registrando…" : t("Registrar visita")}
       </Botao>
     </form>
@@ -414,7 +414,7 @@ function AjusteManual({
   return (
     <section aria-labelledby="titulo-ajuste" className="flex flex-col gap-3 rounded-2xl bg-white p-5">
       <h2 id="titulo-ajuste" className="font-semibold text-restinga">
-        Ajustar carimbos à mão
+        Ajustar selos à mão
       </h2>
       <div className="flex flex-col gap-3 sm:flex-row">
         <input
@@ -434,7 +434,7 @@ function AjusteManual({
               setMotivo("");
             }}
             className="flex-1"
-            aria-label="Remover 1 carimbo"
+            aria-label="Remover 1 selo"
           >
             <Minus aria-hidden className="size-5" /> 1
           </Botao>
@@ -446,7 +446,7 @@ function AjusteManual({
               setMotivo("");
             }}
             className="flex-1"
-            aria-label="Adicionar 1 carimbo"
+            aria-label="Adicionar 1 selo"
           >
             <Plus aria-hidden className="size-5" /> 1
           </Botao>
@@ -483,7 +483,7 @@ function Resgatar({ cliente, pendente, aoResgatar }: { cliente: Cliente; pendent
     <section className="flex flex-col gap-3 rounded-2xl border-4 border-lima bg-white p-5">
       <p className="flex items-center gap-3 font-display text-2xl text-restinga">
         <Gift aria-hidden className="size-8 shrink-0" />
-        Recompensa disponível — resgatar agora
+        Recompensa disponível
       </p>
       <p className="text-lg">
         {cliente.nome.split(" ")[0]} ganhou: <strong>{cliente.recompensa}</strong>
@@ -549,7 +549,7 @@ function TrocarPlano({
               Nova regra: {outro.carimbos_meta} carimbos = {outro.recompensa_texto}.
             </li>
             <li>
-              Carimbos: {Math.min(cliente.carimbos, cliente.meta)} → {Math.min(cliente.carimbos, outro.carimbos_meta)}
+              Selos: {Math.min(cliente.carimbos, cliente.meta)} → {Math.min(cliente.carimbos, outro.carimbos_meta)}
               {cliente.carimbos > outro.carimbos_meta ? " (máximo do novo plano)" : ""}.
             </li>
             {Math.min(cliente.carimbos, outro.carimbos_meta) >= outro.carimbos_meta ? <li>A recompensa ficará disponível.</li> : null}
@@ -628,9 +628,9 @@ function Historico({
                       {item.desfeita_em ? (
                         <Etiqueta>removida</Etiqueta>
                       ) : item.gerou_carimbo ? (
-                        <Etiqueta positiva>+1 carimbo</Etiqueta>
+                        <Etiqueta positiva>+1 selo</Etiqueta>
                       ) : (
-                        <Etiqueta>sem carimbo</Etiqueta>
+                        <Etiqueta>sem selo</Etiqueta>
                       )}
                       {item.editado_em ? <Etiqueta>corrigida</Etiqueta> : null}
                     </p>
@@ -671,7 +671,7 @@ function Historico({
             </p>
             <p className="text-carvao/80">
               Ela sai das métricas e fica riscada no histórico.
-              {removendo.gerou_carimbo ? t(" O carimbo dessa visita também sai do cartão.") : ""}
+              {removendo.gerou_carimbo ? t(" O selo dessa visita também sai do cartão.") : ""}
             </p>
             <div className="flex flex-wrap gap-3">
               <Botao disabled={pendente} onClick={() => aoRemover(removendo.id, () => setRemovendo(null))}>
@@ -699,10 +699,10 @@ function LinhaEvento({ item }: { item: Extract<ItemHistorico, { tipo: "evento" }
   let texto: string;
   switch (item.tipo_evento) {
     case "manual_mais":
-      texto = "+1 carimbo à mão";
+      texto = "+1 selo à mão";
       break;
     case "manual_menos":
-      texto = "−1 carimbo à mão";
+      texto = "−1 selo à mão";
       break;
     case "resgate":
       texto = `Recompensa resgatada: ${String(d.recompensa ?? "")}`;
@@ -712,14 +712,14 @@ function LinhaEvento({ item }: { item: Extract<ItemHistorico, { tipo: "evento" }
       break;
     case "ajuste_edicao":
       texto = t("Visita corrigida") + `: ${formatarReais(Number(d.valor_antigo))} → ${formatarReais(Number(d.valor_novo))}`;
-      if (item.delta) texto += item.delta > 0 ? " (+1 carimbo)" : " (−1 carimbo)";
-      if (d.aviso === "resgate_posterior") texto += " (carimbo mantido: houve resgate depois)";
+      if (item.delta) texto += item.delta > 0 ? " (+1 selo)" : " (−1 selo)";
+      if (d.aviso === "resgate_posterior") texto += " (selo mantido: houve resgate depois)";
       break;
     case "desfazer":
       texto =
         item.motivo === "visita removida"
-          ? t("Carimbo retirado (visita removida)")
-          : `Desfeito (${item.delta > 0 ? "+" : "−"}${Math.abs(item.delta)} carimbo)`;
+          ? t("Selo retirado (visita removida)")
+          : `Desfeito (${item.delta > 0 ? "+" : "−"}${Math.abs(item.delta)} selo)`;
       break;
     default:
       texto = item.tipo_evento;
@@ -791,7 +791,7 @@ function EditarVisita({
       {cruza ? (
         <p className="flex items-center gap-2 text-sm font-medium">
           <AlertTriangle aria-hidden className="size-4 text-sol" />
-          {t(item.gerou_carimbo ? "Com esse valor a visita perde o carimbo." : "Com esse valor a visita ganha carimbo.")}
+          {t(item.gerou_carimbo ? "Com esse valor a visita perde o selo." : "Com esse valor a visita ganha selo.")}
         </p>
       ) : null}
       <div className="flex gap-3">

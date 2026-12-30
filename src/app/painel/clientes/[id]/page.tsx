@@ -43,9 +43,7 @@ export default async function Ficha({ params, searchParams }: PageProps<"/painel
 
   return (
     <div className="flex flex-col gap-4">
-      <Link href="/painel" className="flex min-h-11 items-center gap-1 self-start font-semibold text-restinga">
-        <ChevronLeft aria-hidden className="size-5" /> Início
-      </Link>
+      <Voltar aoCaixa={registrar === "1"} />
       <FichaCliente
         cliente={{
           id: cliente.id,
@@ -67,6 +65,15 @@ export default async function Ficha({ params, searchParams }: PageProps<"/painel
       />
       <ApagarCliente clienteId={cliente.id} nome={cliente.nome} codigo={cliente.codigo} />
     </div>
+  );
+}
+
+/** Volta para onde a pessoa estava: o caixa (Início) ou a lista de clientes. */
+function Voltar({ aoCaixa }: { aoCaixa: boolean }) {
+  return (
+    <Link href={aoCaixa ? "/painel" : "/painel/clientes"} className="flex min-h-11 items-center gap-1 self-start font-semibold text-restinga">
+      <ChevronLeft aria-hidden className="size-5" /> {aoCaixa ? "Início" : "Clientes"}
+    </Link>
   );
 }
 
@@ -101,9 +108,7 @@ async function FichaDePontos({ id, estabelecimentoId, focar }: { id: string; est
 
   return (
     <div className="flex flex-col gap-4">
-      <Link href="/painel" className="flex min-h-11 items-center gap-1 self-start font-semibold text-restinga">
-        <ChevronLeft aria-hidden className="size-5" /> Início
-      </Link>
+      <Voltar aoCaixa={focar} />
       <FichaPontos
         cliente={{
           id: cliente.id,

@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { Moldura } from "@/components/painel/Moldura";
 import type { ItemMenu } from "@/components/painel/Navegacao";
 
 export const metadata: Metadata = { title: "Admin" };
+export const viewport: Viewport = { viewportFit: "cover" };
 
 const MENU: ItemMenu[] = [{ href: "/admin", rotulo: "Estabelecimentos", icone: "estabelecimentos" }];
 

@@ -4,6 +4,7 @@ import { exigirDono } from "@/lib/auth";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
+import { classesBotao } from "@/components/ui/Botao";
 import { relativo } from "@/lib/dominio/datas";
 import { formatarTelefone } from "@/lib/dominio/telefone";
 
@@ -17,9 +18,9 @@ const FILTROS = {
 } as const;
 
 const ORDENS = {
-  ultima: { rotulo: "Última visita", coluna: "ultima_visita_em" },
-  gasto: { rotulo: "Total gasto", coluna: "total_gasto_centavos" },
-  visitas: { rotulo: "Nº de visitas", coluna: "total_visitas" },
+  ultima: { rotulo: "Recentes", coluna: "ultima_visita_em" },
+  gasto: { rotulo: "Mais gasto", coluna: "total_gasto_centavos" },
+  visitas: { rotulo: "Mais visitas", coluna: "total_visitas" },
 } as const;
 
 const LIMITE = 200;
@@ -128,30 +129,43 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
           {total} {total === 1 ? "cliente" : "clientes"}
           {total > LIMITE ? ` · mostrando os ${LIMITE} primeiros` : ""}
         </p>
-        <div className="flex items-center gap-2 text-sm">
-          <span className="text-carvao/80">Ordenar:</span>
+        <nav aria-label="Ordenar" className={`-mx-2 text-sm ${total > 1 ? "flex items-center gap-1" : "hidden"}`}>
           {(Object.keys(ORDENS) as Ordem[]).map((o) => (
             <Link
               key={o}
               href={link({ ordem: o })}
               aria-current={ordem === o ? "true" : undefined}
-              className={`min-h-11 content-center rounded-lg px-2 font-semibold ${ordem === o ? "text-restinga underline underline-offset-4" : "text-carvao/80"}`}
+              className={`min-h-11 content-center rounded-lg px-2 font-semibold whitespace-nowrap ${ordem === o ? "text-restinga underline underline-offset-4" : "text-carvao/80"}`}
             >
               {t(ORDENS[o].rotulo)}
             </Link>
           ))}
-        </div>
+        </nav>
       </div>
 
       {lista.length === 0 ? (
-        <p className="rounded-2xl bg-white p-6 text-center text-lg">
-          {q || filtro !== "todos" ? "Nenhum cliente encontrado com esses filtros." : "Ainda não há clientes. Eles aparecem aqui quando se cadastram pelo QR Code."}
-        </p>
+        <div className="flex flex-col items-start gap-4 rounded-2xl bg-white p-6 text-lg">
+          {q || filtro !== "todos" ? (
+            <>
+              <p>{q ? <>Nenhum cliente com “{q}”{filtro !== "todos" ? " neste filtro" : ""}.</> : "Nenhum cliente neste filtro agora."}</p>
+              <Link href="/painel/clientes" className={classesBotao("secundario")}>
+                Ver todos os clientes
+              </Link>
+            </>
+          ) : (
+            <>
+              <p>Ainda não há clientes. Eles aparecem aqui quando se cadastram pelo QR Code.</p>
+              <Link href={`/${estabelecimento.slug}`} target="_blank" className={classesBotao("secundario")}>
+                Abrir a página de cadastro
+              </Link>
+            </>
+          )}
+        </div>
       ) : (
         <ul className="flex flex-col divide-y divide-carvao/10 overflow-hidden rounded-2xl bg-white">
           {lista.map((c) => (
             <li key={c.id}>
-              <Link href={`/painel/clientes/${c.id}`} className="flex items-center gap-3 p-4 hover:bg-areia/50">
+              <Link href={`/painel/clientes/${c.id}`} className="flex items-center gap-3 p-4 hover:bg-areia/50 active:bg-areia">
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-x-2 text-lg font-semibold">
                     <span className="truncate">{c.nome}</span>
@@ -161,14 +175,21 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
                       </span>
                     ) : null}
                   </p>
-                  <p className="text-sm text-carvao/80">
-                    <span className="font-mono font-semibold text-carvao">{c.codigo}</span> · {formatarTelefone(c.telefone)}
-                    {termos.mostrarPlanos ? ` · ${c.plano_tipo === "morador" ? "Morador" : "Turista"}` : null}
+                  {/* cada dado inteiro na linha: quebra entre um e outro, nunca no meio */}
+                  <p className="flex flex-wrap gap-x-3 text-sm text-carvao/80 *:whitespace-nowrap">
+                    <span className="font-mono font-semibold text-carvao">{c.codigo}</span>
+                    <span>{formatarTelefone(c.telefone)}</span>
+                    {termos.mostrarPlanos ? <span>{c.plano_tipo === "morador" ? "Morador" : "Turista"}</span> : null}
                   </p>
-                  <p className="text-sm text-carvao/80">
-                    {t("Última visita")}: {relativo(c.ultima_visita_em)}
-                    {c.inativo ? " (inativo)" : ""} · {c.total_visitas} {c.total_visitas === 1 ? t("visita") : t("visitas")} ·{" "}
-                    {formatarReais(Number(c.total_gasto_centavos))}
+                  <p className="flex flex-wrap gap-x-3 text-sm text-carvao/80 *:whitespace-nowrap">
+                    <span>
+                      {t("Última visita")}: {relativo(c.ultima_visita_em)}
+                      {c.inativo ? " (inativo)" : ""}
+                    </span>
+                    <span>
+                      {c.total_visitas} {c.total_visitas === 1 ? t("visita") : t("visitas")}
+                    </span>
+                    <span>{formatarReais(Number(c.total_gasto_centavos))}</span>
                   </p>
                 </div>
                 <p className="shrink-0 text-right font-display text-2xl text-restinga tabular-nums">
@@ -181,7 +202,7 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
                     `${Math.min(c.carimbos_atuais, c.meta)}/${c.meta}`
                   )}
                 </p>
-                <ChevronRight aria-hidden className="size-5 shrink-0 text-restinga" />
+                <ChevronRight aria-hidden className="hidden size-5 shrink-0 text-restinga sm:block" />
               </Link>
             </li>
           ))}

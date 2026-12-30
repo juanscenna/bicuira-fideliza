@@ -60,7 +60,7 @@ export default async function PaginaCadastro({ params }: PageProps<"/[slug]">) {
           <div>
             <h1 className="text-3xl font-bold leading-tight">Seu cartão fidelidade</h1>
             <p className="mt-2 text-lg text-neutral-700">
-              Junte carimbos a cada visita e ganhe recompensas. Leva menos de um minuto, sem baixar aplicativo.
+              Junte selos a cada visita e ganhe recompensas. Leva menos de um minuto, sem baixar aplicativo.
             </p>
           </div>
           <AbrirCartaoSalvo slug={slug} />
