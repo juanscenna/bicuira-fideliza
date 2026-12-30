@@ -5,6 +5,7 @@ import { exigirDono } from "@/lib/auth";
 import { origemDaRequisicao, registrarAuditoria } from "@/lib/auditoria";
 import { apagarClientePorId } from "@/lib/lgpd";
 import { supabaseServidor } from "@/lib/supabase/servidor";
+import { temGrupos } from "@/lib/dominio/planos";
 import { lerReais } from "@/lib/dominio/dinheiro";
 import { aposMudanca, type EstadoOperacao } from "@/lib/painel/apos-mudanca";
 
@@ -60,6 +61,8 @@ export async function resgatar(clienteId: string): Promise<Resultado> {
 }
 
 export async function trocarPlano(clienteId: string, plano: "morador" | "turista"): Promise<Resultado> {
+  const { estabelecimento } = await exigirDono();
+  if (plano === "turista" && !temGrupos(estabelecimento.plano)) return { ok: false, erro: "Separar morador e turista é do plano Profissional." };
   return operar("trocar_plano", { p_cliente: clienteId, p_plano: plano });
 }
 

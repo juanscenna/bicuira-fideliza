@@ -20,7 +20,7 @@ export function MolduraEditavel({ estab, children }: PropsMoldura) {
       <header className="px-5 py-5" style={topo ? { background: topo.fundo, color: topo.texto } : { background: e.acento, color: e.sobreAcento }}>
         <div className="mx-auto flex max-w-md items-center gap-3">
           {estab.logoUrl ? (
-            <span className="flex h-14 max-w-36 shrink-0 items-center rounded-xl bg-white px-2 py-1.5">
+            <span className="flex h-14 max-w-24 shrink-0 items-center rounded-xl min-[360px]:max-w-36 bg-white px-2 py-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={estab.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
             </span>

@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { Botao } from "@/components/ui/Botao";
 import { Campo } from "@/components/ui/Campo";
+import { PLANOS } from "@/lib/dominio/planos";
+import { NOME_PLANO } from "@/temas/editavel/visual";
 import { FormAcao } from "@/components/ui/FormAcao";
 import type { EstadoForm } from "@/app/admin/acoes";
 
@@ -121,6 +124,34 @@ export function FormAtualizarGoogle({ acao }: { acao: () => Promise<EstadoForm> 
         <Botao type="submit" variante="secundario" disabled={enviando} className="self-start">
           {enviando ? "Atualizando…" : "Atualizar Google Wallet agora"}
         </Botao>
+      )}
+    </FormAcao>
+  );
+}
+
+/** Troca o plano na hora. "Acordo antigo" = sem limites. */
+export function FormPlano({ acao, plano, testeAte }: { acao: Acao; plano: string; testeAte: string }) {
+  const [escolhido, setEscolhido] = useState(plano);
+  const [teste, setTeste] = useState(testeAte);
+  return (
+    <FormAcao acao={acao}>
+      {(estado, enviando) => (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <label htmlFor="plano" className="font-semibold text-restinga">Plano</label>
+              <select id="plano" name="plano" value={escolhido} onChange={(e) => setEscolhido(e.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border-2 border-restinga/25 bg-white px-3 text-lg">
+                <option value="">Acordo antigo (sem limites)</option>
+                {PLANOS.map((p) => <option key={p} value={p}>{NOME_PLANO[p]}</option>)}
+              </select>
+            </div>
+            {escolhido ? (
+              <Campo id="teste_ate" name="teste_ate" type="date" rotulo="Profissional em teste até" value={teste} onChange={(e) => setTeste(e.target.value)} ajuda="Vazio: sem teste." erro={estado.erros?.teste_ate} />
+            ) : null}
+          </div>
+          {plano === "" && escolhido ? <p className="text-sm">Esta casa passa a ter os limites do plano. O bloco de cobrança por selo ou consumo some.</p> : null}
+          <Botao type="submit" variante="secundario" disabled={enviando} className="self-start">{enviando ? "Salvando…" : "Mudar plano"}</Botao>
+        </>
       )}
     </FormAcao>
   );

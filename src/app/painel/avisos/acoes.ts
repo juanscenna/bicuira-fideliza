@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { temAviso, temMensagens } from "@/lib/dominio/planos";
 import { exigirDono } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -33,6 +34,7 @@ export type ResultadoCampanha = { ok: true; agendada: boolean; resumo?: Resumo; 
 export async function criarCampanha(texto: string, publico: Publico, agendarPara: string | null): Promise<ResultadoCampanha> {
   const sessao = await exigirDono();
   if (!sessao.estabelecimento.ativo) return { ok: false, erro: "Estabelecimento desativado. Fale com a Bicuíra." };
+  if (!temMensagens(sessao.estabelecimento.plano)) return { ok: false, erro: "Mensagens próprias são do plano Profissional." };
   if (typeof texto !== "string") return { ok: false, erro: "Escreva a mensagem." };
   const limpo = texto.replace(/\s+/g, " ").trim();
   if (limpo.length < 3) return { ok: false, erro: "Escreva a mensagem." };
@@ -101,6 +103,7 @@ export async function cancelarCampanha(id: string) {
 
 export async function alternarAutomacao(tipo: TipoAutomatica, plano: "morador" | "turista", ativa: boolean) {
   const sessao = await exigirDono();
+  if (!temAviso(sessao.estabelecimento.plano, tipo)) return false;
   const supabase = await supabaseServidor(); // o RLS só deixa mexer nas do próprio estabelecimento
   const coluna = plano === "morador" ? "ativa_morador" : "ativa_turista";
   const { error } = await supabase.from("automacoes").update({ [coluna]: ativa }).eq("estabelecimento_id", sessao.estabelecimento.id).eq("tipo", tipo);

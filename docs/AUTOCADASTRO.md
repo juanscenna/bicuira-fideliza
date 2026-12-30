@@ -1,6 +1,6 @@
 # Autocadastro e "esqueci a senha"
 
-> **Situação (30/12/2026):** construído e testado só no ambiente local, com e-mail de mentira. Não publicado. Antes do código, rodar no banco `20261230002400`, `20261230002500` e `20261230002600`, nesta ordem.
+> **Situação (30/12/2026):** construído e testado só no ambiente local, com e-mail de mentira. Não publicado. Antes do código, rodar no banco `20261230002400`, `20261230002500`, `20261230002600` e `20261230002700`, nesta ordem.
 
 ## Caminho do dono
 1. `/comecar`: e-mail → código de 6 números (vale 1 hora) → senha.

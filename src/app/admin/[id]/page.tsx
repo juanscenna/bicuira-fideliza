@@ -3,13 +3,14 @@ import { notFound } from "next/navigation";
 import { BarChart3, ChevronLeft, Download, ExternalLink, Palette } from "lucide-react";
 import { exigirSuperAdmin } from "@/lib/auth";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
-import { formatarDia } from "@/lib/dominio/datas";
+import { formatarDia, formatarIso } from "@/lib/dominio/datas";
 import { NOME_PLANO, planoAtual, type PlanoSaas } from "@/temas/editavel/visual";
 import { temaDo } from "@/temas/config";
-import { anonimizarCliente, atualizarGoogleWalletAgora, criarLoginDono, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
+import { anonimizarCliente, atualizarGoogleWalletAgora, criarLoginDono, mudarPlano, redefinirSenhaDono, removerLoginDono, salvarEstabelecimento } from "@/app/admin/acoes";
 import { FormEstabelecimento } from "@/components/admin/FormEstabelecimento";
-import { FormAnonimizar, FormAtualizarGoogle, FormCriarDono, FormRedefinirSenha, FormRemoverDono } from "@/components/admin/Secoes";
+import { FormAnonimizar, FormAtualizarGoogle, FormCriarDono, FormPlano, FormRedefinirSenha, FormRemoverDono } from "@/components/admin/Secoes";
 import { classesBotao } from "@/components/ui/Botao";
+import { clientesAtivos } from "@/lib/plano";
 import { qrSvg } from "@/lib/qr";
 import { SITE_URL } from "@/lib/env";
 import { supabaseServidor } from "@/lib/supabase/servidor";
@@ -23,13 +24,15 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
   if (!estab) notFound();
 
   const supabase = await supabaseServidor();
-  const [donos, qrPagina, selos, consumo] = await Promise.all([
+  const [donos, qrPagina, selos, consumo, ativos] = await Promise.all([
     donosDoEstabelecimento(id),
     qrSvg(`${SITE_URL}/${estab.slug}`),
     supabase.rpc("selos_por_mes", { p_estab: id, p_meses: 12 }),
     supabase.rpc("consumo_por_mes", { p_estab: id, p_meses: 12 }),
+    clientesAtivos(id),
   ]);
-  const inicial = { ...estab, id: undefined, logo_path: undefined, plano: undefined, teste_ate: undefined };
+  const emTeste = estab.plano !== null && estab.teste_ate !== null && Date.parse(estab.teste_ate) > new Date().getTime();
+  const inicial = { ...estab, id: undefined, logo_path: undefined, plano: undefined, teste_ate: undefined, plano_novo: undefined, plano_muda_em: undefined };
   const urlPublica = `${SITE_URL}/${estab.slug}`;
 
   return (
@@ -58,12 +61,6 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
         <p className="text-sm text-carvao/80">
           Modelo: <strong>{estab.modelo === "pontos" ? "pontos" : "selos"}</strong> · Design da página e do cartão: <strong>{temaDo(estab.slug) === "basico" ? "editor do cartão" : temaDo(estab.slug)}</strong>
         </p>
-        {estab.plano ? (
-          <p className="text-sm text-carvao/80">
-            Plano: <strong>{NOME_PLANO[planoAtual(estab)!]}</strong>
-            {estab.teste_ate && Date.parse(estab.teste_ate) > new Date().getTime() ? ` em teste até ${formatarDia(estab.teste_ate)}; depois, ${NOME_PLANO[estab.plano as PlanoSaas]}` : ""}
-          </p>
-        ) : null}
         {criado ? (
           <p role="status" className="rounded-xl bg-lima px-4 py-3 font-medium">
             Estabelecimento criado. Agora crie o login do dono e baixe o QR Code.
@@ -127,6 +124,17 @@ export default async function EditarEstabelecimento({ params, searchParams }: Pa
           )}
         </section>
       </div>
+
+      <section aria-labelledby="titulo-plano" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
+        <h2 id="titulo-plano" className="font-display text-2xl text-restinga">Plano</h2>
+        <p>
+          Hoje: <strong>{planoAtual(estab) ? NOME_PLANO[planoAtual(estab)!] : "acordo antigo, sem limites"}</strong>
+          {emTeste ? `, em teste até ${formatarDia(estab.teste_ate!)}` : ""}
+          {estab.plano ? `. ${ativos.toLocaleString("pt-BR")} clientes ativos.` : "."}
+          {estab.plano_novo ? ` O dono pediu ${NOME_PLANO[estab.plano_novo as PlanoSaas]} a partir de ${formatarDia(estab.plano_muda_em!)}.` : ""}
+        </p>
+        <FormPlano acao={mudarPlano.bind(null, id)} plano={estab.plano ?? ""} testeAte={emTeste ? formatarIso(estab.teste_ate!) : ""} />
+      </section>
 
       <FormEstabelecimento
         acao={salvarEstabelecimento.bind(null, id)}

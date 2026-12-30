@@ -126,6 +126,7 @@ export async function cadastrar(slug: string, _anterior: EstadoCadastro, form: F
   if (r.status === "criado") redirect(`/${slug}/cartao/${r.token}?novo=1`);
   if (r.status === "existente") redirect(`/${slug}/cartao/${r.token}?recuperado=1`);
   if (r.status === "inativo") return { mensagem: "O programa de fidelidade deste estabelecimento está pausado." };
+  if (r.status === "limite") return { mensagem: "Novos cadastros estão parados por enquanto. Fale no caixa." };
   if (r.status === "plano_invalido") return { erros: { plano: "Escolha uma das opções." } };
   return { mensagem: "Estabelecimento não encontrado." };
 }

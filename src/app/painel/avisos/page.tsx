@@ -5,6 +5,10 @@ import { supabaseServidor } from "@/lib/supabase/servidor";
 import { AUTOMATICAS, PUBLICOS, type TipoAutomatica, type TipoPublico } from "@/lib/notificacoes/regras";
 import { LIMITE_MENSAGEM } from "@/lib/wallet/conteudo";
 import { formatarDiaHora } from "@/lib/dominio/datas";
+import { planoDoAviso, temAviso, temMensagens } from "@/lib/dominio/planos";
+import type { PlanoSaas } from "@/temas/editavel/visual";
+import { Cadeado } from "@/components/editor/pecas";
+import { SoNoPlano } from "@/components/painel/Plano";
 import { NovaMensagem } from "@/components/painel/NovaMensagem";
 import { BotaoCancelarCampanha, InterruptorAutomacao } from "@/components/painel/AvisosControles";
 
@@ -17,6 +21,7 @@ const STATUS: Record<string, string> = { agendada: "Agendada", enviando: "Envian
 
 export default async function Avisos({ searchParams }: PageProps<"/painel/avisos">) {
   const { estabelecimento } = await exigirDono();
+  const { plano } = estabelecimento;
   const termos = termosDo(estabelecimento);
   const pontos = estabelecimento.modelo === "pontos";
   const publicos = Object.fromEntries(
@@ -27,7 +32,7 @@ export default async function Avisos({ searchParams }: PageProps<"/painel/avisos
       .map(([k, v]) => [k, traduzir(pontos && k === "recompensa" ? "Com pontos para trocar" : v, termos)]),
   ) as typeof PUBLICOS;
   const sp = await searchParams;
-  const aba: Aba = typeof sp.aba === "string" && Object.hasOwn(ABAS, sp.aba) ? (sp.aba as Aba) : "nova";
+  const aba: Aba = typeof sp.aba === "string" && Object.hasOwn(ABAS, sp.aba) ? (sp.aba as Aba) : temMensagens(plano) ? "nova" : "automaticas";
   const supabase = await supabaseServidor();
 
   return (
@@ -59,9 +64,9 @@ export default async function Avisos({ searchParams }: PageProps<"/painel/avisos
         ))}
       </nav>
 
-      {aba === "nova" ? <NovaMensagem limite={LIMITE_MENSAGEM} publicos={publicos} /> : null}
+      {aba === "nova" ? temMensagens(plano) ? <NovaMensagem limite={LIMITE_MENSAGEM} publicos={publicos} /> : <SoNoPlano plano="profissional" titulo="Mensagens próprias" texto="Escreva para todos ou só para um grupo, na hora ou com data marcada." /> : null}
       {aba === "historico" ? <Historico supabase={supabase} termos={termos} modelo={estabelecimento.modelo} /> : null}
-      {aba === "automaticas" ? <Automaticas supabase={supabase} estabelecimentoId={estabelecimento.id} termos={termos} modelo={estabelecimento.modelo} /> : null}
+      {aba === "automaticas" ? <Automaticas supabase={supabase} estabelecimentoId={estabelecimento.id} termos={termos} modelo={estabelecimento.modelo} plano={plano} /> : null}
     </div>
   );
 }
@@ -130,7 +135,7 @@ async function Historico({ supabase, termos, modelo }: { supabase: Supa; termos:
   );
 }
 
-async function Automaticas({ supabase, estabelecimentoId, termos, modelo }: { supabase: Supa; estabelecimentoId: string; termos: Termos; modelo: "selos" | "pontos" }) {
+async function Automaticas({ supabase, estabelecimentoId, termos, modelo, plano }: { supabase: Supa; estabelecimentoId: string; termos: Termos; modelo: "selos" | "pontos"; plano: PlanoSaas | null }) {
   const [{ data: automacoes }, { data: planos }] = await Promise.all([
     supabase.from("automacoes").select("tipo, ativa_morador, ativa_turista").eq("estabelecimento_id", estabelecimentoId),
     supabase.from("planos").select("tipo").eq("ativo", true),
@@ -146,10 +151,10 @@ async function Automaticas({ supabase, estabelecimentoId, termos, modelo }: { su
               <p className="text-lg font-semibold text-restinga">{automaticaDo(tipo, termos, modelo).titulo}</p>
               <p className="text-carvao/80">{automaticaDo(tipo, termos, modelo).quando}</p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            {temAviso(plano, tipo) ? <div className="flex flex-wrap gap-3">
               {tipos.has("morador") ? <InterruptorAutomacao tipo={tipo} plano="morador" ativa={Boolean(a?.ativa_morador)} /> : null}
               {tipos.has("turista") ? <InterruptorAutomacao tipo={tipo} plano="turista" ativa={Boolean(a?.ativa_turista)} /> : null}
-            </div>
+            </div> : <Link href="/painel/plano" className="inline-flex min-h-11 items-center self-start font-semibold underline underline-offset-4"><Cadeado plano={planoDoAviso(tipo)} /></Link>}
           </li>
         );
       })}

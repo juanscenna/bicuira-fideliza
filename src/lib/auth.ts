@@ -5,6 +5,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 
 import type { TipoNegocio } from "@/lib/dominio/negocio";
+import { temPousadas } from "@/lib/dominio/planos";
+import { planoAtual, type PlanoSaas } from "@/temas/editavel/visual";
 
 export type Estabelecimento = {
   id: string;
@@ -16,6 +18,8 @@ export type Estabelecimento = {
   modelo: "selos" | "pontos";
   /** cartões de pousada (parceiros que recebem cashback do gasto dos hóspedes), ligado no /admin */
   parceiros_ativo: boolean;
+  /** plano que vale agora; null = acordo antigo, sem limites */
+  plano: PlanoSaas | null;
 };
 
 export type Sessao =
@@ -41,15 +45,18 @@ export const usuarioLogado = cache(async () => {
 export async function carregarPerfil(supabase: SupabaseClient, userId: string, email: string): Promise<Sessao | null> {
   const { data: perfil } = await supabase
     .from("perfis")
-    .select("papel, estabelecimento:estabelecimentos (id, slug, nome, ativo, tipo_negocio, modelo, parceiros_ativo)")
+    .select("papel, estabelecimento:estabelecimentos (id, slug, nome, ativo, tipo_negocio, modelo, parceiros_ativo, plano, teste_ate)")
     .eq("user_id", userId)
     .maybeSingle();
   if (!perfil) return null;
 
   if (perfil.papel === "super_admin") return { papel: "super_admin", userId, email };
 
-  const estabelecimento = perfil.estabelecimento as unknown as Estabelecimento | null;
-  if (!estabelecimento) return null;
+  const casa = perfil.estabelecimento as unknown as (Estabelecimento & { teste_ate: string | null }) | null;
+  if (!casa) return null;
+  const { teste_ate, ...resto } = casa;
+  const plano = planoAtual({ plano: casa.plano, teste_ate });
+  const estabelecimento: Estabelecimento = { ...resto, plano, parceiros_ativo: casa.parceiros_ativo && temPousadas(plano) };
   return { papel: "dono", userId, email, estabelecimento };
 }
 

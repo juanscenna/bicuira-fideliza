@@ -35,7 +35,7 @@ export default async function PainelLayout({ children }: LayoutProps<"/painel">)
   const itensCelular = itens.length > 5 ? itens.filter((i) => i !== CARTAO) : itens;
 
   return (
-    <Moldura titulo={estabelecimento.nome} subtitulo="Painel do estabelecimento" itens={itens} itensCelular={itensCelular} raiz="/painel" tema={PAINEIS[tema]}>
+    <Moldura titulo={estabelecimento.nome} subtitulo="Painel do estabelecimento" itens={itens} itensCelular={itensCelular} raiz="/painel" conta="/painel/conta" tema={PAINEIS[tema]}>
       {estabelecimento.ativo ? (
         <ProvedorTermos termos={termosDo(estabelecimento)}>{children}</ProvedorTermos>
       ) : (

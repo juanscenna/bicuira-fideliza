@@ -10,6 +10,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { apagarClientePorId } from "@/lib/lgpd";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { lerPercentual, lerReais } from "@/lib/dominio/dinheiro";
+import { ehPlano } from "@/lib/dominio/planos";
 import type { TipoNegocio } from "@/lib/dominio/negocio";
 import { validarEstabelecimento, type DadosEstabelecimento, type ErrosForm, type Modelo, type PremioForm } from "@/lib/dominio/estabelecimento";
 import { carregarEstabelecimento, donosDoEstabelecimento } from "@/lib/admin/dados";
@@ -309,4 +310,33 @@ export async function atualizarGoogleWalletAgora(estabelecimentoId: string): Pro
     ...r.erros.map((e) => `Recusado: ${e}`),
   ].filter(Boolean);
   return { ok: (r.classe?.ok ?? true) && r.erros.length === 0, mensagem: partes.join(" ") };
+}
+
+/** Muda o plano da casa na hora (enquanto não há cobrança automática, é assim que o dono sobe de plano). */
+export async function mudarPlano(estabelecimentoId: string, _a: EstadoForm, form: FormData): Promise<EstadoForm> {
+  const sessao = await exigirSuperAdmin();
+  const escolhido = texto(form, "plano");
+  if (escolhido && !ehPlano(escolhido)) return { mensagem: "Escolha um plano." };
+  const dia = texto(form, "teste_ate");
+  // vale até o fim do dia escolhido, no horário de São Paulo
+  const teste = escolhido && dia ? new Date(`${dia}T23:59:59-03:00`) : null;
+  if (teste && Number.isNaN(teste.getTime())) return { erros: { teste_ate: "Data inválida." } };
+  const antes = await carregarEstabelecimento(estabelecimentoId);
+  if (!antes) return { mensagem: "Estabelecimento não encontrado." };
+
+  const depois = { plano: escolhido || null, teste_ate: teste?.toISOString() ?? null, plano_novo: null, plano_muda_em: null, limite_passou_em: null };
+  const { error } = await supabaseAdmin().from("estabelecimentos").update(depois).eq("id", estabelecimentoId);
+  if (error) return { mensagem: `Não foi possível mudar: ${error.message}` };
+  await registrarAuditoria({
+    acao: "plano.mudar",
+    userId: sessao.userId,
+    estabelecimentoId,
+    alvoTipo: "estabelecimento",
+    alvoId: estabelecimentoId,
+    antes: { plano: antes.plano, teste_ate: antes.teste_ate },
+    depois,
+  });
+  after(() => atualizarCartoesDaCasa(estabelecimentoId).catch((erro) => console.error("[admin] cartões", erro)));
+  revalidatePath(`/admin/${estabelecimentoId}`);
+  return { ok: true, mensagem: "Plano mudado." };
 }

@@ -15,6 +15,8 @@ const AVISOS: Record<string, string> = {
   "sem-perfil": "Este login ainda não está ligado a nenhum estabelecimento. Fale com a Bicuíra.",
 };
 
+const CERTOS: Record<string, string> = { apagada: "Conta apagada. Os dados da casa e dos clientes saíram do sistema." };
+
 export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
   const params = await searchParams;
   const sessao = await obterSessao();
@@ -46,6 +48,7 @@ export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
 
   return (
     <TelaConta titulo="Entrar no painel" texto="O seu programa de fidelidade no Bicuíra Fideliza.">
+      {typeof params.conta === "string" && CERTOS[params.conta] ? <p role="status" className="rounded-xl bg-lima px-4 py-3 font-medium">{CERTOS[params.conta]}</p> : null}
       <FormLogin volta={volta} avisoInicial={erro} />
       <div className="flex flex-col items-start gap-1">
         {emailAtivo() ? (

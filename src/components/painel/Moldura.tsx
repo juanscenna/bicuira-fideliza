@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { LogOut } from "lucide-react";
+import Link from "next/link";
+import { LogOut, Settings } from "lucide-react";
 import { sair } from "@/app/entrar/acoes";
 import type { TemaPainel } from "@/temas/paineis";
 import { Navegacao, type ItemMenu } from "./Navegacao";
@@ -11,6 +12,7 @@ export function Moldura({
   itens,
   itensCelular = itens,
   raiz,
+  conta,
   tema,
   children,
 }: {
@@ -20,6 +22,8 @@ export function Moldura({
   /** barra de baixo no celular: no máximo 5; com 1 item só, a barra não aparece */
   itensCelular?: ItemMenu[];
   raiz: string;
+  /** página da conta, no topo */
+  conta?: string;
   /** identidade do restaurante (src/temas/paineis.ts); sem tema, fica com a da Bicuíra */
   tema?: TemaPainel;
   children: ReactNode;
@@ -48,7 +52,13 @@ export function Moldura({
           </p>
           <p className={`truncate font-display text-xl leading-tight md:text-2xl ${tema ? "text-[var(--painel-texto-topo)]" : ""}`}>{titulo}</p>
         </div>
-        <form action={sair}>
+        {conta ? (
+          <Link href={conta} className={`flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold ${tema ? "text-[var(--painel-texto-topo)] hover:bg-white/10" : "text-areia hover:bg-areia/10"}`}>
+            <Settings aria-hidden className="size-5" />
+            <span className="sr-only md:not-sr-only">Conta</span>
+          </Link>
+        ) : null}
+        <form action={sair} className={conta ? "-ml-4" : ""}>
           <button
             type="submit"
             className={`flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold ${tema ? "text-[var(--painel-texto-topo)] hover:bg-white/10" : "text-areia hover:bg-areia/10"}`}

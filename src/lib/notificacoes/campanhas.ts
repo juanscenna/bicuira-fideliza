@@ -1,5 +1,7 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { temMensagens } from "@/lib/dominio/planos";
+import { planoAtual } from "@/temas/editavel/visual";
 import { enviarMensagens, type Resumo } from "./enviar";
 import { resolverPublico, type Publico } from "./publico";
 
@@ -16,9 +18,9 @@ export async function processarCampanha(campanhaId: string): Promise<Resumo | nu
     .maybeSingle();
   if (!c) return null;
 
-  // desativado depois de agendar: cancela em vez de enviar
-  const { data: estab } = await admin.from("estabelecimentos").select("ativo").eq("id", c.estabelecimento_id).maybeSingle();
-  if (!estab?.ativo) {
+  // desativado, ou plano sem mensagens, depois de agendar: cancela em vez de enviar
+  const { data: estab } = await admin.from("estabelecimentos").select("ativo, plano, teste_ate").eq("id", c.estabelecimento_id).maybeSingle();
+  if (!estab?.ativo || !temMensagens(planoAtual(estab))) {
     await admin.from("campanhas").update({ status: "cancelada" }).eq("id", c.id);
     return null;
   }

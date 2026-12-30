@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Check, Download, ImagePlus, Loader2, Lock, MessageCircle, Trash2, Undo2 } from "lucide-react";
@@ -229,9 +230,7 @@ export function Editor({ inicial, publicado, plano: planoDaCasa, baseLogos, ende
                     <Lock aria-hidden className="mt-0.5 size-5 shrink-0" />
                     <span>Você está usando {emLista(presos.map((b) => b.oque))}. Isso é do plano {planoNecessario(presos)}.</span>
                   </p>
-                  <a href={linkWhatsApp(`Olá! Quero mudar o plano da ${casa.nome} para usar mais opções no cartão.`)} target="_blank" rel="noreferrer" className={classesBotao("principal")}>
-                    Mudar de plano
-                  </a>
+                  <Link href="/painel/plano" className={classesBotao("principal")}>Ver os planos</Link>
                   <Botao type="button" variante="secundario" onClick={() => mudar({ visual: visualNoPlano(visual, plano!), regras: regrasNoPlano(regras, plano!) })}>
                     Usar o que o meu plano inclui
                   </Botao>

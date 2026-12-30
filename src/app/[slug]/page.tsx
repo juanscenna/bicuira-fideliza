@@ -30,7 +30,7 @@ export default async function PaginaCadastro({ params }: PageProps<"/[slug]">) {
     <FormCadastro
       acao={cadastrar.bind(null, slug)}
       slug={slug}
-      perguntarPlano={estab.planos.length > 1}
+      perguntarPlano={estab.separaGrupos}
       textoConsentimento={textoConsentimento(estab.versao_politica, estab.nome)}
       textoNovidades={textoNovidades(estab.versao_politica, estab.nome)}
       chavePush={pushConfigurado() ? process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY! : null}
@@ -39,7 +39,7 @@ export default async function PaginaCadastro({ params }: PageProps<"/[slug]">) {
 
   // Tema com página de cadastro própria (ex.: Rosa Norte)
   const CadastroDoTema = CADASTROS[estab.tema];
-  if (CadastroDoTema && estab.ativo && estab.planos.length > 0) {
+  if (CadastroDoTema && estab.ativo && estab.aceitaNovos && estab.planos.length > 0) {
     const c = classesPagina(estab.tema);
     const jaTenho = (
       <>
@@ -51,6 +51,21 @@ export default async function PaginaCadastro({ params }: PageProps<"/[slug]">) {
       </>
     );
     return <CadastroDoTema estab={{ nome: estab.nome, logoUrl: estab.logoUrl }} formulario={formulario} jaTenho={jaTenho} />;
+  }
+
+  if (estab.ativo && !estab.aceitaNovos) {
+    return (
+      <MolduraPublica estab={estab}>
+        <div className="flex flex-col gap-6">
+          <div>
+            <h1 className="text-3xl font-bold leading-tight">Cartão fidelidade</h1>
+            <p className="mt-2 text-lg text-neutral-700">Novos cadastros estão parados por enquanto. Se você já tem o cartão, ele continua valendo.</p>
+          </div>
+          <AbrirCartaoSalvo slug={slug} />
+          <JaTenhoCartao acao={abrirCartao.bind(null, slug)} />
+        </div>
+      </MolduraPublica>
+    );
   }
 
   return (

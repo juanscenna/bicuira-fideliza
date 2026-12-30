@@ -2,7 +2,7 @@
 
 Fechado com o Juan em 30/12/2026. O dono se cadastra, monta o cartão e paga sozinho; só no Profissional a Bicuíra cria o cartão para ele. **Um plano grátis e dois de mensalidade fixa: sem implantação, sem R$ 1 por selo e sem percentual do consumo.**
 
-> São preços para vender, ainda não testados com donos. Nada disto está construído ou publicado: ver "O que falta construir".
+> São preços para vender, ainda não testados com donos. Nada disto está publicado: ver "O que falta construir".
 
 ## 1. Os planos
 
@@ -54,7 +54,7 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 
 1. ~~Editor do cartão no painel do dono (visual, prêmios e regras)~~: construído, falta publicar. Ver `docs/EDITOR-CARTAO.md`.
 2. ~~Autocadastro e "esqueci a senha"~~: construído, falta publicar e ligar o e-mail. Ver `docs/AUTOCADASTRO.md`.
-3. Limites e troca de plano; exportação pelo dono; conta do dono (mudar nome e contato da casa, ligar pousadas, apagar a conta). O teste de 30 dias já começa no cadastro (`teste_ate`), mas **falta tratar o que acontece quando ele acaba**: hoje só o editor passa a bloquear, o que já foi publicado continua.
+3. ~~Limites, fim do teste, troca de plano, exportação e conta do dono~~: construído, falta publicar. Ver a seção 7.
 4. Cobrança automática (Pix e cartão).
 5. Apple e Google Wallet funcionando para todos, antes de abrir as vendas.
 6. Página de ajuda (é o único suporte do Grátis).
@@ -62,3 +62,22 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 ## 6. Em aberto
 
 - Oferta de lançamento sugerida: Profissional por R$ 49,90 nos 3 primeiros meses para as 10 primeiras casas. Falta o Juan confirmar.
+
+## 7. Como os limites funcionam no sistema
+
+Números e regras: `src/lib/dominio/planos.ts` (telas) e a migration `20261230002700_limites_planos.sql` (banco, quem decide). `plano` vazio = acordo antigo, sem limite nenhum.
+
+| O quê | Onde vale |
+|---|---|
+| Clientes ativos | O banco conta quem tem visita nos últimos 90 dias. Passou do limite: aviso no Início; depois de 15 dias a página da casa para de criar cartões. Quem já tem cartão abre, junta e troca normalmente. Baixou do limite ou subiu de plano: volta na hora |
+| Avisos automáticos e mensagens | Conferidos no envio, não só na tela. Mensagem agendada é cancelada se o plano deixou de incluir |
+| Visual | O que o plano não inclui some do cartão, da página e do Wallet, mas fica guardado e volta com o plano |
+| Prêmios | **Os já publicados continuam**, mesmo acima do plano: o cliente já estava juntando para eles. Ao publicar o cartão de novo, o dono precisa ficar dentro do plano, e prêmio que sai avisa com 30 dias |
+| Morador/turista | Cliente novo entra na regra única. Quem já é turista continua na regra dele |
+| Pousadas parceiras | O menu some e volta com o plano; nada é apagado |
+| Métricas | Grátis: clientes e visitas. Essencial: últimos 30 dias. Profissional: tudo |
+
+- **Fim do teste e troca marcada:** a tarefa agendada (`/api/cron/notificacoes`, a cada 5 minutos) aplica a troca, conta os 15 dias e atualiza os cartões salvos. As telas já mudam no segundo em que o teste acaba.
+- **Subir:** o botão abre o WhatsApp da Bicuíra; o Juan muda em Admin → casa → Plano. Quando houver cobrança automática, será sozinho.
+- **Descer:** o dono marca em Conta → Plano; vale no dia 1º do mês seguinte e dá para desistir até lá.
+- **Conta (engrenagem no topo):** nome e contato da casa, pousadas, baixar a lista, trocar a senha e apagar a conta (pede APAGAR e a senha; apaga casa, clientes, imagens e login). Casa com acordo antigo não apaga sozinha: fala com a Bicuíra.

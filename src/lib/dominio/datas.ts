@@ -8,6 +8,9 @@ const fmtIso = new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric
 export const formatarDiaHora = (iso: string) => fmtDiaHora.format(new Date(iso)).replace(",", "");
 export const formatarDia = (iso: string) => fmtDia.format(new Date(iso));
 
+/** "2027-01-29", no fuso de São Paulo (campo de data). */
+export const formatarIso = (iso: string) => fmtIso.format(new Date(iso));
+
 /** Início do dia de hoje em São Paulo, como instante ISO (UTC). */
 export function inicioDoDia(agora = new Date()) {
   return new Date(`${fmtIso.format(agora)}T00:00:00-03:00`).toISOString();

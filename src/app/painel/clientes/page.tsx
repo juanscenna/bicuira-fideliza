@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, Gift, Search } from "lucide-react";
 import { exigirDono } from "@/lib/auth";
+import { temMetricasCompletas } from "@/lib/dominio/planos";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
@@ -37,6 +38,8 @@ export default async function Clientes({ searchParams }: PageProps<"/painel/clie
   const filtros: Partial<Record<Filtro, string>> = Object.fromEntries(
     (Object.entries(FILTROS) as [Filtro, string][])
       .filter(([k]) => !pontos || k !== "perto")
+      // "quem sumiu" é do Profissional
+      .filter(([k]) => k !== "inativos" || temMetricasCompletas(estabelecimento.plano))
       .map(([k, v]) => [k, pontos && k === "recompensa" ? "Com pontos para trocar" : v]),
   );
   const sp = await searchParams;

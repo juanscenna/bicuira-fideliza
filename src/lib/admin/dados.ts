@@ -9,6 +9,8 @@ export type EstabelecimentoCompleto = DadosEstabelecimento & {
   logo_path: string | null;
   plano: string | null;
   teste_ate: string | null;
+  plano_novo: string | null;
+  plano_muda_em: string | null;
 };
 
 /** Estabelecimento com os dois planos (lido com o login do super admin). */
@@ -40,6 +42,8 @@ export async function carregarEstabelecimento(id: string): Promise<Estabelecimen
     logo_path: e.logo_path,
     plano: e.plano,
     teste_ate: e.teste_ate,
+    plano_novo: e.plano_novo,
+    plano_muda_em: e.plano_muda_em,
     gasto_minimo_centavos: e.gasto_minimo_centavos,
     dias_inatividade: e.dias_inatividade,
     max_personalizadas_semana: e.max_personalizadas_semana,

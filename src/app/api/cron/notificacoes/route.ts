@@ -20,10 +20,13 @@ function autorizado(req: Request) {
 
 async function executar(req: Request) {
   if (!autorizado(req)) return new Response("Não autorizado", { status: 401 });
+  // plano trocado, fim do teste e limite de clientes (docs/PLANOS-SAAS.md)
+  const { data: mudaram, error: erroPlanos } = await supabaseAdmin().rpc("conferir_planos");
+  if (erroPlanos) console.error("[cron] planos", erroPlanos.message);
   // prêmios com mudança marcada (docs/EDITOR-CARTAO.md): vale a partir daqui, no cartão e no Wallet
   const { data: casas, error } = await supabaseAdmin().rpc("aplicar_premios_agendados");
   if (error) console.error("[cron] prêmios", error.message);
-  for (const casa of (casas ?? []) as string[]) await atualizarCartoesDaCasa(casa).catch((erro) => console.error("[cron] cartões", casa, erro));
+  for (const casa of new Set([...(casas ?? []), ...(mudaram ?? [])] as string[])) await atualizarCartoesDaCasa(casa).catch((erro) => console.error("[cron] cartões", casa, erro));
   const campanhas = await processarCampanhasVencidas().catch((erro) => {
     console.error("[cron] campanhas", erro);
     return { campanhas: 0, enviados: 0, erro: true };

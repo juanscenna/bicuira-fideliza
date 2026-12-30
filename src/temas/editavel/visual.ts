@@ -90,6 +90,13 @@ export function visualNoPlano(v: Visual, plano: PlanoSaas): Visual {
   return plano === "gratis" ? { ...semExtras, modelo: "limpo", destaque: null } : semExtras;
 }
 
+/** O visual que os clientes veem: o publicado, só com o que o plano inclui hoje. O resto fica guardado e volta com o plano. */
+export function visualNoAr(casa: { id: string; visual: unknown; plano: string | null; teste_ate: string | null }): Visual | null {
+  const v = lerVisual(casa.visual, casa.id);
+  const plano = planoAtual(casa);
+  return v && plano ? visualNoPlano(v, plano) : v;
+}
+
 /** Mistura duas cores (0 = a, 1 = b). */
 export function misturar(a: string, b: string, t: number) {
   const n = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

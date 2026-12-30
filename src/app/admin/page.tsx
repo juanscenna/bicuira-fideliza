@@ -4,6 +4,7 @@ import { exigirSuperAdmin } from "@/lib/auth";
 import { classesBotao } from "@/components/ui/Botao";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
+import { NOME_PLANO, planoAtual } from "@/temas/editavel/visual";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 import { TIPOS_NEGOCIO, type TipoNegocio } from "@/lib/dominio/negocio";
 
@@ -12,7 +13,7 @@ export default async function AdminInicio() {
   const supabase = await supabaseServidor();
   const { data: estabelecimentos, error: erroLista } = await supabase
     .from("estabelecimentos")
-    .select("id, nome, slug, ativo, modelo, tipo_negocio")
+    .select("id, nome, slug, ativo, modelo, tipo_negocio, plano, teste_ate")
     .order("nome");
   if (erroLista) console.error("[admin] lista de estabelecimentos:", erroLista.message);
   // resumo de cada um (desde o início): visitas e gasto registrado
@@ -62,9 +63,10 @@ export default async function AdminInicio() {
                 <p className="text-sm text-carvao/80">/{e.slug}</p>
                 <p className="text-sm text-carvao/80">
                   {TIPOS_NEGOCIO[e.tipo_negocio as TipoNegocio] ?? "Restaurante"} · cartão de {e.modelo === "pontos" ? "pontos" : "selos"}
+                  {e.plano ? ` · ${NOME_PLANO[planoAtual(e)!]}${planoAtual(e) !== e.plano ? " (teste)" : ""}` : ""}
                 </p>
                 {/* cobrança: selos dados no mês (selos) ou consumo registrado no cartão (pontos) */}
-                {e.modelo === "pontos" ? (
+                {e.plano ? null : e.modelo === "pontos" ? (
                   <p className="mt-1 text-sm">
                     Consumo no cartão: <strong className="tabular-nums">{formatarReais(resumos.get(e.id)?.mes ?? 0)}</strong> este mês ·{" "}
                     <span className="tabular-nums">{formatarReais(resumos.get(e.id)?.mesPassado ?? 0)}</span> no mês passado

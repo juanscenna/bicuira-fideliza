@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import { temGrupos } from "@/lib/dominio/planos";
 import { exigirDono } from "@/lib/auth";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarTelefone } from "@/lib/dominio/telefone";
@@ -14,7 +15,7 @@ export default async function Ficha({ params, searchParams }: PageProps<"/painel
   const { registrar } = await searchParams;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const supabase = await supabaseServidor();
-  if (estabelecimento.modelo === "pontos") return <FichaDePontos id={id} estabelecimentoId={estabelecimento.id} focar={registrar === "1"} />;
+  if (estabelecimento.modelo === "pontos") return <FichaDePontos id={id} estabelecimentoId={estabelecimento.id} comGrupos={temGrupos(estabelecimento.plano)} focar={registrar === "1"} />;
 
   const [{ data: cliente }, { data: estab }, { data: planos }, { data: visitas }, { data: eventos }] = await Promise.all([
     supabase.from("clientes_resumo").select("*").eq("id", id).maybeSingle(),
@@ -35,6 +36,7 @@ export default async function Ficha({ params, searchParams }: PageProps<"/painel
       .limit(100),
   ]);
   if (!cliente) notFound();
+  const grupos = (planos ?? []).filter((p) => p.tipo !== "turista" || temGrupos(estabelecimento.plano));
 
   const historico: ItemHistorico[] = [
     ...(visitas ?? []).map((v) => ({ tipo: "visita" as const, ...v })),
@@ -59,7 +61,7 @@ export default async function Ficha({ params, searchParams }: PageProps<"/painel
           totalGasto: Number(cliente.total_gasto_centavos),
         }}
         gastoMinimo={estab?.gasto_minimo_centavos ?? 0}
-        planos={planos ?? []}
+        planos={grupos}
         historico={historico}
         focarValor={registrar === "1"}
       />
@@ -78,7 +80,7 @@ function Voltar({ aoCaixa }: { aoCaixa: boolean }) {
 }
 
 /** Modelo de pontos: saldo, escada de prêmios e histórico de eventos de saldo. */
-async function FichaDePontos({ id, estabelecimentoId, focar }: { id: string; estabelecimentoId: string; focar: boolean }) {
+async function FichaDePontos({ id, estabelecimentoId, comGrupos, focar }: { id: string; estabelecimentoId: string; comGrupos: boolean; focar: boolean }) {
   const supabase = await supabaseServidor();
   const [{ data: cliente }, { data: estab }, { data: planos }, { data: premios }, { data: visitas }, { data: eventos }] = await Promise.all([
     supabase.from("clientes_resumo").select("*").eq("id", id).maybeSingle(),
@@ -126,7 +128,7 @@ async function FichaDePontos({ id, estabelecimentoId, focar }: { id: string; est
           valorAlerta: estab?.valor_alerta_centavos ?? 0,
         }}
         premios={premios ?? []}
-        planos={(planos ?? []).map((p) => p.tipo as "morador" | "turista")}
+        planos={(planos ?? []).map((p) => p.tipo as "morador" | "turista").filter((p) => p !== "turista" || comGrupos)}
         historico={historico}
         focarValor={focar}
       />

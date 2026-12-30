@@ -6,6 +6,8 @@ import type { TipoAutomatica } from "./regras";
 import { termosDo, textoAutomaticoDo, traduzir } from "@/temas/vocabulario";
 import { textoAutomaticoPontos } from "./regras";
 import { situacaoPontos } from "@/lib/dominio/pontos";
+import { temAviso } from "@/lib/dominio/planos";
+import { planoDaCasa } from "@/lib/plano";
 import { ehTipoNegocio } from "@/lib/dominio/negocio";
 
 async function ativa(estabelecimentoId: string, tipo: TipoAutomatica, plano: "morador" | "turista") {
@@ -45,6 +47,7 @@ async function jaEnviadaNoCiclo(clienteId: string, tipo: TipoAutomatica) {
 export async function automaticasDaOperacao(estabelecimentoId: string, e: EstadoOperacao) {
   const tipo: TipoAutomatica | null = e.completou ? "recompensa_disponivel" : e.falta_um ? "falta_pouco" : null;
   if (!tipo) return;
+  if (!temAviso(await planoDaCasa(estabelecimentoId), tipo)) return;
   if (!(await ativa(estabelecimentoId, tipo, e.plano))) return;
   if (await jaEnviadaNoCiclo(e.cliente_id, tipo)) return;
   const texto = await textoNoVocabulario(estabelecimentoId);
@@ -67,6 +70,7 @@ export async function processarAutomaticasDiarias() {
     const porEstab = new Map<string, string[]>();
     for (const c of lista.filter((x) => x.tipo === tipo)) porEstab.set(c.estabelecimento_id, [...(porEstab.get(c.estabelecimento_id) ?? []), c.cliente_id]);
     for (const [estab, ids] of porEstab) try {
+      if (!temAviso(await planoDaCasa(estab), tipo)) continue;
       const { data: clientes } = await admin.from("clientes_resumo").select("id, carimbos_atuais, meta, recompensa, saldo, modelo").in("id", ids);
       const info = new Map((clientes ?? []).map((c) => [c.id, c]));
       const texto = await textoNoVocabulario(estab);

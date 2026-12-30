@@ -1,5 +1,7 @@
 import { BellRing, Info } from "lucide-react";
-import { exigirDono } from "@/lib/auth";
+import { exigirDono, type Estabelecimento } from "@/lib/auth";
+import { temMetricasCompletas } from "@/lib/dominio/planos";
+import { SoNoPlano } from "@/components/painel/Plano";
 import { termosDo, traduzir } from "@/temas/vocabulario";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
@@ -40,6 +42,7 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
   const desde = periodo === "tudo" ? null : diasAtras(Number(periodo));
 
   const supabase = await supabaseServidor();
+  if (!temMetricasCompletas(estabelecimento.plano)) return <Resumo casa={estabelecimento} t={t} supabase={supabase} />;
   let consultaSelos = supabase.from("selos_dados").select("delta").eq("estabelecimento_id", estabelecimento.id);
   if (desde) consultaSelos = consultaSelos.gte("criado_em", desde);
   const pontos = estabelecimento.modelo === "pontos";
@@ -199,6 +202,33 @@ export default async function Metricas({ searchParams }: PageProps<"/painel/metr
           aconteceu, não o motivo: um cliente que retornou pode ter voltado por vários motivos.
         </span>
       </p>
+    </div>
+  );
+}
+
+/** Grátis: clientes e visitas. Essencial: o resumo dos últimos 30 dias. */
+async function Resumo({ casa, t, supabase }: { casa: Estabelecimento; t: (texto: string) => string; supabase: Awaited<ReturnType<typeof supabaseServidor>> }) {
+  const gratis = casa.plano === "gratis";
+  const { data } = await supabase.rpc("metricas", { p_desde: gratis ? null : diasAtras(30), p_plano: null, p_estab: casa.id });
+  const m = data as M;
+  const itens = [
+    { rotulo: gratis ? "Clientes cadastrados" : "Clientes novos", valor: String(m.clientes_cadastrados), explicacao: "Cartões criados." },
+    { rotulo: "Visitas registradas", valor: String(m.total_visitas), explicacao: "Todas as visitas lançadas no painel." },
+    ...(gratis ? [] : [
+      { rotulo: "Gasto registrado", valor: formatarReais(m.gasto_total_centavos), explicacao: "Soma dos valores das visitas lançadas. Não é o faturamento." },
+      casa.modelo === "pontos"
+        ? { rotulo: "Prêmios trocados", valor: String(m.recompensas_resgatadas), explicacao: "Trocas de pontos por prêmio." }
+        : { rotulo: "Recompensas resgatadas", valor: String(m.recompensas_resgatadas), explicacao: "Recompensas entregues." },
+    ]),
+  ];
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="font-display text-4xl text-restinga">Métricas</h1>
+        <p className="text-carvao/80">{gratis ? "Desde o começo." : "Últimos 30 dias."}</p>
+      </div>
+      <Indicadores itens={itens.map((i) => ({ ...i, rotulo: t(i.rotulo), explicacao: t(i.explicacao) }))} />
+      <SoNoPlano plano="profissional" titulo="Quem voltou e quem sumiu" texto={t("Compare períodos, veja quantos clientes voltaram e encontre quem parou de vir.")} />
     </div>
   );
 }

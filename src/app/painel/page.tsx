@@ -5,9 +5,9 @@ import { termosDo, traduzir } from "@/temas/vocabulario";
 import { temaDo } from "@/temas/config";
 import { supabaseServidor } from "@/lib/supabase/servidor";
 import { formatarReais } from "@/lib/dominio/dinheiro";
-import { formatarDia, inicioDoDia } from "@/lib/dominio/datas";
+import { inicioDoDia } from "@/lib/dominio/datas";
 import { classesBotao } from "@/components/ui/Botao";
-import { planoAtual } from "@/temas/editavel/visual";
+import { AvisoPlano } from "@/components/painel/Plano";
 import { BuscaCodigo } from "@/components/painel/BuscaCodigo";
 
 export default async function PainelInicio() {
@@ -26,7 +26,7 @@ export default async function PainelInicio() {
     supabase.from(pontos ? "eventos_saldo" : "eventos_carimbo").select("id", { count: "exact", head: true }).gte("criado_em", hoje).eq("tipo", "resgate"),
     supabase.from("clientes").select("id", { count: "exact", head: true }).gte("criado_em", hoje),
     supabase.from("clientes_resumo").select("id", { count: "exact", head: true }).eq("recompensa_disponivel", true),
-    supabase.from("estabelecimentos").select("plano, teste_ate, visual").eq("id", estabelecimento.id).maybeSingle(),
+    supabase.from("estabelecimentos").select("termos_aceitos_em, visual").eq("id", estabelecimento.id).maybeSingle(),
     supabase.from("clientes").select("id", { count: "exact", head: true }),
   ]);
 
@@ -34,15 +34,13 @@ export default async function PainelInicio() {
   const gasto = (visitas.data ?? []).reduce((s, v) => s + v.valor_centavos, 0);
   const carimbosHoje = (carimbos.data ?? []).reduce((s, e) => s + e.delta, 0);
   const cartaoForaDaBarra = estabelecimento.parceiros_ativo && temaDo(estabelecimento.slug) === "basico"; // ver layout.tsx
-  const contaNova = Boolean(conta.data?.plano) && total.count === 0;
-  const teste = conta.data?.teste_ate as string | null | undefined;
-  const emTeste = conta.data ? conta.data.plano !== "profissional" && planoAtual(conta.data) === "profissional" : false;
+  const contaNova = Boolean(conta.data?.termos_aceitos_em) && total.count === 0;
   const comRecompensa = disponiveis.count ?? 0;
 
   return (
     <div className="flex flex-col gap-8">
       {contaNova ? <PrimeirosPassos publicado={Boolean(conta.data?.visual)} qr={`/admin/${estabelecimento.id}/qr/pdf`} /> : null}
-      {emTeste ? <p className="rounded-xl bg-white px-4 py-3">Teste do plano Profissional até <strong>{formatarDia(teste!)}</strong>. Depois, a conta passa para o Grátis.</p> : null}
+      <AvisoPlano casaId={estabelecimento.id} />
 
       <section className="flex flex-col gap-4">
         <h1 className="font-display text-4xl text-restinga">{t("Registrar visita")}</h1>

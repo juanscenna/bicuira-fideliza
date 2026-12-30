@@ -1,14 +1,15 @@
 "use server";
 
-import { createHash, randomBytes } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { carregarPerfil, inicioDoPerfil, usuarioLogado } from "@/lib/auth";
-import { origemDaRequisicao, registrarAuditoria } from "@/lib/auditoria";
+import { registrarAuditoria } from "@/lib/auditoria";
 import { COOKIE_EMAIL } from "@/lib/conta";
 import { cadastroAberto, emailAtivo, enviarEmail } from "@/lib/email";
 import { SITE_URL } from "@/lib/env";
+import { dentroDoLimite } from "@/lib/limite";
 import { lerCodigo, lerEmail, lerNomeCasa, SENHA_MINIMA, VERSAO_TERMOS } from "@/lib/dominio/conta";
 import { validarSlug } from "@/lib/dominio/estabelecimento";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -24,17 +25,6 @@ const FALHA = "Não foi possível agora. Tente de novo em alguns minutos.";
 const FECHADO = "Esta página não está disponível agora.";
 const TELA: Record<Pedido, string> = { cadastro: "/comecar", senha: "/entrar/esqueci" };
 const aberto = (p: Pedido) => (p === "cadastro" ? cadastroAberto() : p === "senha" && emailAtivo());
-
-/** Freio por aparelho e por e-mail. Sem resposta do banco, não libera. */
-async function dentroDoLimite(oque: string, email: string, porEmail: number, porIp: number) {
-  const { ipHash } = await origemDaRequisicao();
-  const quem = createHash("sha256").update(email).digest("hex").slice(0, 32);
-  for (const [chave, maximo] of [[`${oque}-ip:${ipHash ?? "sem-ip"}`, porIp], [`${oque}:${quem}`, porEmail]] as const) {
-    const { data } = await supabaseAdmin().rpc("consumir_limite", { p_chave: chave, p_maximo: maximo, p_janela_segundos: 600 });
-    if (data !== true) return false;
-  }
-  return true;
-}
 
 /** Gera e manda o código. A resposta na tela é a mesma com ou sem conta: não revela quem é cliente. */
 async function mandarCodigo(pedido: Pedido, email: string): Promise<boolean> {

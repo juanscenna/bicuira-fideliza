@@ -3,7 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { TEMAS, temaDo } from "@/temas/config";
 import { SITE_URL } from "@/lib/env";
 import { urlLogo } from "@/lib/logo";
-import { estiloDo, lerVisual, type Visual } from "@/temas/editavel/visual";
+import { estiloDo, visualNoAr, type Visual } from "@/temas/editavel/visual";
 
 /** Tudo o que um cartão de Wallet precisa mostrar (Apple e Google usam a mesma fonte). */
 export type DadosPass = {
@@ -44,7 +44,7 @@ export type DadosPass = {
 
 const CAMPOS =
   "id, nome, codigo, plano_tipo, carimbos_atuais, regra_meta, regra_recompensa, saldo, token_cartao, anonimizado_em, estabelecimento_id, " +
-  "estabelecimentos (slug, nome, logo_path, cor_primaria, cor_secundaria, gasto_minimo_centavos, tipo_negocio, ativo, modelo, pontos_por_real, visual), " +
+  "estabelecimentos (slug, nome, logo_path, cor_primaria, cor_secundaria, gasto_minimo_centavos, tipo_negocio, ativo, modelo, pontos_por_real, visual, plano, teste_ate), " +
   "passes (serial, apple_auth_token, google_object_id, versao, atualizado_em, mensagem_atual)";
 
 type Linha = {
@@ -59,7 +59,7 @@ type Linha = {
   token_cartao: string;
   anonimizado_em: string | null;
   estabelecimento_id: string;
-  estabelecimentos: { slug: string; nome: string; logo_path: string | null; cor_primaria: string; cor_secundaria: string; gasto_minimo_centavos: number; tipo_negocio: string; ativo: boolean; modelo: string; pontos_por_real: number; visual: unknown };
+  estabelecimentos: { slug: string; nome: string; logo_path: string | null; cor_primaria: string; cor_secundaria: string; gasto_minimo_centavos: number; tipo_negocio: string; ativo: boolean; modelo: string; pontos_por_real: number; visual: unknown; plano: string | null; teste_ate: string | null };
   passes: PassLinha | PassLinha[] | null;
 };
 type PassLinha = { serial: string; apple_auth_token: string; google_object_id: string | null; versao: number; atualizado_em: string; mensagem_atual: string | null };
@@ -79,7 +79,7 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
   // quem estava juntando quando a regra mudou termina na antiga
   const meta = linha.regra_meta ?? plano?.carimbos_meta ?? 10;
   const tema = TEMAS[temaDo(e.slug)];
-  const visual = temaDo(e.slug) === "basico" ? lerVisual(e.visual, linha.estabelecimento_id) : null;
+  const visual = temaDo(e.slug) === "basico" ? visualNoAr({ ...e, id: linha.estabelecimento_id }) : null;
   const estilo = visual ? estiloDo(visual) : null;
   return {
     clienteId: linha.id,
