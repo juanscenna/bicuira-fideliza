@@ -9,7 +9,8 @@
 
 import { SITE_URL } from "@/lib/env";
 
-export type IdTema = "basico" | "rosa-norte" | "sonhos-do-rosa" | "dom-cafe";
+/** "editavel": visual montado pelo dono no editor (coluna `visual`), para quem não tem tema no código */
+export type IdTema = "basico" | "editavel" | "rosa-norte" | "sonhos-do-rosa" | "dom-cafe";
 
 export type ConfigTema = {
   /** cor de fundo do cartão / cabeçalho (também usada no Wallet e no ícone) */
@@ -65,6 +66,8 @@ export type FaixaWallet = {
   pilula: string;
   textoPilula: string;
   /** contorno do selo ganho */
+  /** texto do prêmio liberado no cartão de pontos; sem ele, usa `aro` */
+  liberado?: string;
   aro: string;
   /** espaço do selo ainda não ganho */
   vazio: { fundo: string; borda: string; opacidadeSelo: number };
@@ -74,7 +77,7 @@ export type FaixaWallet = {
   maiusculas?: boolean;
 };
 
-export const TEMAS: Record<IdTema, ConfigTema> = {
+export const TEMAS: Record<Exclude<IdTema, "editavel">, ConfigTema> = {
   basico: {
     cor_primaria: "#111111",
     cor_secundaria: "#FFFFFF",
@@ -156,14 +159,14 @@ export const TEMAS: Record<IdTema, ConfigTema> = {
 };
 
 /** endereço do estabelecimento → tema. Ex.: "bar-do-ze": "bar-do-ze" */
-const TEMA_POR_SLUG: Record<string, IdTema> = {
+const TEMA_POR_SLUG: Record<string, Exclude<IdTema, "editavel">> = {
   comidacaseirarosanorte: "rosa-norte",
   "comida-caseira-rosa-norte": "rosa-norte",
   pousadasonhosdorosa: "sonhos-do-rosa",
   domcafe: "dom-cafe",
 };
 
-export function temaDo(slug: string): IdTema {
+export function temaDo(slug: string): Exclude<IdTema, "editavel"> {
   return Object.hasOwn(TEMA_POR_SLUG, slug) ? TEMA_POR_SLUG[slug] : "basico";
 }
 

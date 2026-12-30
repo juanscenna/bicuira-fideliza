@@ -2,6 +2,8 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { TEMAS, temaDo } from "@/temas/config";
 import { SITE_URL } from "@/lib/env";
+import { urlLogo } from "@/lib/logo";
+import { estiloDo, lerVisual, type Visual } from "@/temas/editavel/visual";
 
 /** Tudo o que um cartão de Wallet precisa mostrar (Apple e Google usam a mesma fonte). */
 export type DadosPass = {
@@ -10,6 +12,8 @@ export type DadosPass = {
   slug: string;
   estabelecimento: string;
   logoUrl: string | null;
+  /** visual publicado no editor; null = tema do código */
+  visual?: Visual | null;
   corPrimaria: string;
   /** título do cartão no Google Wallet definido no tema (opcional) */
   tituloWallet?: string;
@@ -40,7 +44,7 @@ export type DadosPass = {
 
 const CAMPOS =
   "id, nome, codigo, plano_tipo, carimbos_atuais, saldo, token_cartao, anonimizado_em, estabelecimento_id, " +
-  "estabelecimentos (slug, nome, logo_path, cor_primaria, cor_secundaria, gasto_minimo_centavos, tipo_negocio, ativo, modelo, pontos_por_real), " +
+  "estabelecimentos (slug, nome, logo_path, cor_primaria, cor_secundaria, gasto_minimo_centavos, tipo_negocio, ativo, modelo, pontos_por_real, visual), " +
   "passes (serial, apple_auth_token, google_object_id, versao, atualizado_em, mensagem_atual)";
 
 type Linha = {
@@ -53,7 +57,7 @@ type Linha = {
   token_cartao: string;
   anonimizado_em: string | null;
   estabelecimento_id: string;
-  estabelecimentos: { slug: string; nome: string; logo_path: string | null; cor_primaria: string; cor_secundaria: string; gasto_minimo_centavos: number; tipo_negocio: string; ativo: boolean; modelo: string; pontos_por_real: number };
+  estabelecimentos: { slug: string; nome: string; logo_path: string | null; cor_primaria: string; cor_secundaria: string; gasto_minimo_centavos: number; tipo_negocio: string; ativo: boolean; modelo: string; pontos_por_real: number; visual: unknown };
   passes: PassLinha | PassLinha[] | null;
 };
 type PassLinha = { serial: string; apple_auth_token: string; google_object_id: string | null; versao: number; atualizado_em: string; mensagem_atual: string | null };
@@ -71,15 +75,19 @@ async function montar(linha: Linha | null): Promise<DadosPass | null> {
       : Promise.resolve({ data: [] as { id: string; nome: string; pontos: number }[] }),
   ]);
   const meta = plano?.carimbos_meta ?? 10;
+  const tema = TEMAS[temaDo(e.slug)];
+  const visual = temaDo(e.slug) === "basico" ? lerVisual(e.visual, linha.estabelecimento_id) : null;
+  const estilo = visual ? estiloDo(visual) : null;
   return {
     clienteId: linha.id,
     estabelecimentoId: linha.estabelecimento_id,
     slug: e.slug,
     estabelecimento: e.nome,
-    logoUrl: TEMAS[temaDo(e.slug)].logoUrl,
-    corPrimaria: TEMAS[temaDo(e.slug)].corWallet ?? TEMAS[temaDo(e.slug)].cor_primaria,
-    tituloWallet: TEMAS[temaDo(e.slug)].tituloWallet,
-    corSecundaria: TEMAS[temaDo(e.slug)].cor_secundaria,
+    logoUrl: visual ? urlLogo(visual.logo) : tema.logoUrl,
+    visual,
+    corPrimaria: estilo ? (visual!.modelo === "escuro" ? estilo.fundo : estilo.acento) : (tema.corWallet ?? tema.cor_primaria),
+    tituloWallet: tema.tituloWallet,
+    corSecundaria: estilo?.destaque ?? tema.cor_secundaria,
     nome: linha.nome,
     codigo: linha.codigo,
     plano: linha.plano_tipo,

@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/lib/env";
+import { visualDoSlug } from "@/lib/visual";
+import { estiloDo, faixaDo } from "@/temas/editavel/visual";
+import { iconeSvg } from "@/temas/editavel/tracos";
 import { TEMAS, temaDo } from "@/temas/config";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
@@ -20,9 +23,15 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/s
   const feitos = Math.min(Number(m[1]), meta);
 
   const tema = TEMAS[temaDo(slug)];
-  const f = tema.faixa;
+  let f = tema.faixa;
+  let icone: string | null = null; // selo do editor: ícone sobre a cor da casa
   let recompensa: string | null, imgFeito: string | null, imgVazio: string | null, fonte: ArrayBuffer;
   try {
+    const visual = await visualDoSlug(slug);
+    if (visual) {
+      f = faixaDo(visual);
+      icone = iconeSvg(visual.icone, estiloDo(visual).sobreDestaque);
+    }
     recompensa = m[3] ? await recompensaDo(slug, m[3]) : null;
     // as imagens vão embutidas (data URI): o gerador não busca endereços do próprio servidor
     [imgFeito, imgVazio] = tema.selos ? await Promise.all([embutir(tema.selos.feito), embutir(tema.selos.vazio)]) : [null, null];
@@ -77,6 +86,9 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/s
                       ) : tema.selos ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={(feito ? imgFeito : imgVazio)!} alt="" width={lado} height={lado} style={{ opacity: feito ? 1 : f.vazio.opacidadeSelo }} />
+                      ) : feito && icone ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={icone} alt="" width={Math.round(lado * 0.56)} height={Math.round(lado * 0.56)} />
                       ) : null}
                     </div>
                   );

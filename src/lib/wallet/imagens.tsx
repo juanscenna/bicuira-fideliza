@@ -1,5 +1,6 @@
 import "server-only";
 import { ImageResponse } from "next/og";
+import { logoEmbutida } from "@/lib/logo";
 import { textoSobre } from "@/lib/tema";
 
 /**
@@ -35,7 +36,8 @@ async function png(lado: { w: number; h: number }, cor: string, nome: string, lo
   return Buffer.from(await resposta.arrayBuffer());
 }
 
-export async function imagensDoPass(cor: string, nome: string, logoUrl: string | null) {
+export async function imagensDoPass(cor: string, nome: string, enderecoLogo: string | null) {
+  const logoUrl = await logoEmbutida(enderecoLogo);
   const [icon, icon2x, icon3x, logo, logo2x] = await Promise.all([
     png({ w: 29, h: 29 }, cor, nome, logoUrl),
     png({ w: 58, h: 58 }, cor, nome, logoUrl),

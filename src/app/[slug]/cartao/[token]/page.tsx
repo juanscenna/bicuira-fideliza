@@ -11,7 +11,7 @@ import { CartaoAoVivo } from "@/components/publico/CartaoAoVivo";
 import { BotoesWallet, SalvarNaTelaInicial } from "@/components/publico/BotoesWallet";
 import { PAGINAS_CARTAO } from "@/temas/paginas-cartao";
 import { classesPagina } from "@/temas/classes-pagina";
-import { iconesDo, TEMAS } from "@/temas/config";
+import { iconesDo, temaDo, TEMAS } from "@/temas/config";
 import { textoSobre } from "@/lib/tema";
 import { AtivarAvisos } from "@/components/publico/AtivarAvisos";
 import { GuardarCartaoNoAparelho } from "@/components/publico/CartaoNoAparelho";
@@ -62,7 +62,8 @@ export default async function PaginaCartao({ params, searchParams }: P) {
   const wallet = walletVisivel() ? <BotoesWallet token={token} slug={slug} apple={appleConfigurado()} google={googleConfigurado()} /> : null;
   const walletAcima = Boolean(novo || recuperado);
   const pontos = cartao.modelo === "pontos";
-  const visualPontos = { faixa: TEMAS[estab.tema].faixa, texto: textoSobre(TEMAS[estab.tema].cor_primaria), logo: TEMAS[estab.tema].logoCartaoPontos };
+  const base = TEMAS[temaDo(slug)];
+  const visualPontos = { faixa: base.faixa, texto: textoSobre(base.cor_primaria), logo: base.logoCartaoPontos };
   const porReal = pontos ? await pontosPorReal(estab.id) : 1;
   // a faixa de avisos pergunta pelo que o cliente ganha com ela
   const tituloAvisos = pontos ? "Quer saber quando liberar um prêmio?" : "Quer saber quando sua recompensa estiver pronta?";
@@ -155,7 +156,7 @@ export default async function PaginaCartao({ params, searchParams }: P) {
         <CartaoAoVivo
           token={token}
           slug={slug}
-          estab={{ nome: estab.nome, logoUrl: estab.logoUrl, tema: estab.tema, porEstadia: estab.porEstadia }}
+          estab={{ nome: estab.nome, logoUrl: estab.logoUrl, tema: estab.tema, porEstadia: estab.porEstadia, visual: estab.visual }}
           inicial={cartao}
           qrSvg={svg}
           visualPontos={visualPontos}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Bell, PartyPopper, X } from "lucide-react";
 import { CARTOES } from "@/temas/cartoes";
+import { CartaoPontosEditavel } from "@/temas/editavel/Cartao";
 import { CartaoPontos, type VisualPontos } from "@/temas/CartaoPontos";
 import { supabaseNavegador } from "@/lib/supabase/navegador";
 import { canalDoCartao, EVENTO_ATUALIZOU } from "@/lib/tempo-real";
@@ -12,7 +13,7 @@ import type { EstabelecimentoPublico } from "@/lib/publico";
 type Props = {
   token: string;
   slug: string;
-  estab: Pick<EstabelecimentoPublico, "nome" | "logoUrl" | "tema" | "porEstadia">;
+  estab: Pick<EstabelecimentoPublico, "nome" | "logoUrl" | "tema" | "porEstadia" | "visual">;
   inicial: EstadoCartao;
   qrSvg: string;
   /** visual da mensagem e do aviso flutuante (cada tema pode trocar) */
@@ -114,7 +115,16 @@ export function CartaoAoVivo({ token, slug, estab, inicial, qrSvg, classes, visu
         </div>
       ) : null}
 
-      {cartao.modelo === "pontos" ? (
+      {cartao.modelo === "pontos" && estab.visual ? (
+        <CartaoPontosEditavel
+          estab={{ nome: estab.nome, logoUrl: estab.logoUrl, porEstadia: estab.porEstadia }}
+          visual={estab.visual}
+          cliente={{ nome: cartao.nome, codigo: cartao.codigo }}
+          saldo={cartao.saldo}
+          premios={cartao.premios}
+          qrSvg={qrSvg}
+        />
+      ) : cartao.modelo === "pontos" ? (
         <CartaoPontos
           estab={{ nome: estab.nome, logoUrl: estab.logoUrl, porEstadia: estab.porEstadia }}
           cliente={{ nome: cartao.nome, codigo: cartao.codigo }}
@@ -125,7 +135,7 @@ export function CartaoAoVivo({ token, slug, estab, inicial, qrSvg, classes, visu
         />
       ) : (
         <Cartao
-          estab={{ nome: estab.nome, logoUrl: estab.logoUrl, porEstadia: estab.porEstadia }}
+          estab={{ nome: estab.nome, logoUrl: estab.logoUrl, porEstadia: estab.porEstadia, visual: estab.visual }}
           cliente={{ nome: cartao.nome, codigo: cartao.codigo }}
           carimbos={cartao.carimbos}
           meta={cartao.meta}

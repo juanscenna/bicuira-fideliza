@@ -46,6 +46,9 @@ function assinatura(texto: string) {
   return h.toString(36);
 }
 
+/** Muda a cada publicação no editor; vazio para os temas do código (os endereços deles não mudam). */
+const assinaturaVisual = (d: Pick<DadosPass, "visual">) => (d.visual ? `-${assinatura(JSON.stringify(Object.entries(d.visual).sort()))}` : "");
+
 /** O Google mostra no máximo 10 blocos de texto do objeto. */
 const MAX_MODULOS = 10;
 
@@ -69,7 +72,7 @@ export function modulosPremios(d: Pick<DadosPass, "premios">, outros: number) {
 /** Loyalty Class: uma por estabelecimento (nome, logo e cor). */
 export function montarClasse(d: DadosPass, issuer = emissor()) {
   // logo quadrada, centralizada para o recorte em círculo do Google (sem logo: ícone gerado com a inicial)
-  const logo = d.logoUrl ? `${SITE_URL}/api/wallet/logo/${d.slug}.png?v=${VERSAO_FAIXA}` : `${SITE_URL}/${d.slug}/icone/512`;
+  const logo = d.logoUrl ? `${SITE_URL}/api/wallet/logo/${d.slug}.png?v=${VERSAO_FAIXA}${assinaturaVisual(d)}` : `${SITE_URL}/${d.slug}/icone/512${d.visual ? `?v=${assinaturaVisual(d).slice(1)}` : ""}`;
   return {
     id: idClasse(d.estabelecimentoId, issuer),
     // o Google mostra os dois no topo: nome do estabelecimento + tipo de cartão (curto, para não ser cortado e
@@ -100,7 +103,7 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
           // sem o saldo nativo do Google (aparecia pequeno embaixo do QR): o saldo fica só na imagem, em destaque
           // faixa vira a barra até o próximo prêmio (/api/wallet/pontos); a URL muda a cada saldo e a cada mudança na escada
           heroImage: {
-            sourceUri: { uri: `${SITE_URL}/api/wallet/pontos/${d.slug}/${d.saldo}.png?v=${VERSAO_FAIXA}-${assinaturaPremios(d)}` },
+            sourceUri: { uri: `${SITE_URL}/api/wallet/pontos/${d.slug}/${d.saldo}.png?v=${VERSAO_FAIXA}-${assinaturaPremios(d)}${assinaturaVisual(d)}` },
             contentDescription: { defaultValue: { language: "pt-BR", value: `${d.saldo} pontos. ${statusRecompensa(d)}` } },
           },
         }
@@ -108,7 +111,7 @@ export function montarObjeto(d: DadosPass, issuer = emissor()) {
           loyaltyPoints: { label: "Selos", balance: { string: progresso(d) } },
           // faixa com os selos (visual do cartão web, `faixa` do tema), gerada em /api/wallet/selos; a URL muda a cada selo
           heroImage: {
-            sourceUri: { uri: `${SITE_URL}/api/wallet/selos/${d.slug}/${d.carimbos}-${d.meta}-${d.plano}.png?v=${VERSAO_FAIXA}-${assinatura(d.recompensa)}` },
+            sourceUri: { uri: `${SITE_URL}/api/wallet/selos/${d.slug}/${d.carimbos}-${d.meta}-${d.plano}.png?v=${VERSAO_FAIXA}-${assinatura(d.recompensa)}${assinaturaVisual(d)}` },
             contentDescription: { defaultValue: { language: "pt-BR", value: `${d.carimbos} de ${d.meta} selos. ${statusRecompensa(d)}` } },
           },
         }),

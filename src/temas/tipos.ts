@@ -1,9 +1,10 @@
 import type React from "react";
 import type { ReactNode } from "react";
+import type { Visual } from "./editavel/visual";
 
 /** Dados do estabelecimento que o design de cada tema pode usar. */
 /** `porEstadia`: pousada (recepção, hospedagem) — os textos do cartão seguem o tipo de negócio. */
-export type EstabTema = { nome: string; logoUrl: string | null; porEstadia?: boolean };
+export type EstabTema = { nome: string; logoUrl: string | null; porEstadia?: boolean; /** só no tema "editavel" */ visual?: Visual; /** plano sem a marca da Bicuíra na página */ semMarca?: boolean };
 
 export type PropsMoldura = { estab: EstabTema; children: ReactNode };
 

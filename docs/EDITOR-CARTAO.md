@@ -1,5 +1,10 @@
 # Editor do cartão
 
+> **Situação (30/12/2026):** parte visual construída em `/painel/cartao` (modelo, logo, cores, desenho do selo, rascunho e Publicar), só na branch, ainda não publicada. Vale no cartão, na página de cadastro, no ícone e no Google/Apple Wallet. Falta: passo do tipo de negócio, passo das regras, Bicuíra usar o editor pelo `/admin` e o selo com desenho próprio.
+> **Antes de publicar o código:** rodar `supabase/migrations/20261230002400_editor_cartao.sql` no banco. Sem ela, as páginas dos clientes não abrem.
+> A coluna `plano` vazia = acordo antigo, sem cadeados. Por enquanto o plano só muda direto no banco.
+> Código: escolhas e cores em `src/temas/editavel/visual.ts`; tela em `src/components/editor/Editor.tsx`; gravação em `src/app/painel/cartao/acoes.ts`. Casas com tema próprio no código não veem o editor.
+
 Desenho combinado com o Juan em 30/12/2026. Ainda não construído.
 
 ## Respostas do Juan

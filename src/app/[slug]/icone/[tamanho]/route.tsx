@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { estabelecimentoPorSlug } from "@/lib/publico";
+import { logoEmbutida } from "@/lib/logo";
 import { textoSobre } from "@/lib/tema";
 
 const TAMANHOS = new Set([180, 192, 512]);
@@ -10,6 +11,8 @@ export async function GET(_req: Request, { params }: RouteContext<"/[slug]/icone
   const lado = Number(tamanho);
   const estab = TAMANHOS.has(lado) ? await estabelecimentoPorSlug(slug) : null;
   if (!estab) return new Response("Não encontrado", { status: 404 });
+
+  const logo = await logoEmbutida(estab.logoUrl);
 
   return new ImageResponse(
     (
@@ -26,9 +29,9 @@ export async function GET(_req: Request, { params }: RouteContext<"/[slug]/icone
           fontWeight: 700,
         }}
       >
-        {estab.logoUrl ? (
+        {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={estab.logoUrl} alt="" width={lado * 0.7} height={lado * 0.7} style={{ objectFit: "contain", borderRadius: lado * 0.12, background: "#fff" }} />
+          <img src={logo} alt="" width={lado * 0.7} height={lado * 0.7} style={{ objectFit: "contain", borderRadius: lado * 0.12, background: "#fff" }} />
         ) : (
           estab.nome.slice(0, 1).toUpperCase()
         )}

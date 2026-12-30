@@ -28,7 +28,7 @@ Fechado com o Juan em 30/12/2026. O dono se cadastra, monta o cartão e paga soz
 ## 2. Regras
 
 - **Teste:** toda conta começa com 30 dias do Profissional, sem cartão de crédito. Sem escolha no fim, cai no Grátis, sem bloqueio.
-- **Criação pela Bicuíra (Profissional, pedido do Juan):** inclui visual do cartão, regras e prêmios configurados e a placa com QR Code. *Limites propostos, a confirmar:* começa depois do primeiro pagamento (nos 30 dias de teste o dono usa os modelos prontos); 1 criação com 2 rodadas de ajustes; entrega em até 10 dias úteis. É feita pelo próprio editor, sem tema novo no código.
+- **Criação pela Bicuíra (Profissional, pedido do Juan):** inclui visual do cartão, regras e prêmios configurados e a placa com QR Code. Limites (confirmados pelo Juan em 30/12/2026): começa depois do primeiro pagamento (nos 30 dias de teste o dono usa os modelos prontos); 1 criação com 2 rodadas de ajustes; entrega em até 10 dias úteis. É feita pelo próprio editor, sem tema novo no código.
 - **Cliente ativo:** pelo menos uma visita nos últimos 90 dias.
 - **Passou do limite:** aviso e 15 dias para mudar de plano. Depois, só novos cadastros param; quem já tem cartão continua usando.
 - **Subir de plano:** na hora. **Descer:** no mês seguinte.
@@ -62,4 +62,3 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 ## 6. Em aberto
 
 - Oferta de lançamento sugerida: Profissional por R$ 49,90 nos 3 primeiros meses para as 10 primeiras casas. Falta o Juan confirmar.
-- Limites da criação no Profissional (ver Regras): quando começa, rodadas de ajustes e prazo.

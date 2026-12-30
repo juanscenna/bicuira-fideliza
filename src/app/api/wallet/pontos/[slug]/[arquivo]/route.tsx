@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_URL } from "@/lib/env";
+import { visualDoSlug } from "@/lib/visual";
+import { faixaDo } from "@/temas/editavel/visual";
 import { TEMAS, temaDo } from "@/temas/config";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { situacaoPontos } from "@/lib/dominio/pontos";
@@ -23,10 +25,12 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/p
   if (!m || !/^[a-z0-9-]{3,60}$/.test(slug)) return new Response("Não encontrado", { status: 404 });
   const saldo = Number(m[1]);
 
-  const f = TEMAS[temaDo(slug)].faixa;
+  let f = TEMAS[temaDo(slug)].faixa;
   let premios: Awaited<ReturnType<typeof premiosDo>>, fonte: ArrayBuffer;
   try {
     premios = await premiosDo(slug);
+    const visual = await visualDoSlug(slug);
+    if (visual) f = faixaDo(visual);
     const r = await fetch(`${SITE_URL}/temas/rosa-norte/montserrat-900.woff`);
     if (!r.ok) throw new Error(`fonte: ${r.status}`);
     fonte = await r.arrayBuffer();
@@ -95,12 +99,12 @@ export async function GET(_req: Request, { params }: RouteContext<"/api/wallet/p
                     padding: "0 28px",
                     borderRadius: 22,
                     border: liberado ? `3px solid ${f.aro}` : bordaVazio,
-                    color: liberado ? f.aro : f.numeroMeta,
+                    color: liberado ? (f.liberado ?? f.aro) : f.numeroMeta,
                     fontSize: 34,
                     fontWeight: 900,
                   }}
                 >
-                  {liberado ? <Check cor={f.aro} /> : <Presente cor={f.numeroMeta} />}
+                  {liberado ? <Check cor={f.liberado ?? f.aro} /> : <Presente cor={f.numeroMeta} />}
                   <span style={{ display: "flex", flex: 1, overflow: "hidden", whiteSpace: "nowrap" }}>{curto(p.nome, 34)}</span>
                   <span style={{ display: "flex" }}>{p.pontos.toLocaleString("pt-BR")}</span>
                 </div>
