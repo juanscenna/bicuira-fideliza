@@ -20,7 +20,7 @@ export async function enviarEmail(e: { para: string; assunto: string; codigo?: s
     const r = await fetch(process.env.EMAIL_API_URL || "https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_REMETENTE, to: [e.para], subject: e.assunto, text: texto, html }),
+      body: JSON.stringify({ from: process.env.EMAIL_REMETENTE, to: [e.para], subject: e.assunto, text: texto, html, ...(process.env.EMAIL_RESPOSTA ? { reply_to: process.env.EMAIL_RESPOSTA } : {}) }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!r.ok) console.error("[email]", r.status, (await r.text()).slice(0, 300));

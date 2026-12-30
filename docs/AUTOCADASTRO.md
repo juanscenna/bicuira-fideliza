@@ -21,9 +21,10 @@
 |---|---|
 | `RESEND_API_KEY` | chave da conta na Resend (resend.com). Nunca no código nem em mensagens |
 | `EMAIL_REMETENTE` | ex.: `Bicuíra Fideliza <conta@bicuirafideliza.com.br>` |
+| `EMAIL_RESPOSTA` | para onde vão as respostas dos clientes (o remetente só envia, não é uma caixa de entrada). Vazio: a resposta se perde |
 | `CADASTRO_ABERTO` | `true` abre o autocadastro; vazio deixa fechado |
 
-O domínio precisa ser verificado na Resend: ela mostra os registros para colar onde o DNS do domínio é administrado. Com só as duas primeiras, "Esqueci a senha" já funciona e o cadastro continua fechado. Sem nenhuma, tudo segue como hoje (WhatsApp).
+O domínio está na Resend (região São Paulo) e os quatro registros (`resend._domainkey`, `rsend`, `send` e `_dmarc`) foram postos no registro.br em 30/12/2026. Não apagar. Com só as duas primeiras, "Esqueci a senha" já funciona e o cadastro continua fechado. Sem nenhuma, tudo segue como hoje (WhatsApp).
 
 ## Antes de abrir o cadastro
 - [ ] Juan revisar os termos de uso, de preferência com um advogado (são um rascunho nosso).
