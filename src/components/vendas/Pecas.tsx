@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Plus, X } from "lucide-react";
+import { cadastroAberto } from "@/lib/email";
 import { SITE_URL } from "@/lib/env";
+import { ABAS_ABERTO } from "./aberto";
 import { ABAS, DIGITAL, INSTAGRAM, linkWhatsApp, MES_GRATIS, PAPEL, type Pergunta } from "./conteudo";
 import { MenuCelular } from "./MenuCelular";
 
@@ -23,26 +25,40 @@ export function BotaoWhatsApp({
   mensagem?: string;
   children: ReactNode;
 }) {
-  const cor = tom === "lima" ? "bg-lima text-carvao hover:bg-areia" : "bg-restinga text-areia hover:bg-carvao";
   return (
-    <a
-      href={linkWhatsApp(mensagem)}
-      target="_blank"
-      rel="noopener"
-      className={`toque inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 lg:min-h-12 lg:px-6 lg:text-base transition-[scale,background-color] duration-150 sm:w-auto ${cor}`}
-    >
+    <a href={linkWhatsApp(mensagem)} target="_blank" rel="noopener" className={classesDoBotao(tom)}>
       {children}
       <ArrowRight aria-hidden className="size-5 shrink-0" />
     </a>
   );
 }
 
+const classesDoBotao = (tom: "escuro" | "lima") =>
+  `toque inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-lg leading-tight font-semibold sm:px-7 lg:min-h-12 lg:px-6 lg:text-base transition-[scale,background-color] duration-150 sm:w-auto ${
+    tom === "lima" ? "bg-lima text-carvao hover:bg-areia" : "bg-restinga text-areia hover:bg-carvao"
+  }`;
+
+/** Botão principal: cria a conta com o cadastro aberto; fechado, abre o WhatsApp com o texto e a mensagem de cada lugar. */
+export function BotaoComecar(props: { tom?: "escuro" | "lima"; mensagem?: string; children: ReactNode }) {
+  if (!cadastroAberto()) return <BotaoWhatsApp {...props} />;
+  return (
+    <Link href="/comecar" className={classesDoBotao(props.tom ?? "escuro")}>
+      Criar conta grátis
+      <ArrowRight aria-hidden className="size-5 shrink-0" />
+    </Link>
+  );
+}
+
 /** Embaixo do botão principal: diz para onde ele leva. */
-export function AvisoWhatsApp() {
+export function AvisoComecar() {
+  if (cadastroAberto()) return <p className="mt-3 text-sm lg:mt-2">30 dias do plano Profissional, sem cartão de crédito.</p>;
   return <p className="mt-3 text-sm lg:mt-2">A conversa abre no WhatsApp. Você vê os valores antes de começar.</p>;
 }
 
 export function Cabecalho({ atual }: { atual: string }) {
+  const aberto = cadastroAberto();
+  const abas = aberto ? ABAS_ABERTO : ABAS;
+  const botao = "inline-flex min-h-11 items-center rounded-xl bg-restinga px-3.5 text-sm font-semibold whitespace-nowrap text-areia transition-colors hover:bg-carvao sm:px-4";
   return (
     <>
       <a
@@ -65,7 +81,7 @@ export function Cabecalho({ atual }: { atual: string }) {
             />
           </Link>
           <nav aria-label="Principal" className="hidden gap-6 text-sm font-semibold text-restinga lg:flex">
-            {ABAS.map((a) => (
+            {abas.map((a) => (
               <Link
                 key={a.href}
                 href={a.href}
@@ -79,16 +95,15 @@ export function Cabecalho({ atual }: { atual: string }) {
           <Link href="/entrar" className={`${LINK} px-1.5 text-sm font-semibold text-restinga max-lg:hidden`}>
             Entrar
           </Link>
-          <a
-            href={linkWhatsApp()}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex min-h-11 items-center rounded-xl bg-restinga px-3.5 text-sm font-semibold whitespace-nowrap text-areia transition-colors hover:bg-carvao sm:px-4"
-          >
-            <span className="sm:hidden">Testar grátis</span>
-            <span className="hidden sm:inline">Ver no meu negócio</span>
-          </a>
-          <MenuCelular atual={atual} />
+          {aberto ? (
+            <Link href="/comecar" className={botao}>Criar conta</Link>
+          ) : (
+            <a href={linkWhatsApp()} target="_blank" rel="noopener" className={botao}>
+              <span className="sm:hidden">Testar grátis</span>
+              <span className="hidden sm:inline">Ver no meu negócio</span>
+            </a>
+          )}
+          <MenuCelular atual={atual} abas={abas} />
         </div>
       </header>
     </>
@@ -98,7 +113,7 @@ export function Cabecalho({ atual }: { atual: string }) {
 export function Garantias() {
   return (
     <ul className="mt-6 space-y-2.5 font-semibold lg:mt-5 lg:space-y-1.5 lg:text-[0.9375rem]">
-      {["Primeiro mês grátis", "Sem aplicativo para o cliente baixar", "Vagas limitadas por região"].map((t) => (
+      {["Primeiro mês grátis", "Sem aplicativo para o cliente baixar", cadastroAberto() ? "Você mesmo monta o cartão" : "Vagas limitadas por região"].map((t) => (
         <li key={t} className="flex items-center gap-2.5">
           <Check aria-hidden className="size-5 shrink-0" strokeWidth={3} />
           {t}
@@ -138,9 +153,9 @@ export function Comparacao() {
           </div>
         </div>
         <div className="mt-10 lg:mt-7">
-          <BotaoWhatsApp tom="lima" mensagem="Olá! Quero trocar o cartão de papel do meu negócio pelo digital.">
+          <BotaoComecar tom="lima" mensagem="Olá! Quero trocar o cartão de papel do meu negócio pelo digital.">
             Trocar o papel pelo digital
-          </BotaoWhatsApp>
+          </BotaoComecar>
         </div>
       </div>
     </section>
@@ -164,8 +179,21 @@ export function Passos({ itens }: { itens: { titulo: string; texto: string }[] }
   );
 }
 
-/** Fecha todas as páginas de vendas. */
+/** Fecha as páginas de vendas. Com o cadastro aberto, a inicial mostra os planos no lugar. */
 export function MesGratis() {
+  if (cadastroAberto())
+    return (
+      <section className="bg-lima text-carvao">
+        <div className={`${LARGURA} py-16 sm:py-24 lg:py-20`}>
+          <h2 className={`${TITULO} max-w-3xl text-restinga`}>Monte o seu cartão hoje. Teste um mês sem pagar.</h2>
+          <p className="mt-5 mb-7 max-w-xl text-lg leading-relaxed lg:mt-4 lg:mb-6 lg:text-base lg:leading-relaxed">
+            Você cria a conta, monta o cartão no celular e já pode registrar a primeira visita.
+          </p>
+          <BotaoComecar>Criar conta grátis</BotaoComecar>
+          <Link href="/#planos" className="mt-4 flex min-h-11 w-fit items-center font-semibold text-restinga underline underline-offset-4">Ver os planos e preços</Link>
+        </div>
+      </section>
+    );
   return (
     <section className="bg-lima text-carvao">
       <div className={`${LARGURA} grid gap-10 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-20`}>
@@ -175,9 +203,9 @@ export function MesGratis() {
           Você manda a logo, as cores e os prêmios. A Bicuíra prepara o cartão, o QR Code para imprimir e o acesso ao
           painel, e mostra para a sua equipe como usar.
         </p>
-        <BotaoWhatsApp mensagem="Olá! Quero começar o primeiro mês grátis do Bicuíra Fideliza.">
+        <BotaoComecar mensagem="Olá! Quero começar o primeiro mês grátis do Bicuíra Fideliza.">
           Começar meu mês grátis
-        </BotaoWhatsApp>
+        </BotaoComecar>
       </div>
       <dl className="self-center">
         {MES_GRATIS.map((m) => (
@@ -235,7 +263,7 @@ export function Rodape() {
             <p className="font-semibold">Conheça</p>
             <ul className="mt-1 grid grid-cols-2 gap-x-4 text-sm">
               {[
-                ...ABAS,
+                ...(cadastroAberto() ? ABAS_ABERTO : ABAS),
                 { nome: "Perguntas", href: "/#perguntas" },
               ].map(({ nome, href }) => (
                 <li key={href}>
@@ -264,6 +292,13 @@ export function Rodape() {
                   Já sou cliente
                 </Link>
               </li>
+              {cadastroAberto() ? (
+                <li>
+                  <Link href="/termos" className={LINK}>
+                    Termos de uso
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>
@@ -272,7 +307,7 @@ export function Rodape() {
   );
 }
 
-/** Dados estruturados (schema.org) para o Google entender a página. Só fatos: sem preço, nota ou avaliação. */
+/** Dados estruturados (schema.org) para o Google entender a página. Só fatos: sem nota ou avaliação. */
 export function DadosEstruturados({ itens }: { itens: object[] }) {
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": itens }).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;

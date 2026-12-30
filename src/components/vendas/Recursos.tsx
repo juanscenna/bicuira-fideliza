@@ -9,7 +9,7 @@ const NUMEROS = [
 ];
 
 // Um desenho só (o painel de métricas com o convite para chamar quem sumiu) e os recursos em texto simples.
-export function Recursos() {
+export function Recursos({ aberto }: { aberto: boolean }) {
   return (
     <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
       <div>
@@ -52,6 +52,7 @@ export function Recursos() {
             </li>
           ))}
         </ul>
+        {aberto ? <p className="mt-6 text-sm">Métricas completas e mensagens fazem parte do Profissional.</p> : null}
         <Link href="/funcionalidades" className="mt-6 inline-block min-h-11 py-2 font-semibold text-restinga underline underline-offset-4">
           Ver todas as funcionalidades <ArrowRight aria-hidden className="inline size-5" />
         </Link>

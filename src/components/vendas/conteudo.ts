@@ -1,5 +1,6 @@
 // Textos e exemplos das páginas de vendas (/ e /funcionalidades). Mude os textos só aqui.
-// Regras: sem preço, sem casas reais por enquanto, sem prometer resultado e sem citar o que ainda não
+// Com o cadastro aberto, aberto.ts troca o que muda (preços, criar conta).
+// Regras: sem preço aqui, sem casas reais por enquanto, sem prometer resultado e sem citar o que ainda não
 // existe (cashback, validade dos pontos). Os cartões são ilustrações com prêmios de exemplo.
 
 const WHATSAPP = "554896131754"; // DDI + DDD + número, só números

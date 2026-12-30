@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, CircleDollarSign, Star } from "lucide-react";
 import { CartaoExemplo } from "./CartaoExemplo";
 import { linkWhatsApp, noMeuNegocio, SEGMENTOS, type Modelo, type Segmento } from "./conteudo";
@@ -16,12 +17,15 @@ const OPCAO =
 const LIGADA = "bg-restinga text-areia";
 const DESLIGADA = "bg-areia text-restinga hover:bg-restinga/15";
 
+const CHAMADA =
+  "flex min-h-14 items-center justify-center gap-2 rounded-xl bg-restinga px-4 text-center text-lg leading-tight font-semibold text-areia lg:min-h-12 lg:px-2 lg:text-sm transition-colors hover:bg-carvao";
+
 const teto = (s: Segmento, m: Modelo) =>
   m === "selos" ? s.selos.total : s.pontos.premios[s.pontos.premios.length - 1].pontos;
 const inicio = (s: Segmento, m: Modelo) => (m === "selos" ? s.selos.feitos : s.pontos.saldo);
 
 /** Cartão que a pessoa experimenta: escolhe o negócio e pontos ou selos, registra visitas e vê o prêmio liberar. Nada é gravado. */
-export function Simulador() {
+export function Simulador({ aberto }: { aberto: boolean }) {
   const [id, setId] = useState(SEGMENTOS[0].id);
   const [modelo, setModelo] = useState<Modelo>("pontos");
   const atual = SEGMENTOS.find((s) => s.id === id)!;
@@ -103,15 +107,22 @@ export function Simulador() {
             ? "Testar: dar um selo"
             : `Testar: conta de R$\u00a0${atual.pontos.conta}`}
       </button>
+      {aberto ? (
+        <Link href="/comecar" className={CHAMADA}>
+          Quero {noMeuNegocio(atual)}
+          <ArrowRight aria-hidden className="size-5 shrink-0 lg:size-4" />
+        </Link>
+      ) : (
       <a
         href={linkWhatsApp(`Olá! Quero um cartão fidelidade de ${modelo} ${noMeuNegocio(atual)}. Como funciona o mês grátis?`)}
         target="_blank"
         rel="noopener"
-        className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-restinga px-4 text-center text-lg leading-tight font-semibold text-areia lg:min-h-12 lg:px-2 lg:text-sm transition-colors hover:bg-carvao"
+        className={CHAMADA}
       >
         Quero {noMeuNegocio(atual)}
         <ArrowRight aria-hidden className="size-5 shrink-0 lg:size-4" />
       </a>
+      )}
       </div>
     </div>
   );

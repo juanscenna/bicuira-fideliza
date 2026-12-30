@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CANCELAR, perguntasAbertas } from "@/components/vendas/aberto";
 import { DEFINICAO, PASSOS, PERGUNTAS_INICIO } from "@/components/vendas/conteudo";
 import {
-  AvisoWhatsApp,
-  BotaoWhatsApp,
+  AvisoComecar,
+  BotaoComecar,
   Cabecalho,
   DadosEstruturados,
   Garantias,
@@ -16,10 +17,14 @@ import {
   Rodape,
   TITULO,
 } from "@/components/vendas/Pecas";
+import { Planos } from "@/components/vendas/Planos";
 import { Recursos } from "@/components/vendas/Recursos";
 import { metadadosDeVenda } from "@/components/vendas/seo";
 import { Simulador } from "@/components/vendas/Simulador";
 import { TituloDigitado } from "@/components/vendas/TituloDigitado";
+import { cadastroAberto } from "@/lib/email";
+import { PLANOS, PRECO_CENTAVOS } from "@/lib/dominio/planos";
+import { NOME_PLANO } from "@/temas/editavel/visual";
 import { SITE_URL } from "@/lib/env";
 
 const DESCRICAO =
@@ -29,6 +34,8 @@ export const metadata = metadadosDeVenda("Cartão fidelidade digital sem aplicat
 
 // Página de vendas: quem chega dos vídeos e do Google cai aqui. Textos em components/vendas/conteudo.ts.
 export default function Inicio() {
+  const aberto = cadastroAberto();
+  const perguntas = aberto ? [...perguntasAbertas(PERGUNTAS_INICIO), CANCELAR] : PERGUNTAS_INICIO;
   return (
     <>
       <DadosEstruturados
@@ -42,8 +49,9 @@ export default function Inicio() {
             description: DEFINICAO,
             url: SITE_URL,
             provider: { "@id": ORGANIZACAO["@id"] },
+            ...(aberto ? { offers: PLANOS.map((p) => ({ "@type": "Offer", name: NOME_PLANO[p], price: p === "gratis" ? "0" : (PRECO_CENTAVOS[p] / 100).toFixed(2), priceCurrency: "BRL", url: `${SITE_URL}/#planos` })) } : {}),
           },
-          perguntasEstruturadas(PERGUNTAS_INICIO),
+          perguntasEstruturadas(perguntas),
         ]}
       />
       <Cabecalho atual="/" />
@@ -56,11 +64,11 @@ export default function Inicio() {
               Ele mora no celular do seu cliente e não fica esquecido em casa. A cada visita, junta pontos ou selos, e
               você descobre quem volta.
             </p>
-            <BotaoWhatsApp>Quero ver no meu negócio</BotaoWhatsApp>
-            <AvisoWhatsApp />
+            <BotaoComecar>Quero ver no meu negócio</BotaoComecar>
+            <AvisoComecar />
             <Garantias />
             </div>
-            <Simulador />
+            <Simulador aberto={aberto} />
           </div>
         </section>
 
@@ -79,12 +87,13 @@ export default function Inicio() {
         <section className="bg-restinga/10">
           <div className={`${LARGURA} py-16 sm:py-24 lg:py-20`}>
             <h2 className={`${TITULO} max-w-2xl text-restinga`}>Veja quantos clientes voltam e chame de volta quem sumiu</h2>
-            <Recursos />
+            <Recursos aberto={aberto} />
           </div>
         </section>
 
-        <Perguntas titulo="Perguntas sobre o cartão fidelidade digital" perguntas={PERGUNTAS_INICIO} />
-        <MesGratis />
+        {aberto ? <Planos /> : null}
+        <Perguntas titulo="Perguntas sobre o cartão fidelidade digital" perguntas={perguntas} />
+        {aberto ? null : <MesGratis />}
       </main>
       <Rodape />
     </>

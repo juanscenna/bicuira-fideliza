@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { Menu } from "lucide-react";
-import { ABAS } from "./conteudo";
 
 /** Menu do celular: popover do navegador, que já fecha com Esc ou com um toque fora. */
-export function MenuCelular({ atual }: { atual: string }) {
+export function MenuCelular({ atual, abas }: { atual: string; abas: { nome: string; href: string }[] }) {
   return (
     <>
       <button
@@ -23,7 +22,7 @@ export function MenuCelular({ atual }: { atual: string }) {
         onClick={(e) => e.currentTarget.hidePopover()}
         className="inset-x-0 top-16 bottom-auto m-0 w-full max-w-none border-b-4 border-restinga bg-areia px-5 pb-5 text-restinga backdrop:bg-carvao/50 sm:px-8 lg:hidden"
       >
-        {[...ABAS, { nome: "Já sou cliente", href: "/entrar" }].map((a) => (
+        {[...abas, { nome: "Já sou cliente", href: "/entrar" }].map((a) => (
           <Link
             key={a.href}
             href={a.href}

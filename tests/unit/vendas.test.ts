@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FUNCIONALIDADES, linkWhatsApp, noMeuNegocio, PERGUNTAS, PERGUNTAS_FUNCIONALIDADES, PERGUNTAS_COMO_FUNCIONA, PERGUNTAS_INICIO, SEGMENTOS } from "@/components/vendas/conteudo";
+import { conhecidas, PERGUNTAS_ABERTO, PLANO_DO_RECURSO } from "@/components/vendas/aberto";
 import { validarSlug } from "@/lib/dominio/estabelecimento";
 
 describe("páginas de vendas", () => {
@@ -14,6 +15,14 @@ describe("páginas de vendas", () => {
   it("não cita preço do serviço nem recurso que não existe", () => {
     const tudo = JSON.stringify([SEGMENTOS, PERGUNTAS, FUNCIONALIDADES, PERGUNTAS_FUNCIONALIDADES, PERGUNTAS_COMO_FUNCIONA]);
     expect(tudo).not.toMatch(/cashback|39,90|299,90|1,5%/i);
+  });
+  it("com o cadastro aberto, os textos trocados existem e não sobra promessa antiga", () => {
+    const todas = [...PERGUNTAS, ...PERGUNTAS_COMO_FUNCIONA].map((p) => p.pergunta);
+    for (const p of conhecidas) expect(todas).toContain(p);
+    for (const id of Object.keys(PLANO_DO_RECURSO)) expect(FUNCIONALIDADES.map((f) => f.id)).toContain(id);
+    const tudo = JSON.stringify(PERGUNTAS_ABERTO);
+    expect(tudo).toMatch(/49,90.*99,90/);
+    expect(tudo).not.toMatch(/vagas|valores no WhatsApp|cashback/i);
   });
   it("toda pergunta geral aparece em alguma página", () => {
     const respostas = [...PERGUNTAS_INICIO, ...PERGUNTAS_COMO_FUNCIONA].map((p) => p.resposta);

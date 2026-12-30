@@ -1,8 +1,8 @@
 import { Check } from "lucide-react";
 import { FUNCIONALIDADES, PERGUNTAS_FUNCIONALIDADES } from "@/components/vendas/conteudo";
 import {
-  AvisoWhatsApp,
-  BotaoWhatsApp,
+  AvisoComecar,
+  BotaoComecar,
   Cabecalho,
   DadosEstruturados,
   LARGURA,
@@ -13,6 +13,8 @@ import {
   Rodape,
   trilha,
 } from "@/components/vendas/Pecas";
+import { PLANO_DO_RECURSO } from "@/components/vendas/aberto";
+import { cadastroAberto } from "@/lib/email";
 import { metadadosDeVenda } from "@/components/vendas/seo";
 
 export const metadata = metadadosDeVenda(
@@ -22,6 +24,7 @@ export const metadata = metadadosDeVenda(
 );
 
 export default function Funcionalidades() {
+  const aberto = cadastroAberto();
   return (
     <>
       <DadosEstruturados
@@ -42,10 +45,10 @@ export default function Funcionalidades() {
               <p className="mt-5 mb-7 max-w-lg text-lg leading-relaxed lg:mt-4 lg:mb-6 lg:text-base lg:leading-relaxed">
                 Do QR Code na mesa ao número de clientes que voltaram no mês. Pontos ou selos, sem aplicativo.
               </p>
-              <BotaoWhatsApp mensagem="Olá! Quero ver o Bicuíra Fideliza funcionando no meu negócio.">
+              <BotaoComecar mensagem="Olá! Quero ver o Bicuíra Fideliza funcionando no meu negócio.">
                 Quero ver funcionando
-              </BotaoWhatsApp>
-              <AvisoWhatsApp />
+              </BotaoComecar>
+              <AvisoComecar />
             </div>
             <nav aria-label="Funcionalidades nesta página">
               <ol className="border-t-2 border-restinga">
@@ -78,6 +81,7 @@ export default function Funcionalidades() {
               <div>
                 <h2 className="font-titulo text-2xl leading-tight text-restinga sm:text-3xl lg:text-2xl">{f.titulo}</h2>
                 <p className="mt-3 max-w-prose text-lg leading-relaxed lg:mt-2 lg:text-base lg:leading-relaxed">{f.texto}</p>
+                {aberto && PLANO_DO_RECURSO[f.id] ? <p className="mt-3 text-sm font-semibold text-restinga">{PLANO_DO_RECURSO[f.id]}</p> : null}
               </div>
               <ul className="space-y-3 font-semibold lg:pt-2">
                 {f.itens.map((t) => (

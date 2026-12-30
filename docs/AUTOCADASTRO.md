@@ -29,5 +29,6 @@ O domínio precisa ser verificado na Resend: ela mostra os registros para colar 
 - [ ] Juan revisar os termos de uso, de preferência com um advogado (são um rascunho nosso).
 - [ ] Colocar nos termos a razão social, o CNPJ e o endereço da Bicuíra: a definir.
 - [ ] Limites dos planos e fim do teste funcionando (`docs/PLANOS-SAAS.md`, seção 5).
-- [ ] Botão "Criar conta" e preços nas páginas de vendas (hoje só há link em `/entrar`).
+- [x] Botão "Criar conta" e preços nas páginas de vendas: aparecem sozinhos com `CADASTRO_ABERTO=true` e um **Redeploy**.
+- [ ] Cobrança ligada antes (`docs/COBRANCA.md`): o site anuncia Pix e cartão.
 - [ ] Testar com e-mail de verdade (Gmail e Outlook), vendo se cai no spam.
