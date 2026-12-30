@@ -1,6 +1,6 @@
 # Planos do Fideliza como SaaS
 
-Fechado com o Juan em 30/12/2026. O dono se cadastra, monta o cartão e paga sozinho, dependendo o menos possível da Bicuíra. **Um plano grátis e dois de mensalidade fixa: sem implantação, sem R$ 1 por selo e sem percentual do consumo.**
+Fechado com o Juan em 30/12/2026. O dono se cadastra, monta o cartão e paga sozinho; só no Profissional a Bicuíra cria o cartão para ele. **Um plano grátis e dois de mensalidade fixa: sem implantação, sem R$ 1 por selo e sem percentual do consumo.**
 
 > São preços para vender, ainda não testados com donos. Nada disto está construído ou publicado: ver "O que falta construir".
 
@@ -10,11 +10,12 @@ Fechado com o Juan em 30/12/2026. O dono se cadastra, monta o cartão e paga soz
 |---|---|---|---|
 | Por mês | R$ 0 | R$ 49,90 | R$ 99,90 |
 | Por ano (2 meses grátis) | – | R$ 499 | R$ 999 |
-| Para quem | quer experimentar no balcão | já usa e quer a cara da casa | quer trazer o cliente de volta |
+| Para quem | quer experimentar no balcão | quer montar com a cara da casa | quer um cartão feito por profissionais e o cliente de volta |
 | Clientes ativos | 50 | 300 | 2.000 |
 | Selos ou pontos | sim | sim | sim |
 | Prêmios | 1 | até 3 | sem limite |
-| Visual | logo e uma cor, com "Feito com Bicuíra Fideliza" | logo, cores e estilo, sem a nossa marca | todos os estilos, foto e selo próprio |
+| Quem cria o cartão | o dono, no editor | o dono, no editor | **a Bicuíra cria tudo** (o dono ainda pode editar) |
+| Visual | modelo Limpo, logo e uma cor, com "Feito com Bicuíra Fideliza" | os 4 modelos, logo e cores, sem a nossa marca | criação exclusiva, com foto e selo próprio |
 | Avisos | não | prêmio liberado | todos os automáticos e mensagens próprias |
 | Métricas | número de clientes e visitas | resumo do mês | completas, com retorno e quem sumiu |
 | Morador/turista e cartões de pousada | não | não | sim |
@@ -27,6 +28,7 @@ Fechado com o Juan em 30/12/2026. O dono se cadastra, monta o cartão e paga soz
 ## 2. Regras
 
 - **Teste:** toda conta começa com 30 dias do Profissional, sem cartão de crédito. Sem escolha no fim, cai no Grátis, sem bloqueio.
+- **Criação pela Bicuíra (Profissional, pedido do Juan):** inclui visual do cartão, regras e prêmios configurados e a placa com QR Code. *Limites propostos, a confirmar:* começa depois do primeiro pagamento (nos 30 dias de teste o dono usa os modelos prontos); 1 criação com 2 rodadas de ajustes; entrega em até 10 dias úteis. É feita pelo próprio editor, sem tema novo no código.
 - **Cliente ativo:** pelo menos uma visita nos últimos 90 dias.
 - **Passou do limite:** aviso e 15 dias para mudar de plano. Depois, só novos cadastros param; quem já tem cartão continua usando.
 - **Subir de plano:** na hora. **Descer:** no mês seguinte.
@@ -50,7 +52,7 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 
 ## 5. O que falta construir
 
-1. Editor do cartão no painel do dono (visual, prêmios e regras).
+1. Editor do cartão no painel do dono (visual, prêmios e regras): ver `docs/EDITOR-CARTAO.md`.
 2. Autocadastro e "esqueci a senha".
 3. Limites e troca de plano; exportação pelo dono.
 4. Cobrança automática (Pix e cartão).
@@ -60,3 +62,4 @@ O sistema serve a qualquer negócio; a propaganda fala primeiro com o **litoral 
 ## 6. Em aberto
 
 - Oferta de lançamento sugerida: Profissional por R$ 49,90 nos 3 primeiros meses para as 10 primeiras casas. Falta o Juan confirmar.
+- Limites da criação no Profissional (ver Regras): quando começa, rodadas de ajustes e prazo.

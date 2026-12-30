@@ -183,3 +183,4 @@ Decisões que não estavam no documento original (`prompt-bicuira-fideliza.md`).
 ## Fideliza como SaaS (dez/2026)
 
 106. **Três planos: Grátis, Essencial (R$ 49,90) e Profissional (R$ 99,90)**, com mensalidade fixa, sem implantação, sem valor por selo e sem percentual. O Juan descartou o plano de R$ 199,90 e pediu o gratuito (30/12/2026). Vale para clientes novos; os atuais mantêm o acordo. Substitui a decisão 59 para quem entrar nos planos. Limites, regras e o que falta construir em `docs/PLANOS-SAAS.md`. O preço continua fora do site até o autocadastro existir.
+107. **No Profissional (R$ 99,90), a Bicuíra cria o cartão inteiro** (pedido do Juan, 30/12/2026); no Grátis e no Essencial, o dono monta sozinho. Desenho do editor em `docs/EDITOR-CARTAO.md`.
